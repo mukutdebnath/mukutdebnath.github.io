@@ -1,0 +1,4313 @@
+/* ==========================================================================
+   US - OUR STORY STYLESHEET
+   Cozy Room Desk Scene with Upward Flip Tent Calendar
+   + 3D Spiral Scrapbook with Large Photos & Dynamic Pastel Palettes
+   + Miniature Page Filmstrip & Month Navigation Strip
+   100% Viewport Locked, Zero Vertical Scroll
+   ========================================================================== */
+
+:root {
+  /* Table & Room Lighting */
+  --bg-table: #83522f;
+  --table-vignette: rgba(0, 0, 0, 0.65);
+  
+  --paper-cream: #FAF6EE;
+  --paper-edge: #EAE3D5;
+
+  --text-dark-primary: #2C2623;
+  --text-dark-secondary: #6B615A;
+  --text-dark-muted: #9C9188;
+
+  --accent-rose: #C86A58;
+  --accent-rose-hover: #B45746;
+  --accent-gold: #FFD166;
+  --accent-sage: #7A8E72;
+  --accent-blush: #F5ECE8;
+
+  /* Dynamic Scrapbook Palette Variables (Default fallback) */
+  --theme-light: #FFFEE8;
+  --theme-medium: #FFF3B8;
+  --theme-accent: #C29314;
+  --theme-grid: #FFEAA7;
+  --theme-tag-bg: #FFE082;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-marker: 'Permanent Marker', cursive, sans-serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden !important; /* Zero vertical scrollbar */
+}
+
+body {
+  background-color: var(--bg-table);
+  background-image: 
+    radial-gradient(ellipse at 50% 45%, rgba(182, 126, 78, 0.55) 0%, rgba(68, 36, 15, 0.94) 100%),
+    repeating-radial-gradient(circle at 20% 30%, rgba(0,0,0,0.035) 0, rgba(0,0,0,0.035) 3px, transparent 3px, transparent 6px),
+    repeating-linear-gradient(45deg, rgba(60, 30, 10, 0.06) 0, rgba(60, 30, 10, 0.06) 2px, transparent 2px, transparent 8px);
+  box-shadow: inset 0 0 140px var(--table-vignette);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient Room Glow */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(120px);
+  z-index: 0;
+  opacity: 0.38;
+}
+.glow-top {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #f5a97f 0%, rgba(245, 169, 127, 0) 70%);
+  top: -160px;
+  right: -100px;
+}
+.glow-bottom {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #d98850 0%, rgba(217, 136, 80, 0) 70%);
+  bottom: -160px;
+  left: -150px;
+}
+
+/* App Container */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   VIEW 1: ROOM DESK SCENE & TENT FLIP CALENDAR
+   ========================================================================== */
+
+.room-desk-scene {
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.room-header {
+  text-align: center;
+  padding: 2px 0 4px 0;
+  z-index: 10;
+}
+
+.couple-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #FFF0E6;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  margin-bottom: 2px;
+}
+.couple-pill .heart-icon {
+  color: #FF7B7B;
+  font-size: 0.88rem;
+  animation: pulse-heart 2s infinite ease-in-out;
+}
+@keyframes pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+.room-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  font-weight: 700;
+  color: #FFF8F2;
+  line-height: 1.15;
+  margin-bottom: 2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.room-subtitle {
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  color: var(--accent-gold);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   THE DESK SURFACE STAGE (TENT CALENDAR + SCATTERED PROPS)
+   -------------------------------------------------------------------------- */
+
+.desk-surface-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3.5vw, 42px);
+  position: relative;
+  min-height: 0;
+  padding: 4px 0;
+}
+
+/* Left & Right Desk Props Areas */
+.desk-prop-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: clamp(140px, 16vw, 190px);
+  z-index: 15;
+}
+
+.desk-polaroid {
+  background: #FFFFFF;
+  padding: 5px 5px 8px 5px;
+  border-radius: 4px;
+  box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.3s ease;
+  position: relative;
+  width: 100%;
+}
+.desk-polaroid:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  box-shadow: 0 20px 45px -5px rgba(0, 0, 0, 0.65);
+  z-index: 30;
+}
+.desk-polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+.desk-polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--text-dark-primary);
+  text-align: center;
+  margin-top: 3px;
+}
+
+.polaroid-tilt-left { transform: rotate(-7deg); }
+.polaroid-tilt-right { transform: rotate(8deg); }
+
+.desk-sticky-note {
+  background: #FFF9DB;
+  border: 1px solid #EEDEA2;
+  padding: 8px 10px;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  width: 90%;
+  position: relative;
+}
+.sticky-tilt-right { transform: rotate(5deg); }
+.pin-tack {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.05rem;
+}
+.sticky-handwriting {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: #4A3A28;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Steaming Coffee Mug Prop */
+.desk-coffee-mug {
+  position: relative;
+  width: 54px;
+  height: 48px;
+  cursor: default;
+}
+.mug-body {
+  width: 44px;
+  height: 44px;
+  background: #E8D8C8;
+  border-radius: 4px 4px 16px 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mug-heart { font-size: 1.1rem; }
+.mug-handle {
+  position: absolute;
+  right: 0px;
+  top: 8px;
+  width: 16px;
+  height: 22px;
+  border: 4px solid #D6C2AF;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+.steam-vapors {
+  position: absolute;
+  top: -16px;
+  left: 10px;
+  display: flex;
+  gap: 5px;
+}
+.steam-vapors span {
+  width: 3px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 4px;
+  animation: steamRise 2s infinite ease-out;
+}
+.steam-vapors span:nth-child(2) { animation-delay: 0.4s; height: 16px; }
+.steam-vapors span:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes steamRise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateY(-16px) scaleX(1.8); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   THE TENT DESK CALENDAR (CENTERPIECE WITH TOP SPIRAL)
+   -------------------------------------------------------------------------- */
+
+.tent-calendar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(430px, 92vw);
+  position: relative;
+  z-index: 20;
+  perspective: 1400px;
+}
+
+.tent-calendar-stand {
+  width: 95%;
+  height: 26px;
+  background: #3B2011;
+  border-radius: 10px 10px 0 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.tent-top-spiral {
+  display: flex;
+  justify-content: space-evenly;
+  width: 90%;
+  position: absolute;
+  top: -8px;
+}
+
+.tent-spiral-coil {
+  position: relative;
+  width: 13px;
+  height: 22px;
+}
+.tent-coil-wire {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3.5px solid #d4d4d4;
+  border-bottom: 3.5px solid #787878;
+  border-radius: 50%;
+  transform: rotate(15deg);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+}
+
+.tent-calendar-card {
+  width: 100%;
+  background: #FAF7F2;
+  border-radius: 0 0 14px 14px;
+  padding: 14px 18px;
+  box-shadow: 
+    0 22px 50px -8px rgba(0, 0, 0, 0.7),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+@keyframes flipMonthUpward {
+  0% { transform: rotateX(0deg); opacity: 1; }
+  45% { transform: rotateX(85deg); opacity: 0.35; }
+  55% { transform: rotateX(-85deg); opacity: 0.35; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+@keyframes flipMonthDownward {
+  0% { transform: rotateX(0deg); opacity: 1; }
+  45% { transform: rotateX(-85deg); opacity: 0.35; }
+  55% { transform: rotateX(85deg); opacity: 0.35; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+.tent-calendar-card.anim-flip-up {
+  animation: flipMonthUpward 0.48s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.tent-calendar-card.anim-flip-down {
+  animation: flipMonthDownward 0.48s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tent-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed rgba(185, 165, 150, 0.6);
+}
+
+.tent-month-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--text-dark-primary);
+  line-height: 1.1;
+}
+
+.tent-date-counter {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--accent-rose);
+  font-weight: 700;
+}
+
+.tent-stamp-badge {
+  border: 1.5px dashed var(--accent-rose);
+  color: var(--accent-rose);
+  font-family: var(--font-marker);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transform: rotate(-4deg);
+}
+
+.tent-weekdays-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dark-muted);
+  margin-bottom: 5px;
+}
+
+.tent-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.tent-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--text-dark-primary);
+}
+.tent-day.blank-day { pointer-events: none; }
+.tent-day.plain-day { color: #6E6258; opacity: 0.88; }
+
+.tent-day.has-memory {
+  background-color: var(--accent-rose);
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(200, 106, 88, 0.45);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tent-day.has-memory:hover {
+  background-color: var(--accent-rose-hover);
+  transform: scale(1.18);
+  box-shadow: 0 6px 16px rgba(200, 106, 88, 0.6);
+}
+.tent-day.has-memory .heart-dot {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  font-size: 0.65rem;
+  color: #FFD166;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.tent-flip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.tent-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tent-flip-btn:hover:not(:disabled) {
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  transform: translateY(-2px);
+}
+.tent-flip-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tent-flip-hint {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   MINIATURE MONTH STRIP (CALENDAR FOOTER)
+   -------------------------------------------------------------------------- */
+
+.room-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 0 4px 0;
+  z-index: 10;
+}
+
+.calendar-mini-strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mini-month-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mini-month-card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+}
+.mini-month-card.is-active {
+  background: var(--accent-rose);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.6);
+  transform: scale(1.06);
+}
+.mini-month-card .mini-month-badge {
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   VIEW 2: 3D SPIRAL SCRAPBOOK STAGE
+   ========================================================================== */
+
+.scrapbook-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 200;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 14px 8px 14px;
+}
+
+.scrapbook-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  padding: 2px 8px;
+}
+
+.scrapbook-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .scrapbook-back-btn:hover {
+    background: var(--accent-rose);
+    border-color: var(--accent-rose);
+    transform: scale(1.08);
+  }
+}
+
+.scrapbook-title-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #FFF6EE;
+  backdrop-filter: blur(8px);
+}
+.scrapbook-title-pill .pill-dot {
+  color: var(--accent-gold);
+  font-size: 0.65rem;
+}
+
+.date-jump-nav { display: flex; gap: 6px; }
+
+.nav-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.nav-arrow-btn:hover {
+  background-color: var(--accent-rose);
+  border-color: var(--accent-rose);
+  transform: scale(1.08);
+}
+
+/* The Book Viewport */
+.book-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1600px;
+  min-height: 0;
+  padding: 4px 0;
+}
+
+.book-turn-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 80;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: all 0.25s ease;
+}
+.book-turn-arrow.turn-left { left: 16px; }
+.book-turn-arrow.turn-right { right: 16px; }
+
+.book-turn-arrow:hover:not(:disabled) {
+  background-color: var(--accent-rose);
+  border-color: var(--accent-rose);
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 10px 28px rgba(200, 106, 88, 0.5);
+}
+.book-turn-arrow:disabled {
+  opacity: 0.18;
+  cursor: not-allowed;
+  transform: translateY(-50%);
+}
+
+/* The Real Scrapbook Container */
+.scrapbook-book {
+  width: min(92vw, 1080px);
+  height: min(78vh, 620px);
+  display: flex;
+  position: relative;
+  border-radius: 12px;
+  box-shadow: 
+    0 26px 70px -10px rgba(0, 0, 0, 0.75),
+    0 8px 25px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+.scrapbook-book::before {
+  content: '';
+  position: absolute;
+  inset: -6px -8px -8px -8px;
+  background: #3d2110;
+  border-radius: 14px;
+  z-index: -1;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.15);
+}
+
+.book-page {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--theme-light, #FAF6EE);
+  background-image: 
+    radial-gradient(circle, rgba(0,0,0,0.035) 1px, transparent 1px),
+    linear-gradient(to right, rgba(230,220,205,0.25), rgba(255,255,255,0.45));
+  background-size: 16px 16px, 100% 100%;
+  color: var(--text-dark-primary);
+  box-shadow: inset 0 0 40px rgba(200, 185, 165, 0.25);
+  transform-style: preserve-3d;
+}
+
+.book-page.page-left {
+  border-radius: 12px 0 0 12px;
+  box-shadow: inset -15px 0 25px rgba(0, 0, 0, 0.08);
+}
+.book-page.page-right {
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset 15px 0 25px rgba(0, 0, 0, 0.08);
+}
+
+.page-color-header-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background-color: var(--theme-medium, #FFF0B3);
+  border-bottom: 2px dashed var(--theme-grid, #FFE680);
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.spiral-binding {
+  width: 32px;
+  height: 100%;
+  position: relative;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  background: linear-gradient(to right, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.2) 100%);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+}
+.spiral-ring {
+  width: 100%;
+  height: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ring-hole {
+  width: 8px;
+  height: 10px;
+  background: #361c0c;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+  position: absolute;
+}
+.ring-hole.left-hole { left: -4px; }
+.ring-hole.right-hole { right: -4px; }
+
+.ring-wire {
+  width: 36px;
+  height: 12px;
+  position: absolute;
+  left: -2px;
+  border: 3.5px solid #d8d8d8;
+  border-bottom: 3.5px solid #8e8e8e;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  background: transparent;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.scrapbook-book.mobile-single {
+  width: min(92vw, 480px);
+  height: min(76vh, 580px);
+}
+.scrapbook-book.mobile-single .book-page.page-right {
+  border-radius: 6px 12px 12px 6px;
+  padding-left: 18px;
+}
+.spiral-binding.spiral-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  background: linear-gradient(to right, rgba(0,0,0,0.3) 0%, transparent 100%);
+}
+
+@keyframes flipPageNext {
+  0% { transform: rotateY(20deg); opacity: 0.6; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+@keyframes flipPagePrev {
+  0% { transform: rotateY(-20deg); opacity: 0.6; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+.book-page.animate-flip-next { animation: flipPageNext 0.45s cubic-bezier(0.2, 1, 0.3, 1); }
+.book-page.animate-flip-prev { animation: flipPagePrev 0.45s cubic-bezier(0.2, 1, 0.3, 1); }
+
+/* --------------------------------------------------------------------------
+   PAGE CONTENT: FIXED ROBUST LAYOUTS (NO CUT OFF, FULL COVERAGE!)
+   -------------------------------------------------------------------------- */
+
+.page-inner {
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.page-corner-number {
+  position: absolute;
+  bottom: 6px;
+  right: 12px;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--text-dark-muted);
+}
+.page-left .page-corner-number {
+  right: auto;
+  left: 12px;
+}
+
+.page-header-banner {
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--theme-accent, var(--accent-rose));
+  text-align: center;
+  margin-bottom: 4px;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+/* Base Polaroid Print Frame (Uncropped Full-Fit Photo Framing!) */
+.polaroid-print {
+  background: transparent;
+  padding: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+}
+.polaroid-print:hover {
+  transform: scale(1.03) rotate(0deg) !important;
+  z-index: 20;
+}
+.polaroid-print img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+  border: 5px solid #FFFFFF;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 22px -3px rgba(0, 0, 0, 0.28), 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+.polaroid-print:hover img {
+  box-shadow: 0 16px 32px -6px rgba(0, 0, 0, 0.42);
+}
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  color: var(--text-dark-secondary);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 1px 8px;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.15;
+  max-width: 96%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.tilt-left { transform: rotate(-2deg); }
+.tilt-right { transform: rotate(2.5deg); }
+
+/* Washi Tapes */
+.washi-tape {
+  position: absolute;
+  background: var(--theme-medium, rgba(255, 235, 179, 0.85));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  pointer-events: none;
+  border-left: 2px dashed rgba(210, 190, 140, 0.5);
+  border-right: 2px dashed rgba(210, 190, 140, 0.5);
+}
+.washi-top-center {
+  width: 75px;
+  height: 15px;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1deg);
+}
+.washi-top-right {
+  width: 70px;
+  height: 15px;
+  top: -5px;
+  right: 14px;
+  transform: rotate(12deg);
+}
+.washi-corner {
+  width: 55px;
+  height: 13px;
+  top: -5px;
+  left: -8px;
+  transform: rotate(-30deg);
+}
+.washi-left {
+  width: 60px;
+  height: 13px;
+  top: -5px;
+  left: 10px;
+  transform: rotate(-8deg);
+}
+.washi-right {
+  width: 60px;
+  height: 13px;
+  top: -5px;
+  right: 10px;
+  transform: rotate(8deg);
+}
+
+.paper-clip {
+  position: absolute;
+  top: -8px;
+  left: 14px;
+  width: 12px;
+  height: 26px;
+  border: 3px solid #b34a36;
+  border-radius: 10px;
+  z-index: 15;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.25);
+  transform: rotate(-10deg);
+}
+
+.rubber-stamp {
+  display: inline-block;
+  border: 2px dashed #b84a39;
+  color: #b84a39;
+  font-family: var(--font-marker);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  transform: rotate(-5deg);
+  opacity: 0.9;
+}
+
+.vibe-sticker {
+  display: inline-block;
+  background: var(--theme-accent, var(--accent-gold));
+  color: #FFFFFF;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  transform: rotate(3deg);
+}
+
+/* Cute Floating Scrapbook Stickers */
+.scrapbook-cute-sticker {
+  position: absolute;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+  pointer-events: none;
+}
+.sticker-accent-1 { bottom: 10px; left: 14px; transform: rotate(-5deg); }
+.sticker-accent-2 { top: 38px; right: 10px; transform: rotate(7deg); }
+.sticker-accent-3 { bottom: 12px; right: 26px; transform: rotate(5deg); }
+.sticker-accent-4 { top: 40px; left: 12px; transform: rotate(-6deg); }
+
+/* --- COVER PAGE STYLING --- */
+.cover-page-layout {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.cover-header-decor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 2px;
+  z-index: 5;
+}
+.cover-title {
+  font-family: var(--font-marker);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  color: #261f1b;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  z-index: 5;
+}
+.cover-subtitle {
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  color: var(--theme-accent, var(--accent-rose));
+  line-height: 1.25;
+  margin-bottom: 4px;
+  z-index: 5;
+}
+.cover-hero-photo {
+  width: 90%;
+  flex: 1;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+/* --- CLOSING PAGE STYLING --- */
+.closing-page-layout {
+  justify-content: space-between;
+}
+.closing-badge-banner {
+  text-align: center;
+  z-index: 5;
+  margin-top: 4px;
+}
+.badge-ribbon {
+  display: inline-block;
+  background: var(--theme-accent, var(--accent-gold));
+  color: #FFFFFF;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 3px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  margin-bottom: 2px;
+}
+.award-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  color: var(--text-dark-primary);
+}
+
+.secret-ps-card {
+  background: #FFFDF9;
+  border: 1px dashed rgba(190, 175, 160, 0.7);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.02), 0 4px 12px rgba(0,0,0,0.05);
+  position: relative;
+  margin: 6px 0;
+  z-index: 5;
+}
+.ps-stamp {
+  font-family: var(--font-marker);
+  font-size: 0.76rem;
+  color: var(--theme-accent, var(--accent-rose));
+  margin-bottom: 3px;
+}
+.ps-note-text {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--text-dark-primary);
+  line-height: 1.45;
+}
+
+.next-chapter-btn {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 14px;
+  background: var(--theme-accent, var(--accent-rose));
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(200, 106, 88, 0.35);
+  z-index: 5;
+}
+.next-chapter-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+.next-chapter-btn span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+}
+.next-chapter-btn strong {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+.end-of-timeline-badge {
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--accent-sage);
+}
+
+/* --- INSIDE LAYOUT 1: SINGLE PHOTO --- */
+.layout-single-photo .single-photo-box {
+  width: 95%;
+  flex: 1;
+  min-height: 0;
+  margin: 0 auto;
+}
+.scrapbook-sticky-note {
+  background: #FFF9DB;
+  border: 1px solid #F0E5B5;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: #4A4030;
+  line-height: 1.4;
+  margin-top: 6px;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+/* --- INSIDE LAYOUT 2: 2-PHOTO VERTICAL (FIXED FULL COVERAGE GRID!) --- */
+.two-photo-vertical-wrap {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.two-photo-vertical-wrap .photo-stacked {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* --- INSIDE LAYOUT 3: 2-PHOTO 1-NOTE (FIXED FULL COVERAGE GRID!) --- */
+.layout-2p-1n-grid {
+  display: grid;
+  grid-template-rows: 1.15fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.top-row-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.bottom-split-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.bottom-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.bottom-note-card {
+  background: #F4EAE6;
+  border: 1px dashed rgba(200, 160, 150, 0.6);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--text-dark-primary);
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* --- INSIDE LAYOUT 4: 2X2 GRID --- */
+.layout-2x2-checker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.grid-item-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.grid-item-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #38302A;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.note-pastel-yellow { background: #FFF8D6; border: 1px dashed #EBDCA4; }
+.note-pastel-pink { background: #FCECE8; border: 1px dashed #EBCBC3; }
+
+/* --- INSIDE LAYOUT 5: DIARY ENTRY --- */
+.diary-entry-layout {
+  display: grid;
+  grid-template-rows: 1fr 1.1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.diary-photo {
+  width: 85%;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+}
+.diary-lined-paper {
+  height: 100%;
+  min-height: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 18px,
+    rgba(190, 180, 170, 0.35) 19px
+  );
+  padding: 4px 6px;
+  overflow: hidden;
+}
+.diary-heading {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--theme-accent, var(--accent-rose));
+  margin-bottom: 2px;
+}
+.diary-text {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 19px;
+  color: var(--text-dark-primary);
+}
+
+/* --------------------------------------------------------------------------
+   BOTTOM SCRAPBOOK BAR: MINIATURE PAGE FILMSTRIP
+   -------------------------------------------------------------------------- */
+
+.scrapbook-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 8px;
+  z-index: 100;
+}
+
+.scrapbook-mini-filmstrip-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 82vw;
+  overflow: hidden;
+}
+
+.mini-filmstrip-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.scrapbook-mini-filmstrip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px;
+}
+.scrapbook-mini-filmstrip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Miniature Page Thumbnail Cards */
+.mini-page-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mini-page-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.mini-page-paper {
+  width: 36px;
+  height: 50px;
+  background: #FAF7F0;
+  border-radius: 3px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  padding: 2.5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.mini-page-card.is-active .mini-page-paper {
+  border-color: var(--accent-gold);
+  background: #FFFDF5;
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.95), 0 2px 6px rgba(0,0,0,0.4);
+  transform: scale(1.1);
+}
+
+.mini-page-num {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+.mini-page-card.is-active .mini-page-num {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+/* Micro-Layout Sketches with Real Images */
+.micro-sketch {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Micro Polaroid Image Frame with Caption Chin */
+.micro-polaroid {
+  background: #FFFFFF;
+  border-radius: 1.5px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 1.5px 1.5px 3.5px 1.5px;
+  position: relative;
+}
+.micro-img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+  border-radius: 1px;
+  background-color: #D6CBC2;
+}
+.micro-caption-dash {
+  width: 65%;
+  height: 1.5px;
+  background: #B0A090;
+  border-radius: 1px;
+  margin: 1px auto 0 auto;
+  flex-shrink: 0;
+}
+
+/* Layout 0: Cover */
+.micro-cover {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: 2px;
+}
+.micro-header-strip {
+  width: 100%;
+  height: 4px;
+  background: var(--theme-accent, #C86A58);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.micro-cover .micro-polaroid {
+  width: 90%;
+  height: 74%;
+  margin: 0 auto;
+}
+.micro-cover-stamp {
+  font-size: 0.75rem;
+  color: var(--accent-rose);
+  margin: auto;
+}
+
+/* Layout 1: Single Photo */
+.micro-single {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5px;
+}
+.micro-single .micro-polaroid {
+  width: 90%;
+  height: 74%;
+  margin: 0 auto;
+}
+.micro-single.has-note .micro-polaroid {
+  height: 64%;
+}
+.micro-note-bar {
+  width: 85%;
+  height: 5px;
+  background: #FFF3B8;
+  border: 0.5px solid #E6D28C;
+  border-radius: 1px;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+/* Layout 2: 2-Photo Vertical */
+.micro-2p-vert {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.micro-2p-vert .micro-polaroid {
+  flex: 1;
+  min-height: 0;
+  width: 96%;
+  margin: 0 auto;
+}
+
+/* Layout 3: 2-Photo 1-Note */
+.micro-2p-1n {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.micro-2p-1n .micro-polaroid.wide {
+  flex: 1.15;
+  min-height: 0;
+  width: 100%;
+}
+.micro-2p-1n .micro-split {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.micro-2p-1n .micro-split .micro-polaroid {
+  flex: 1.1;
+  min-height: 0;
+  height: 100%;
+}
+.micro-note-box {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  background: #F4EAE6;
+  border: 0.5px dashed rgba(200, 160, 150, 0.7);
+  border-radius: 1px;
+}
+
+/* Layout 4: 2x2 Grid */
+.micro-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+.micro-2x2 .micro-polaroid {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 1px;
+}
+.micro-2x2 .micro-note-box {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: #FFF9DB;
+  border: 0.5px solid #F0E5B5;
+  border-radius: 1px;
+}
+
+/* Layout 5: Diary Entry */
+.micro-diary {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+}
+.micro-diary .micro-polaroid.diary {
+  width: 92%;
+  flex: 1.15;
+  min-height: 0;
+  margin: 0 auto;
+}
+.micro-lines {
+  width: 88%;
+  flex: 0.85;
+  min-height: 0;
+  margin: 0 auto;
+  background: repeating-linear-gradient(to bottom, #C8B9A6 0px, #C8B9A6 1px, transparent 1px, transparent 3.5px);
+  border-radius: 1px;
+}
+
+/* Layout 6: Closing Page */
+.micro-closing {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: #FFF8F5;
+  border-radius: 2px;
+}
+.micro-closing .micro-trophy {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.micro-closing .micro-ps-badge {
+  font-size: 0.48rem;
+  font-weight: 700;
+  color: var(--accent-rose);
+  border: 0.5px dashed var(--accent-rose);
+  padding: 0 2px;
+  border-radius: 1px;
+  line-height: 1.2;
+}
+
+.page-turn-hint {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+}
+
+/* --------------------------------------------------------------------------
+   FULLSCREEN LIGHTBOX MODAL
+   -------------------------------------------------------------------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 9, 6, 0.94);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.active { display: flex; }
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #FFFFFF;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.1);
+}
+
+.lightbox-content {
+  max-width: 900px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.lightbox-caption {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  color: #FFF6EE;
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (DESKTOP VS MOBILE BALANCING)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .desk-left-props,
+  .desk-right-props {
+    display: none;
+  }
+  .tent-calendar-wrapper {
+    width: min(400px, 92vw);
+  }
+}
+
+@media (max-width: 768px) {
+  .book-turn-arrow {
+    display: none;
+  }
+  .scrapbook-title-pill {
+    max-width: 170px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-filmstrip-label {
+    display: none;
+  }
+  .scrapbook-mini-filmstrip-wrap {
+    max-width: 96vw;
+  }
+  .scrapbook-bottom-bar {
+    justify-content: center;
+    gap: 8px;
+  }
+  .page-turn-hint {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   ANNIVERSARY ENHANCEMENTS: NIGHT MODE, DUST MOTES, ENVELOPE, PROPS,
+   NEW SCRAPBOOK LAYOUTS, SWIPEABLE LIGHTBOX & YEAR REWIND FINALE
+   ========================================================================== */
+
+/* --- 1. COZY CANDLELIT NIGHT MODE --- */
+body {
+  transition: background-color 0.6s ease, filter 0.6s ease;
+}
+body.night-mode {
+  background-color: #26140a;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 168, 76, 0.24) 0%, rgba(22, 10, 4, 0.96) 100%),
+    repeating-linear-gradient(45deg, rgba(20, 8, 2, 0.14) 0, rgba(20, 8, 2, 0.14) 2px, transparent 2px, transparent 8px);
+}
+body.night-mode .ambient-glow.glow-top {
+  background: radial-gradient(circle, rgba(255, 185, 90, 0.32) 0%, transparent 70%);
+}
+body.night-mode .tent-calendar-card,
+body.night-mode .book-page {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 40px rgba(255, 190, 105, 0.14);
+}
+
+/* --- 2. FLOATING GOLDEN DUST MOTES --- */
+.ambient-dust {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.dust-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 170, 0.85) 0%, rgba(255, 209, 102, 0) 70%);
+  opacity: 0;
+  animation: floatDust linear infinite;
+}
+@keyframes floatDust {
+  0%   { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+  20%  { opacity: 0.65; }
+  80%  { opacity: 0.45; }
+  100% { transform: translateY(-90px) translateX(28px) scale(1.1); opacity: 0; }
+}
+
+/* --- 3. ROOM TOP-RIGHT UTILITY BAR --- */
+.room-utility-bar {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 120;
+}
+.utility-icon-btn,
+.utility-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFDF8;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.utility-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.utility-pill-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.rewind-trigger-btn {
+  background: linear-gradient(135deg, rgba(200, 106, 88, 0.9), rgba(218, 150, 62, 0.9));
+  border-color: rgba(255, 224, 140, 0.7);
+  box-shadow: 0 4px 16px rgba(218, 150, 62, 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .utility-icon-btn:hover,
+  .utility-pill-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.26);
+  }
+  .rewind-trigger-btn:hover {
+    background: linear-gradient(135deg, #d67663, #e6a449);
+    box-shadow: 0 6px 20px rgba(255, 209, 102, 0.5);
+  }
+}
+.utility-icon-btn.is-active {
+  background: rgba(255, 209, 102, 0.28);
+  border-color: var(--accent-gold);
+}
+
+/* Live Days Together Badge */
+.days-together-sep {
+  opacity: 0.55;
+  margin: 0 2px;
+}
+.days-together-badge {
+  color: var(--accent-gold);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* --- 4. WAX-SEALED ANNIVERSARY ENVELOPE INTRO --- */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(62, 32, 16, 0.92) 0%, rgba(16, 8, 4, 0.97) 100%);
+  backdrop-filter: blur(14px);
+  z-index: 1500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.intro-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+.intro-overlay.closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 440px;
+  width: 100%;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(360px, 88vw);
+  height: 235px;
+  perspective: 1200px;
+  margin-top: 60px;
+  transition: transform 0.6s ease;
+}
+.envelope-wrapper.is-open {
+  transform: translateY(72px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #E8D9C0;
+  border-radius: 8px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.envelope-letter {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 12px;
+  bottom: 12px;
+  background: #FFFDF8;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 2;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s ease;
+  overflow: hidden;
+  border: 1px solid #EFE4D2;
+}
+.envelope-wrapper.is-open .envelope-letter {
+  transform: translateY(-155px);
+  height: 330px;
+  z-index: 6;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+.letter-inner {
+  padding: 18px 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--text-dark-primary);
+  text-align: center;
+}
+.letter-to {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--accent-rose);
+  text-align: left;
+}
+.letter-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  color: #2C221E;
+  margin: 4px 0;
+}
+.letter-body {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #51463E;
+  text-align: left;
+  overflow-y: auto;
+  margin: 4px 0 8px 0;
+}
+.letter-enter-btn {
+  background: linear-gradient(135deg, var(--accent-rose), #D47A58);
+  color: #FFFFFF;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(200, 106, 88, 0.45);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.letter-enter-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, transparent 49.5%, #F2E6D2 50%),
+    linear-gradient(215deg, transparent 49.5%, #EADAC0 50%);
+  z-index: 3;
+  pointer-events: none;
+  border-bottom: 3px solid #D9C4A4;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 132px;
+  background: #F6ECDC;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 4;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+}
+.envelope-wrapper.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.wax-seal-btn {
+  position: absolute;
+  top: 102px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #D94545 0%, #9E1E24 72%, #6E1016 100%);
+  border: 3px solid #B8292F;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 190, 190, 0.4);
+  color: #FFE9C7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.3s ease, opacity 0.35s ease;
+  animation: sealPulse 2.2s ease-in-out infinite;
+}
+.wax-seal-btn:hover {
+  transform: translateX(-50%) scale(1.08);
+}
+.envelope-wrapper.is-open .wax-seal-btn {
+  transform: translateX(-50%) scale(0.4) rotate(25deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.wax-seal-heart {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.wax-seal-date {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+@keyframes sealPulse {
+  0%, 100% { box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 0 0 rgba(217, 69, 69, 0.55); }
+  50%      { box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 0 12px rgba(217, 69, 69, 0); }
+}
+
+.envelope-prompt {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--accent-gold);
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+.envelope-wrapper.is-open ~ .envelope-prompt {
+  opacity: 0;
+}
+.skip-intro-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 4px 10px;
+  transition: color 0.2s ease;
+}
+.skip-intro-btn:hover {
+  color: #FFFFFF;
+}
+
+/* --- 5. PLAYFUL INTERACTIVE DESK PROPS --- */
+.desk-sticky-note {
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.desk-sticky-note.is-peeling {
+  transform: rotate(8deg) scale(0.94) translateY(-6px) !important;
+}
+.sticky-peel-hint {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  color: rgba(90, 74, 30, 0.65);
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.desk-bottom-props-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+}
+
+.desk-coffee-mug {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.mug-hearts-container {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 60px;
+  pointer-events: none;
+}
+.floating-mug-heart {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  font-size: 0.95rem;
+  color: #FF8E8E;
+  animation: mugHeartFloat 1.2s ease-out forwards;
+}
+@keyframes mugHeartFloat {
+  0%   { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--drift, 0px)), -52px) scale(1.25); opacity: 0; }
+}
+
+/* Spinning Mini Vinyl Player Prop */
+.desk-vinyl-player {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  background: linear-gradient(145deg, #3D2719, #24160D);
+  border: 2px solid #6E4B32;
+  border-radius: 10px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .desk-vinyl-player:hover {
+    transform: translateY(-3px) scale(1.04);
+    border-color: var(--accent-gold);
+  }
+}
+.vinyl-disc {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #181818 35%, #2B2B2B 45%, #121212 60%, #262626 78%, #111 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.desk-vinyl-player.is-playing .vinyl-disc {
+  animation: spinVinyl 3.5s linear infinite;
+}
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.vinyl-label {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-rose);
+  color: #FFFDF8;
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 2px rgba(255, 224, 150, 0.5);
+}
+.vinyl-tonearm {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 4px;
+  height: 30px;
+  background: linear-gradient(to bottom, #D8D8D8, #9A9A9A);
+  border-radius: 2px;
+  transform-origin: top center;
+  transform: rotate(-8deg);
+  transition: transform 0.35s ease;
+}
+.desk-vinyl-player.is-playing .vinyl-tonearm {
+  transform: rotate(22deg);
+}
+.vinyl-status-tag {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-size: 0.9rem;
+  color: var(--accent-gold);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* --- 6. CALENDAR HOVER POLAROID PEEK --- */
+
+.calendar-hover-peek {
+  position: absolute;
+  top: -12px;
+  right: -135px;
+  width: 124px;
+  background: #FFFFFF;
+  padding: 5px 5px 8px 5px;
+  border-radius: 4px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transform: rotate(5deg) scale(0.85);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 110;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+.calendar-hover-peek.visible {
+  opacity: 1;
+  transform: rotate(4deg) scale(1);
+}
+.calendar-hover-peek img {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 2px;
+  display: block;
+}
+.calendar-hover-peek p {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  color: var(--text-dark-primary);
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 900px) {
+  .calendar-hover-peek { display: none !important; }
+}
+
+/* --- 7. AUTO-PLAY SLIDESHOW & MUSIC BUTTON ACTIVE STATE --- */
+.nav-arrow-btn.is-active {
+  background: var(--accent-rose);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.6);
+}
+
+/* --- 8. NEW SCRAPBOOK PAGE LAYOUTS --- */
+
+/* Optional Song of the Day Mini Cassette Sticker */
+.song-cassette-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2C2623;
+  color: #FFFDF8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+  margin: 4px auto 0 auto;
+  flex-shrink: 0;
+  z-index: 6;
+  border: 1px dashed rgba(255, 209, 102, 0.55);
+}
+.song-cassette-badge .song-icon {
+  color: var(--accent-gold);
+  font-size: 0.82rem;
+}
+
+/* Layout 6: Photobooth Strip */
+.photobooth-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.photobooth-strip-col {
+  background: #FFFFFF;
+  padding: 6px 6px 10px 6px;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 100%;
+  min-height: 0;
+  transform: rotate(-1.5deg);
+}
+.photobooth-frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  cursor: pointer;
+  background: #EAE2D6;
+}
+.photobooth-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.photobooth-frame:hover img {
+  transform: scale(1.05);
+}
+.photobooth-strip-footer {
+  font-family: var(--font-marker);
+  font-size: 0.62rem;
+  color: var(--text-dark-secondary);
+  text-align: center;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+.photobooth-note-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  min-height: 0;
+}
+.photobooth-heading {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--theme-accent, var(--accent-rose));
+  line-height: 1.15;
+}
+.photobooth-note-box {
+  background: #FFF9DB;
+  border: 1px solid #EFE2AC;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #4A4030;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transform: rotate(1.5deg);
+}
+
+/* Layout 7: Interactive Tap-to-Peel Polaroid Stack */
+.polaroid-stack-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  gap: 6px;
+}
+.polaroid-stack-deck {
+  position: relative;
+  width: 88%;
+  flex: 1;
+  min-height: 0;
+  margin: 4px auto;
+  cursor: pointer;
+}
+.stack-card {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  user-select: none;
+}
+.stack-card.is-peeling {
+  transform: translateX(115%) rotate(18deg) !important;
+  opacity: 0;
+}
+.stack-zoom-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(20, 15, 12, 0.65);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+}
+.stack-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.stack-tap-hint {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--theme-accent, var(--accent-rose));
+  font-weight: 700;
+}
+.stack-counter {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--theme-tag-bg, #FFE082);
+  color: var(--text-dark-primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Layout 8: Vintage Ticket Stub / Café Receipt */
+.ticket-stub-layout {
+  display: grid;
+  grid-template-rows: 1.25fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.ticket-photo-box {
+  width: 92%;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+}
+.vintage-ticket {
+  background: #FFFDF6;
+  border: 1.5px dashed #C7B299;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+  color: #3A2E28;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.vintage-ticket::before,
+.vintage-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-light, #FAF6EE);
+  transform: translateY(-50%);
+}
+.vintage-ticket::before { left: -8px; }
+.vintage-ticket::after  { right: -8px; }
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px dashed #D3C1AA;
+  padding-bottom: 4px;
+}
+.ticket-venue {
+  font-family: var(--font-marker);
+  font-size: 0.85rem;
+  color: var(--theme-accent, var(--accent-rose));
+  letter-spacing: 0.04em;
+}
+.ticket-date {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-dark-secondary);
+}
+.ticket-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0;
+}
+.ticket-items li {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: #4A3E36;
+}
+.ticket-item-price {
+  font-weight: 700;
+  color: var(--theme-accent, var(--accent-rose));
+}
+.ticket-footer {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-dark-muted);
+  border-top: 1px dashed #D3C1AA;
+  padding-top: 3px;
+}
+
+/* Miniature Filmstrip Sketches for the 3 New Layouts */
+.micro-photobooth {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+.micro-pb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #FFFFFF;
+  padding: 1px;
+  border-radius: 1px;
+  height: 100%;
+}
+.micro-pb-col img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 0.5px;
+}
+.micro-stack {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.micro-stack-bg {
+  position: absolute;
+  width: 82%;
+  height: 70%;
+  background: #EAE0D2;
+  border: 1px solid #FFFFFF;
+  border-radius: 1.5px;
+  transform: rotate(-8deg);
+}
+.micro-stack .micro-polaroid {
+  width: 82%;
+  height: 70%;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+.micro-ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+.micro-ticket .micro-polaroid {
+  flex: 1.25;
+  min-height: 0;
+}
+.micro-ticket-stub {
+  flex: 0.85;
+  width: 100%;
+  background: #FFF9EB;
+  border: 0.5px dashed #C7B299;
+  border-radius: 1.5px;
+}
+
+/* --- 9. SWIPEABLE LIGHTBOX GALLERY --- */
+.lightbox-counter {
+  position: absolute;
+  top: 26px;
+  left: 24px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+.lightbox-nav:hover {
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  transform: translateY(-50%) scale(1.08);
+}
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-nav.is-hidden { display: none; }
+
+/* --- 10. YEAR REWIND GRAND FINALE MODAL --- */
+.rewind-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 9, 5, 0.9);
+  backdrop-filter: blur(14px);
+  z-index: 1400;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.rewind-modal.active {
+  display: flex;
+}
+.rewind-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.rewind-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 94vw);
+  max-height: 88vh;
+  background: linear-gradient(160deg, #FFFDF8 0%, #F7EFE2 100%);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 209, 102, 0.5);
+  color: var(--text-dark-primary);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.rewind-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(44, 38, 35, 0.1);
+  color: var(--text-dark-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.rewind-close-btn:hover {
+  background: rgba(200, 106, 88, 0.2);
+}
+
+.rewind-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-right: 36px;
+}
+.rewind-tab-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #DFD2BF;
+  background: #FAF4E8;
+  color: var(--text-dark-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.rewind-tab-btn.active {
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(200, 106, 88, 0.35);
+}
+
+.rewind-pane {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.rewind-pane.active {
+  display: flex;
+}
+.rewind-badge {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-rose);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.rewind-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  color: var(--text-dark-primary);
+  margin-bottom: 14px;
+}
+
+.rewind-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+.rewind-stat-box {
+  background: #FFFFFF;
+  border: 1px solid #EFE4D2;
+  border-radius: 10px;
+  padding: 12px 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.rewind-stat-num {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--accent-rose);
+  line-height: 1.1;
+}
+.rewind-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-dark-secondary);
+  margin-top: 3px;
+}
+.rewind-places-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.rewind-place-chip {
+  background: #F5E9D6;
+  color: #5C4938;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.rewind-cta-btn {
+  background: linear-gradient(135deg, var(--accent-rose), #D47A58);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(200, 106, 88, 0.4);
+  transition: transform 0.2s ease;
+}
+.rewind-cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+.rewind-letter-paper {
+  background: #FFFFFF;
+  border: 1px solid #EFE4D2;
+  border-radius: 10px;
+  padding: 18px 20px;
+  width: 100%;
+  text-align: left;
+  box-shadow: inset 0 0 20px rgba(230, 210, 180, 0.2);
+}
+.rewind-letter-body {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #3E352F;
+}
+.rewind-letter-signoff {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--accent-rose);
+  text-align: right;
+  margin-top: 14px;
+}
+
+/* Mobile refinements for new controls */
+@media (max-width: 768px) {
+  .room-utility-bar {
+    top: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+  .utility-btn-label {
+    display: none;
+  }
+  .utility-pill-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  .utility-icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+}
+
+
+/* ==========================================================================
+   MONTH COVER-PHOTO REEL TRANSITION & MOBILE DESK PROPS STRIP
+   ========================================================================== */
+
+/* Smooth Crossfade & Subtle Tilt when Month Reel Swaps Photos */
+.desk-polaroid,
+.mobile-reel-polaroid {
+  transition: transform 0.35s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+}
+.desk-polaroid img,
+.mobile-reel-polaroid img {
+  object-position: center 25%;
+  transition: opacity 0.25s ease;
+}
+.desk-polaroid img.focus-top,
+.mobile-reel-polaroid img.focus-top { object-position: center 15%; }
+.desk-polaroid img.focus-center,
+.mobile-reel-polaroid img.focus-center { object-position: center 50%; }
+
+.desk-polaroid.is-swapping,
+.mobile-reel-polaroid.is-swapping {
+  opacity: 0.25;
+  transform: scale(0.94) rotate(0deg) !important;
+}
+
+/* Mobile Desk Props Strip (Hidden on Desktop, Fills Mobile Space!) */
+.mobile-desk-strip {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-desk-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(94vw, 420px);
+    margin: 2px auto 0 auto;
+    padding: 4px 6px;
+    z-index: 15;
+    flex-shrink: 0;
+  }
+
+  /* Compact Tilted Month-Reel Polaroid */
+  .mobile-reel-polaroid {
+    position: relative;
+    width: 92px;
+    background: #FFFFFF;
+    padding: 4px 4px 6px 4px;
+    border-radius: 4px;
+    border: none;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+    transform: rotate(-3.5deg);
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  .mobile-reel-polaroid .washi-tape {
+    width: 44px;
+    height: 10px;
+    top: -5px;
+  }
+  .mobile-reel-polaroid img {
+    width: 100%;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+  .mobile-reel-caption {
+    font-family: var(--font-hand);
+    font-size: 0.78rem;
+    color: var(--text-dark-primary);
+    text-align: center;
+    margin-top: 2px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Compact Peelable Sticky Note */
+  .mobile-sticky-note {
+    position: relative;
+    flex: 1;
+    max-width: 175px;
+    min-height: 76px;
+    background: #FFF3B0;
+    border: none;
+    border-radius: 3px;
+    padding: 10px 9px 6px 9px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    transform: rotate(2deg);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  .mobile-sticky-note.is-peeling {
+    transform: rotate(7deg) scale(0.93) translateY(-4px);
+  }
+  .mobile-pin-tack {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+  }
+  .mobile-sticky-text {
+    font-family: var(--font-hand);
+    font-size: 0.92rem;
+    line-height: 1.15;
+    color: #4A3D18;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mobile-peel-hint {
+    font-family: var(--font-sans);
+    font-size: 0.56rem;
+    color: rgba(74, 61, 24, 0.65);
+    text-align: right;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Compact Spinning Mini Vinyl Button */
+  .mobile-vinyl-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  .mobile-vinyl-disc {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #181818 35%, #2B2B2B 48%, #121212 65%, #262626 82%, #111 100%);
+    border: 2px solid #6E4B32;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-vinyl-btn.is-playing .mobile-vinyl-disc {
+    animation: spinVinyl 3.5s linear infinite;
+    border-color: var(--accent-gold);
+  }
+  .mobile-vinyl-label {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-rose);
+    color: #FFFDF8;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-vinyl-label-txt {
+    font-family: var(--font-hand);
+    font-size: 0.85rem;
+    color: var(--accent-gold);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* Extra-short phone viewports: keep everything zero-scroll */
+@media (max-width: 900px) and (max-height: 700px) {
+  .mobile-reel-polaroid { width: 78px; }
+  .mobile-reel-polaroid img { height: 54px; }
+  .mobile-sticky-note { min-height: 62px; padding: 8px 7px 4px 7px; }
+  .mobile-vinyl-disc { width: 44px; height: 44px; }
+}
+
+
+/* ==========================================================================
+   2-PHOTO SIDE-BY-SIDE LAYOUT (IDEAL FOR UNCROPPED PORTRAIT PAIRS)
+   ========================================================================== */
+
+.two-photo-side-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+.two-photo-side-wrap .photo-side {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Keep tape/paperclip from floating detached on uncropped variable-aspect photos */
+.polaroid-print > .washi-tape,
+.polaroid-print > .paper-clip {
+  display: none;
+}
+
+/* Miniature Filmstrip Sketch for 2-Photo Side-by-Side */
+.micro-2p-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+.micro-2p-side .micro-polaroid {
+  width: 100%;
+  height: 82%;
+  min-height: 0;
+  min-width: 0;
+}
+
+
+/* ==========================================================================
+   3-PHOTO COLLAGE LAYOUT & MULTI-PHOTO TICKET STUB SUPPORT
+   ========================================================================== */
+
+.three-photo-collage-wrap {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.three-photo-top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.three-photo-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.three-photo-bottom-row .polaroid-print {
+  width: 72%;
+  height: 100%;
+}
+
+/* Multi-photo top row inside Ticket Stub */
+.ticket-photos-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Miniature Filmstrip Sketch for 3-Photo Collage */
+.micro-3p-collage {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+}
+.micro-3p-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+}
+.micro-3p-bot {
+  flex: 1;
+  min-height: 0;
+  width: 65%;
+  margin: 0 auto;
+}
+.micro-ticket-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  flex: 1.25;
+  min-height: 0;
+  width: 100%;
+}
+
+
+/* ==========================================================================
+   HARD-PRINTED FULL-BLEED COVER PAGE (SINGLE & 2-ROW DUAL PHOTO)
+   ========================================================================== */
+
+.page-inner.cover-hardprint {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-start;
+  background: #1C1410;
+}
+
+.cover-fullbleed-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  z-index: 1;
+}
+.cover-fullbleed-bg.is-single {
+  grid-template-rows: 1fr;
+}
+.cover-fullbleed-bg.is-dual-rows {
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: #FAF6EE;
+}
+
+.cover-fullbleed-slot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.cover-fullbleed-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.cover-fullbleed-slot img.focus-top { object-position: center 15%; }
+.cover-fullbleed-slot img.focus-center { object-position: center 50%; }
+.cover-fullbleed-slot:hover img {
+  transform: scale(1.03);
+}
+
+/* Smooth Dark Editorial Scrim at Top for Crisp Text Legibility */
+.cover-top-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46%;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 10, 6, 0.84) 0%,
+    rgba(16, 10, 6, 0.56) 48%,
+    rgba(16, 10, 6, 0.16) 78%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Floating Editorial Header on Top of Hard-Printed Cover */
+.cover-overlay-header {
+  position: relative;
+  z-index: 5;
+  padding: 16px 18px 8px 18px;
+  width: 100%;
+  pointer-events: none;
+}
+.cover-hardprint .cover-header-decor {
+  margin-bottom: 6px;
+}
+.cover-hardprint .rubber-stamp {
+  background: rgba(18, 12, 8, 0.52);
+  backdrop-filter: blur(4px);
+  color: #FFE4B5;
+  border-color: rgba(255, 224, 160, 0.75);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.cover-hardprint .vibe-sticker {
+  background: rgba(255, 253, 248, 0.92);
+  color: #2C221E;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+.cover-hardprint .cover-title {
+  color: #FFFDF8;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.78), 0 1px 3px rgba(0, 0, 0, 0.85);
+  margin-top: 2px;
+}
+.cover-hardprint .cover-subtitle {
+  color: #FFE9C7;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+.cover-hardprint .page-corner-number {
+  z-index: 6;
+  color: rgba(255, 253, 248, 0.92);
+  background: rgba(16, 10, 6, 0.45);
+  padding: 0 6px;
+  border-radius: 999px;
+}
+
+/* Miniature Filmstrip Thumbnail for Hard-Printed Full-Bleed Cover */
+.micro-cover-hardprint {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr;
+  border-radius: 1.5px;
+  overflow: hidden;
+  position: relative;
+}
+.micro-cover-hardprint.is-dual {
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: #FAF6EE;
+}
+.micro-cover-hardprint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36%;
+  background: linear-gradient(to bottom, rgba(16, 10, 6, 0.65), transparent);
+  pointer-events: none;
+}
+.micro-cover-hardprint img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+
+/* ==========================================================================
+   MINI CLOSED SPIRAL SCRAPBOOKS ON DESK (DESKTOP & MOBILE REORGANIZATION)
+   + NATIVE SCRAPBOOK YEAR REWIND & LOVE LETTER + CHAPTER TOAST
+   ========================================================================== */
+
+/* --- 1. MINI CLOSED SPIRAL SCRAPBOOK CARD --- */
+.desk-mini-scrapbook {
+  position: relative;
+  width: 162px;
+  height: 208px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  flex-shrink: 0;
+}
+.desk-mini-scrapbook.book-tilt-left  { transform: rotate(-4deg); }
+.desk-mini-scrapbook.book-tilt-right { transform: rotate(4deg); }
+.desk-mini-scrapbook.is-swapping {
+  opacity: 0.2;
+  transform: scale(0.92) rotate(0deg) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .desk-mini-scrapbook:hover {
+    transform: translateY(-6px) scale(1.05) rotate(0deg) !important;
+    z-index: 30;
+  }
+}
+
+/* Realistic Left Metallic Spiral Coils on Mini Closed Book */
+.mini-book-spine {
+  position: absolute;
+  left: -6px;
+  top: 10px;
+  bottom: 10px;
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 12;
+  pointer-events: none;
+}
+.mini-book-spine span {
+  display: block;
+  width: 14px;
+  height: 6px;
+  border: 2px solid #DEDEDE;
+  border-bottom-color: #8A8A8A;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Closed Book Hardcover Face + Layered 3D Paper Thickness */
+.mini-book-cover-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px 9px 9px 4px;
+  overflow: hidden;
+  background: #1C1410;
+  border-left: 5px solid #3A2518;
+  box-shadow:
+    3px 4px 0 #F2EAD9,
+    6px 7px 0 #D9CCB6,
+    10px 16px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.mini-book-cover-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr;
+  z-index: 1;
+}
+.mini-book-cover-bg.is-dual {
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  background: #FAF6EE;
+}
+.mini-book-cover-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.mini-book-cover-bg img.focus-top { object-position: center 15%; }
+.mini-book-cover-bg img.focus-center { object-position: center 50%; }
+
+.mini-book-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 10, 6, 0.85) 0%,
+    rgba(16, 10, 6, 0.5) 55%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mini-book-header {
+  position: relative;
+  z-index: 4;
+  padding: 9px 9px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mini-book-stamp {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #FFE4B5;
+  background: rgba(18, 12, 8, 0.58);
+  border: 1px dashed rgba(255, 224, 160, 0.65);
+  padding: 1px 5px;
+  border-radius: 3px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini-book-title {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #FFFDF8;
+  line-height: 1.12;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.mini-book-open-chip {
+  position: relative;
+  z-index: 4;
+  align-self: flex-end;
+  margin: 0 8px 7px 0;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #FFFDF8;
+  background: rgba(200, 106, 88, 0.88);
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* --- 2. MOBILE REORGANIZATION (NOTE + VINYL ABOVE, 2 MINI BOOKS BELOW) --- */
+.mobile-top-desk-strip,
+.mobile-books-strip {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .room-header {
+    padding-top: 2px;
+    margin-bottom: 0;
+  }
+  .room-title {
+    font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+  }
+  .room-subtitle {
+    display: none;
+  }
+
+  /* Above Calendar: Compact Peelable Sticky Note + Spinning Vinyl */
+  .mobile-top-desk-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(94vw, 410px);
+    margin: 2px auto 0 auto;
+    z-index: 15;
+    flex-shrink: 0;
+  }
+  .mobile-top-desk-strip .mobile-sticky-note {
+    flex: 1;
+    max-width: 245px;
+    min-height: 52px;
+    padding: 7px 10px 4px 10px;
+    transform: rotate(-1.5deg);
+  }
+  .mobile-top-desk-strip .mobile-sticky-text {
+    font-size: 0.88rem;
+    -webkit-line-clamp: 2;
+  }
+  .mobile-top-desk-strip .mobile-vinyl-disc {
+    width: 44px;
+    height: 44px;
+  }
+  .mobile-top-desk-strip .mobile-vinyl-label {
+    width: 17px;
+    height: 17px;
+    font-size: 0.6rem;
+  }
+  .mobile-top-desk-strip .mobile-vinyl-label-txt {
+    font-size: 0.78rem;
+  }
+
+  /* Below Calendar: 2 Mini Closed Scrapbooks Laid Side-by-Side on Table! */
+  .mobile-books-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: min(94vw, 420px);
+    margin: 2px auto 0 auto;
+    padding: 4px 0 6px 0;
+    z-index: 15;
+    flex-shrink: 0;
+  }
+
+  .mobile-mini-book {
+    width: 112px;
+    height: 138px;
+  }
+  .mobile-mini-book .mini-book-spine {
+    left: -5px;
+    top: 8px;
+    bottom: 8px;
+  }
+  .mobile-mini-book .mini-book-spine span {
+    width: 11px;
+    height: 5px;
+  }
+  .mobile-mini-book .mini-book-header {
+    padding: 6px 6px 3px 9px;
+  }
+  .mobile-mini-book .mini-book-stamp {
+    font-size: 0.44rem;
+    padding: 1px 4px;
+  }
+  .mobile-mini-book .mini-book-title {
+    font-size: 0.76rem;
+  }
+  .mobile-mini-book .mini-book-open-chip {
+    font-size: 0.54rem;
+    padding: 1.5px 6px;
+    margin: 0 5px 5px 0;
+  }
+}
+
+/* Shorter phone screens: keep 100dvh zero-scroll effortlessly */
+@media (max-width: 900px) and (max-height: 760px) {
+  .mobile-mini-book {
+    width: 96px;
+    height: 114px;
+  }
+  .mobile-top-desk-strip .mobile-sticky-note {
+    min-height: 44px;
+    padding: 5px 8px 3px 8px;
+  }
+  .mobile-top-desk-strip .mobile-vinyl-disc {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* --- 3. CHAPTER TRANSITION TOAST --- */
+.chapter-toast {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgba(34, 20, 12, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 209, 102, 0.65);
+  color: #FFFDF8;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+}
+.chapter-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- 4. NATIVE SCRAPBOOK YEAR REWIND & LOVE LETTER PAGES --- */
+.rewind-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+}
+.rewind-confetti-canvas.active {
+  display: block;
+}
+
+.rewind-page-layout {
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.rewind-page-header {
+  z-index: 5;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.rewind-stamp-pill {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-rose);
+  background: #FFF4E6;
+  border: 1px dashed rgba(200, 106, 88, 0.55);
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.rewind-page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  color: var(--text-dark-primary);
+  line-height: 1.15;
+}
+
+.rewind-book-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 94%;
+  flex: 1;
+  min-height: 0;
+  align-content: center;
+  z-index: 5;
+}
+.rewind-book-stat {
+  background: #FFFFFF;
+  border: 1px solid #EFE4D2;
+  border-radius: 10px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.07);
+}
+.rewind-book-stat .rewind-stat-num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 700;
+  color: var(--accent-rose);
+  line-height: 1.05;
+}
+.rewind-book-stat .rewind-stat-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-dark-secondary);
+  margin-top: 3px;
+}
+
+.rewind-places-wrap {
+  width: 94%;
+  z-index: 5;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+.rewind-places-heading {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--text-dark-secondary);
+  margin-bottom: 5px;
+}
+.rewind-places-wrap .rewind-places-strip {
+  margin-bottom: 0;
+}
+
+/* Native Scrapbook Love Letter Stationery */
+.rewind-book-letter-paper {
+  position: relative;
+  width: 94%;
+  flex: 1;
+  min-height: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      rgba(200, 175, 145, 0.25) 24px
+    ),
+    #FFFFFF;
+  border: 1px solid #EBDCC6;
+  border-radius: 8px;
+  padding: 16px 18px 14px 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  z-index: 5;
+  margin-bottom: 6px;
+}
+.letter-wax-mini {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #D94545, #941B22);
+  color: #FFE9C7;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+.rewind-book-letter-body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 1.45vw, 0.9rem);
+  line-height: 24px;
+  color: #3A302A;
+  padding-right: 22px;
+}
+.rewind-book-letter-signoff {
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  color: var(--accent-rose);
+  text-align: right;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   SPLIT-MONTH CALENDAR SHEET STYLING (E.G. MAY – JUNE 2026)
+   ========================================================================== */
+
+.tent-day.plain-day.split-second-month {
+  background: rgba(200, 106, 88, 0.06);
+  border-radius: 6px;
+}
+.split-month-tag {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-sans);
+  font-size: 0.44rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-rose);
+  line-height: 1;
+  pointer-events: none;
+}
+.tent-day.has-memory .split-month-tag {
+  color: #FFF4D6;
+}
+
+
+/* ==========================================================================
+   NEW SCRAPBOOK LAYOUTS:
+   1. SINGLE-PHOTO PRINTED FILL (single-photo + fill: true / single-photo-fill)
+   2. 2-PHOTO DIAGONAL OVERLAP + PAPER-CUT DOODLES (2-photo-diagonal)
+   3. 2-PHOTO TOP/BOTTOM PRINTED FILL (2-photo-fill-vertical)
+   ========================================================================== */
+
+/* Shared Printed Full-Bleed Page Rules (Header stays, body fills edge-to-edge) */
+.page-inner.is-printed-fill-page {
+  padding: 0;
+  justify-content: flex-start;
+}
+.page-inner.is-printed-fill-page .page-header-banner {
+  margin: 0;
+  padding: 10px 14px 7px 14px;
+  background: var(--paper-cream);
+  border-bottom: 1.5px dashed rgba(160, 128, 100, 0.28);
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+}
+.page-inner.is-printed-fill-page .page-corner-number {
+  bottom: 8px;
+  right: 10px;
+  background: rgba(255, 253, 248, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #3D2B22;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  z-index: 6;
+}
+
+/* 1. Single-Photo Full-Bleed Printed Fill */
+.single-photo-fill-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+  position: relative;
+  z-index: 2;
+}
+.single-photo-fill-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.single-fill-note {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 48px;
+  z-index: 5;
+}
+
+/* 3. Two-Photo Top/Bottom Full-Bleed Printed Fill */
+.two-photo-fill-vertical-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: var(--paper-cream);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+.fill-vertical-slot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  position: relative;
+}
+.fill-vertical-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2. Two-Photo Diagonal Overlapping Layout + Paper-Cut Doodles */
+.two-photo-diagonal-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.diag-photo {
+  position: absolute;
+  width: 66%;
+  height: 65%;
+  display: flex;
+  cursor: zoom-in;
+}
+.diag-photo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.diag-top-left {
+  top: 1%;
+  left: 0.5%;
+  z-index: 2;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.diag-bottom-right {
+  bottom: 1%;
+  right: 0.5%;
+  z-index: 3;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.diag-bottom-right img {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30), 0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* Playful Paper-Cut Sticker Doodles (pasted OVER the photos & tappable!) */
+.papercut-doodle {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 5;
+  filter: drop-shadow(0 4px 7px rgba(45, 26, 16, 0.25));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.papercut-doodle svg {
+  display: block;
+}
+.papercut-doodle.is-wiggling {
+  animation: doodleWiggle 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes doodleWiggle {
+  0%   { transform: scale(1) rotate(0deg); }
+  20%  { transform: scale(1.22) rotate(-14deg); }
+  45%  { transform: scale(1.18) rotate(12deg); }
+  70%  { transform: scale(1.10) rotate(-7deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.doodle-pop-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2000;
+  font-size: 0.95rem;
+  line-height: 1;
+  user-select: none;
+  animation: doodlePopFloat 0.95s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+@keyframes doodlePopFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.4), calc(-50% - 22px)) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 62px)) scale(0.85) rotate(var(--dr, 12deg));
+  }
+}
+.doodle-tr {
+  top: 2%;
+  right: 2%;
+  transform: rotate(11deg);
+}
+.doodle-tr-sub {
+  top: 24%;
+  right: 10%;
+  transform: rotate(-12deg);
+}
+.doodle-bl {
+  bottom: 3%;
+  left: 1%;
+  transform: rotate(-9deg);
+}
+.doodle-bl-sub {
+  bottom: 24%;
+  left: 19%;
+  transform: rotate(15deg);
+}
+/* Dainty corner doodle for single-photo & paste-over-print pages */
+.doodle-single-tr {
+  top: 44px;
+  right: 8px;
+  transform: rotate(10deg) scale(0.82);
+}
+.doodle-single-bl {
+  bottom: 10px;
+  left: 8px;
+  transform: rotate(-9deg) scale(0.82);
+}
+
+/* ==========================================================================
+   DYNAMIC SCRAPBOOK ENHANCEMENTS:
+   - MIXED PAPER STOCKS
+   - VARIED PHOTO ATTACHMENTS (PATTERNED WASHI, PHOTO CORNERS, BRASS CLIP)
+   - POSTAGE STAMP & TORN-EDGE PHOTO FRAMES
+   - PASTE-OVER-FADED-PRINT SINGLE PHOTO LAYERED LAYOUT
+   ========================================================================== */
+
+/* Subtle Mixed Journal Paper Stocks */
+.page-inner.paper-stock-plain {
+  background-color: var(--paper-cream);
+}
+.page-inner.paper-stock-dotgrid {
+  background-color: #FBF7F0;
+  background-image: radial-gradient(rgba(154, 122, 92, 0.24) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.page-inner.paper-stock-lined {
+  background-color: #FDF9F1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(166, 134, 102, 0.14) 23px,
+    rgba(166, 134, 102, 0.14) 24px
+  );
+}
+.page-inner.paper-stock-grid {
+  background-color: #F9F4EA;
+  background-image:
+    linear-gradient(to right, rgba(160, 128, 96, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 128, 96, 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Patterned Washi Tape Varieties */
+.washi-pattern-gingham {
+  background-color: rgba(247, 178, 189, 0.72) !important;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.42) 50%, transparent 50%) !important;
+  background-size: 8px 8px !important;
+}
+.washi-pattern-polka {
+  background-color: rgba(250, 214, 137, 0.74) !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 1.5px, transparent 1.6px) !important;
+  background-size: 7px 7px !important;
+}
+.washi-pattern-stripes {
+  background-color: rgba(176, 218, 206, 0.72) !important;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.45) 0px,
+    rgba(255, 255, 255, 0.45) 3px,
+    transparent 3px,
+    transparent 7px
+  ) !important;
+}
+.washi-pattern-kraft {
+  background-color: rgba(214, 180, 136, 0.76) !important;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(130, 92, 52, 0.08) 0px,
+    rgba(130, 92, 52, 0.08) 2px,
+    transparent 2px,
+    transparent 6px
+  ) !important;
+}
+
+/* Mini Brass Paperclip */
+.brass-paperclip-pin {
+  position: absolute;
+  top: -12px;
+  right: 18%;
+  z-index: 5;
+  pointer-events: none;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.26));
+}
+
+/* Postage-Stamp Scalloped Photo Frame */
+.polaroid-print.frame-postage-stamp img {
+  border: none !important;
+  padding: 9px;
+  background:
+    radial-gradient(circle at 0 50%, transparent 4.2px, #FFFDF8 4.4px) left center / 51% 14px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 4.2px, #FFFDF8 4.4px) right center / 51% 14px repeat-y;
+  filter: drop-shadow(0 8px 16px rgba(42, 24, 14, 0.26));
+  border-radius: 2px;
+}
+
+/* Torn Deckle-Paper Edge Frame */
+.polaroid-print.frame-torn-paper img {
+  border: none !important;
+  padding: 8px;
+  background: #FFFDF8;
+  clip-path: polygon(
+    1% 2%, 9% 0.5%, 18% 2.2%, 28% 0.8%, 39% 2%, 51% 0.6%, 63% 2.1%, 74% 0.7%, 85% 2%, 94% 0.8%, 99% 2.5%,
+    98.5% 15%, 99.6% 29%, 98.3% 44%, 99.5% 59%, 98.4% 74%, 99.6% 88%, 98.8% 98.5%,
+    90% 99.4%, 79% 97.8%, 68% 99.5%, 56% 98%, 45% 99.4%, 33% 98.1%, 21% 99.5%, 10% 98%, 1.5% 99%,
+    0.5% 86%, 1.8% 72%, 0.6% 57%, 1.9% 42%, 0.7% 27%, 1.7% 13%
+  );
+  filter: drop-shadow(0 8px 15px rgba(42, 24, 14, 0.25));
+}
+
+/* Paste-Over-Faded-Print Single Photo Layered Layout */
+.single-layered-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 20px 22px 20px;
+  overflow: hidden;
+  z-index: 2;
+}
+.single-layered-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.single-layered-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.26;
+  filter: saturate(0.75) sepia(0.18) blur(1.4px);
+  transform: scale(1.04);
+  display: block;
+}
+.single-layered-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(253, 248, 240, 0.12) 0%, rgba(253, 248, 240, 0.42) 100%);
+}
+.single-layered-fg {
+  position: relative;
+  z-index: 3;
+  max-width: 82%;
+  max-height: 84%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+.single-layered-fg img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 16px 34px rgba(32, 18, 10, 0.34), 0 4px 10px rgba(32, 18, 10, 0.18);
+}
+
+/* Filmstrip preview for Paste-Over-Print */
+.micro-single-layered {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.micro-layered-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.micro-layered-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: blur(0.6px);
+}
+.micro-layered-fg {
+  position: relative;
+  z-index: 2;
+  width: 68%;
+  height: 74%;
+  padding: 1.5px;
+  background: #FFFDF8;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.32);
+  transform: rotate(-3deg);
+}
+.micro-layered-fg .micro-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Single-Page Cover-Only Scrapbook (Desktop & Mobile Centered Keepsake Card) */
+.scrapbook-book.is-cover-only {
+  width: min(440px, 88vw) !important;
+  max-width: 440px;
+}
+.scrapbook-book.is-cover-only .scrapbook-page.page-right {
+  width: 100%;
+  border-radius: 6px 14px 14px 6px;
+}
+
+@media (max-width: 520px) {
+  .doodle-tr svg { width: 62px; height: 56px; }
+  .doodle-tr-sub svg { width: 38px; height: 33px; }
+  .doodle-bl svg { width: 58px; height: 61px; }
+  .doodle-bl-sub svg { width: 32px; height: 32px; }
+}
+
+/* Mini Filmstrip Thumbnails for the 3 New Layouts */
+.micro-single-fill {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.micro-fill-header {
+  height: 5px;
+  background: var(--paper-cream);
+  border-bottom: 1px dashed rgba(160, 128, 100, 0.35);
+  flex-shrink: 0;
+}
+.micro-single-fill .micro-img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.micro-2p-fill-vert {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.micro-fill-rows {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.5px;
+  background: var(--paper-cream);
+}
+.micro-fill-rows .micro-img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.micro-2p-diag {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.micro-2p-diag .micro-polaroid {
+  position: absolute;
+  width: 64%;
+  height: 62%;
+  padding: 1.5px;
+  background: #FFFDF8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.micro-2p-diag .micro-diag-tl {
+  top: 3px;
+  left: 2px;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+.micro-2p-diag .micro-diag-br {
+  bottom: 3px;
+  right: 2px;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+.micro-2p-diag .micro-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

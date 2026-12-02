@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our Story • Through the Days</title>
+
+  <!-- Google Fonts: Editorial Serif + Warm Handwriting + Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Room Lighting, Lamp Glow & Floating Golden Dust Motes -->
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+  <div class="ambient-dust" id="ambient-dust" aria-hidden="true"></div>
+
+  <!-- ============================================== -->
+  <!-- WAX-SEALED ANNIVERSARY ENVELOPE INTRO OVERLAY  -->
+  <!-- ============================================== -->
+  <div id="intro-envelope-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="envelope-stage">
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter" id="envelope-letter">
+          <div class="letter-inner">
+            <p class="letter-to" id="intro-letter-to">To my dearest Chandrima,</p>
+            <h2 class="letter-title" id="intro-letter-title">Happy 1st Anniversary, My Love ❤️</h2>
+            <p class="letter-body" id="intro-letter-body"></p>
+            <button id="btn-enter-story" class="letter-enter-btn">Open Our Story ✨</button>
+          </div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap" id="envelope-flap"></div>
+        <button class="wax-seal-btn" id="btn-wax-seal" aria-label="Break wax seal to open letter">
+          <span class="wax-seal-heart">♥</span>
+          <span class="wax-seal-date" id="intro-seal-date">1 JAN</span>
+        </button>
+      </div>
+      <p class="envelope-prompt" id="envelope-prompt">Tap the wax seal to open your anniversary letter ✨</p>
+      <button id="btn-skip-intro" class="skip-intro-btn">Skip to Desk Calendar →</button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="app-container">
+
+    <!-- ============================================== -->
+    <!-- VIEW 1: COZY ROOM DESK & TENT FLIP CALENDAR    -->
+    <!-- ============================================== -->
+    <main id="calendar-view" class="view active-view room-desk-scene">
+      <!-- Top-Right Subtle Room Controls (Rewind, Envelope, Lamp, Sound) -->
+      <div class="room-utility-bar">
+        <button id="btn-open-rewind" class="utility-pill-btn rewind-trigger-btn" title="Open Year Rewind & Anniversary Letter Scrapbook">
+          <span>✨</span>
+          <span class="utility-btn-label">Year Rewind</span>
+        </button>
+        <button id="btn-replay-envelope" class="utility-icon-btn" title="Open Anniversary Envelope" aria-label="Open Anniversary Envelope">💌</button>
+        <button id="btn-lamp-toggle" class="utility-icon-btn" title="Toggle Cozy Candlelight Mode" aria-label="Toggle Cozy Candlelight Mode">🕯️</button>
+        <button id="btn-sfx-toggle" class="utility-icon-btn" title="Toggle Paper & Chime Sounds" aria-label="Toggle Sound Effects">🔊</button>
+      </div>
+
+      <!-- Top Room Header -->
+      <header class="room-header">
+        <div class="couple-pill">
+          <span class="heart-icon">♥</span>
+          <span id="config-couple-names">Mukut & Chandrima</span>
+          <span class="days-together-sep" id="days-together-sep">•</span>
+          <span class="days-together-badge" id="days-together-badge">Day 1</span>
+        </div>
+        <h1 class="room-title" id="config-page-title">Our Story • Through the Days</h1>
+        <p class="room-subtitle" id="config-page-subtitle">A collection of days we've shared, one memory at a time.</p>
+      </header>
+
+      <!-- Mobile-Only Top Strip (Above Calendar: Peelable Sticky Note + Spinning Vinyl Player) -->
+      <div class="mobile-top-desk-strip" id="mobile-top-desk-strip">
+        <button type="button" class="mobile-sticky-note" id="mobile-sticky-note" title="Tap to peel for another note">
+          <span class="mobile-pin-tack">📌</span>
+          <p class="mobile-sticky-text" id="mobile-sticky-text">"Every date with you is a core memory..."</p>
+          <span class="mobile-peel-hint">tap ↻</span>
+        </button>
+
+        <button type="button" class="mobile-vinyl-btn" id="mobile-vinyl-btn" title="Play / Pause Romantic Melody" aria-label="Play or pause romantic music">
+          <div class="mobile-vinyl-disc">
+            <div class="mobile-vinyl-label">♥</div>
+          </div>
+          <span class="mobile-vinyl-label-txt" id="mobile-vinyl-txt">Play ♪</span>
+        </button>
+      </div>
+
+      <!-- The Desk Surface (Tent Calendar in Center + Mini Closed Scrapbooks & Props on Sides) -->
+      <section class="desk-surface-stage">
+        
+        <!-- Left Desk Accessories (Desktop: Mini Closed Scrapbook #1 + Sticky Note) -->
+        <div class="desk-prop-area desk-left-props">
+          <button type="button" class="desk-mini-scrapbook book-tilt-left" id="desk-book-left" aria-label="Open scrapbook">
+            <!-- Mini closed spiral scrapbook rendered dynamically by app.js -->
+          </button>
+
+          <button type="button" class="desk-sticky-note sticky-tilt-right" id="desk-sticky-note" title="Tap to peel for another note">
+            <span class="pin-tack">📌</span>
+            <p class="sticky-handwriting" id="desk-sticky-text">"Every date with you is a core memory..."</p>
+            <span class="sticky-peel-hint">tap to peel ↻</span>
+          </button>
+        </div>
+
+        <!-- Centerpiece: Traditional Tent Flip Calendar with Top Spiral -->
+        <div class="tent-calendar-wrapper">
+          
+          <!-- Hover Polaroid Peek (Desktop) -->
+          <div id="calendar-hover-peek" class="calendar-hover-peek" aria-hidden="true">
+            <img id="hover-peek-img" src="" alt="" />
+            <p id="hover-peek-title"></p>
+          </div>
+
+          <!-- Top Spiral Wire Binder on Triangular Stand -->
+          <div class="tent-calendar-stand">
+            <div class="tent-top-spiral" id="tent-top-spiral" aria-hidden="true">
+              <!-- Top spiral metal coils injected by app.js -->
+            </div>
+          </div>
+
+          <!-- The Month Sheet (Flips Upward!) -->
+          <div class="tent-calendar-card" id="tent-calendar-card">
+            <!-- Current month sheet rendered dynamically by app.js -->
+          </div>
+
+          <!-- Upward Flip Controls -->
+          <div class="tent-flip-controls">
+            <button id="btn-month-prev" class="tent-flip-btn" aria-label="Previous Month">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+              <span>Prev Month</span>
+            </button>
+            <span class="tent-flip-hint">Flip Month</span>
+            <button id="btn-month-next" class="tent-flip-btn" aria-label="Next Month">
+              <span>Next Month</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right Desk Accessories (Desktop: Mini Closed Scrapbook #2 + Coffee Mug & Vinyl) -->
+        <div class="desk-prop-area desk-right-props">
+          <button type="button" class="desk-mini-scrapbook book-tilt-right" id="desk-book-right" aria-label="Open scrapbook">
+            <!-- Mini closed spiral scrapbook rendered dynamically by app.js -->
+          </button>
+
+          <div class="desk-bottom-props-row">
+            <!-- Interactive Steaming Coffee Mug -->
+            <button type="button" class="desk-coffee-mug" id="desk-coffee-mug" title="Tap for warm coffee love ☕">
+              <div class="mug-hearts-container" id="mug-hearts-container" aria-hidden="true"></div>
+              <div class="steam-vapors">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mug-body">
+                <span class="mug-heart">☕</span>
+              </div>
+              <div class="mug-handle"></div>
+            </button>
+
+            <!-- Mini Spinning Vinyl Record Player -->
+            <button type="button" class="desk-vinyl-player" id="desk-vinyl-player" title="Play / Pause Romantic Melody 🎵" aria-label="Play or pause romantic music">
+              <div class="vinyl-disc" id="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label">♥</div>
+              </div>
+              <div class="vinyl-tonearm"></div>
+              <span class="vinyl-status-tag" id="vinyl-status-tag">Play ♪</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Mobile-Only Bottom Desk Strip (Below Calendar: 2 Mini Closed Scrapbooks Laid on Table!) -->
+      <div class="mobile-books-strip" id="mobile-books-strip">
+        <button type="button" class="desk-mini-scrapbook mobile-mini-book book-tilt-left" id="mobile-book-left" aria-label="Open scrapbook">
+          <!-- Mini closed spiral scrapbook #1 rendered by app.js -->
+        </button>
+        <button type="button" class="desk-mini-scrapbook mobile-mini-book book-tilt-right" id="mobile-book-right" aria-label="Open scrapbook">
+          <!-- Mini closed spiral scrapbook #2 rendered by app.js -->
+        </button>
+      </div>
+
+      <!-- Room Footer: Miniature Month Filmstrip -->
+      <footer class="room-footer">
+        <div class="calendar-mini-strip" id="calendar-mini-strip">
+          <!-- Miniature month cards generated by app.js -->
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <!-- ============================================== -->
+  <!-- VIEW 2: 3D SPIRAL SCRAPBOOK STAGE             -->
+  <!-- ============================================== -->
+  <main id="date-view" class="scrapbook-stage" style="display: none;">
+    <!-- Gentle Falling Petals Canvas (Active during Year Rewind Finale Scrapbook!) -->
+    <canvas id="rewind-confetti-canvas" class="rewind-confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle Chapter Transition Toast -->
+    <div id="chapter-toast" class="chapter-toast" aria-live="polite"></div>
+
+    <!-- Top Desk Navigation Bar -->
+    <header class="scrapbook-top-bar">
+      <button id="btn-back-to-calendar" class="scrapbook-back-btn" title="Back to Calendar" aria-label="Back to Calendar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+          <line x1="16" x2="16" y1="2" y2="6"/>
+          <line x1="8" x2="8" y1="2" y2="6"/>
+          <line x1="3" x2="21" y1="10" y2="10"/>
+        </svg>
+      </button>
+
+      <div class="scrapbook-title-pill" id="scrapbook-title-pill">
+        <span class="pill-dot">●</span>
+        <span id="date-quick-badge">Feb 7, 2026 • Cafe Tea & Me</span>
+      </div>
+
+      <div class="date-jump-nav">
+        <button id="btn-slideshow-toggle" class="nav-arrow-btn" title="Auto-Play Pages" aria-label="Toggle Auto-Play Slideshow">
+          <svg id="slideshow-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg id="slideshow-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button id="btn-scrapbook-music" class="nav-arrow-btn" title="Toggle Background Melody" aria-label="Toggle Background Music">♪</button>
+        <button id="btn-prev-memory" class="nav-arrow-btn" title="Previous Date" aria-label="Previous Date">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="btn-next-memory" class="nav-arrow-btn" title="Next Date" aria-label="Next Date">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- The 3D Spiral Book Stage -->
+    <div class="book-viewport" id="book-viewport">
+      
+      <!-- Page Turn Button (Left) -->
+      <button id="btn-book-prev" class="book-turn-arrow turn-left" aria-label="Previous Page">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
+      <!-- The Real Scrapbook Physical Container -->
+      <div class="scrapbook-book" id="scrapbook-book">
+        
+        <!-- Left Page Container (Desktop spread / previous page) -->
+        <article class="book-page page-left" id="page-left">
+          <!-- Injected dynamically by app.js -->
+        </article>
+
+        <!-- Center Spiral Wire Binder Rings -->
+        <div class="spiral-binding" id="spiral-binding" aria-hidden="true">
+          <!-- Coils dynamically generated -->
+        </div>
+
+        <!-- Right Page Container (Desktop spread / active page) -->
+        <article class="book-page page-right" id="page-right">
+          <!-- Injected dynamically by app.js -->
+        </article>
+
+      </div>
+
+      <!-- Page Turn Button (Right) -->
+      <button id="btn-book-next" class="book-turn-arrow turn-right" aria-label="Next Page">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+    </div>
+
+    <!-- Bottom Scrapbook Bar: Miniature Pages Filmstrip & Turn Hint -->
+    <footer class="scrapbook-bottom-bar">
+      <!-- Miniature Page Filmstrip View -->
+      <div class="scrapbook-mini-filmstrip-wrap">
+        <span class="mini-filmstrip-label">Pages:</span>
+        <div class="scrapbook-mini-filmstrip" id="scrapbook-mini-filmstrip">
+          <!-- Miniature page micro-cards dynamically injected by app.js -->
+        </div>
+      </div>
+
+      <div class="page-turn-hint">
+        <span id="page-counter-badge">Spread 1 of 2</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- LIGHTBOX MODAL (Swipeable Fullscreen Gallery)  -->
+  <!-- ============================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">✕</button>
+    <span class="lightbox-counter" id="lightbox-counter"></span>
+
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <div class="lightbox-content" id="lightbox-content">
+      <img id="lightbox-img" src="" alt="Enlarged photo" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Optional Custom MP3 Audio Element -->
+  <audio id="bg-music-audio" loop preload="none"></audio>
+
+  <!-- Data & Application Logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

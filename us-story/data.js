@@ -1,0 +1,800 @@
+/**
+ * US - OUR STORY TIMELINE DATA
+ * -------------------------------------------------------------
+ * Proposal Date / Anniversary: 1 January 2026 (1st Anniversary!)
+ * Actual documented dates start from 2026-02-07.
+ *
+ * Layouts available per inside page:
+ *  - single-photo
+ *  - 2-photo-side      (best for portrait pairs)
+ *  - 2-photo-vertical  (best for landscape pairs)
+ *  - 2-photo-1-note
+ *  - 2x2-grid
+ *  - diary-entry
+ *  - photobooth-strip
+ *  - polaroid-stack    (tap top photo to peel & shuffle!)
+ *  - ticket-stub
+ */
+
+const STORY_CONFIG = {
+  coupleNames: "Mukut & Chandrima",
+  pageTitle: "Our Story • Through the Days",
+  pageSubtitle: "A collection of days we've shared, one memory at a time.",
+  anniversaryDate: "2026-01-01",
+  // Custom split-month calendar sheets (merges trips spanning across month boundaries!)
+  customCalendarSheets: [
+    {
+      id: "2026-05-06",
+      monthName: "May – June 2026",
+      monthShort: "May–Jun '26",
+      startDate: "2026-05-17",
+      endDate: "2026-06-20"
+    }
+  ],
+  // Optional: drop an mp3 file in us-story/audio/our-song.mp3 and set path here.
+  // When empty, a gentle built-in romantic music-box melody plays on the vinyl player!
+  bgMusicUrl: "",
+  bgMusicTitle: "Our Anniversary Melody",
+
+  // Wax-Sealed Envelope Intro Letter
+  introLetter: {
+    sealText: "1 JAN",
+    to: "To my dearest Chandrima,",
+    title: "Happy 1st Anniversary, My Love ❤️",
+    message: "One whole magical year since 1st January 2026 — full of laughter, cozy coffees, evening walks, and tiny moments that turned into my favorite core memories.\n\nI put together this little desk calendar & scrapbook of our first year together so we can flip through our days, one page at a time.",
+    buttonText: "Open Our Story ✨"
+  },
+
+  // Peelable Sticky Notes on the Desk (click to cycle!)
+  deskNotes: [
+    "\"Every date with you is a core memory...\"",
+    "\"Still my favorite person to sit across a café table from ☕\"",
+    "\"Reminder: You're ridiculously cute when you smile ✨\"",
+    "\"Fairy lights, coffee dates & endless laughs with you ♥\"",
+    "\"Thank you for making ordinary days feel unforgettable ✨\"",
+    "\"Here's to a thousand more dates together ❤️\""
+  ],
+
+  // Grand Finale Year Rewind Love Letter
+  finaleLetter: {
+    badge: "HAPPY 1ST ANNIVERSARY • 1 JANUARY",
+    heading: "Here's to Every Chapter Ahead",
+    body: "Looking back at all these dates and moments from our very first year together reminds me just how lucky I am to walk through life with you.\n\nWhether we're sharing warm coffees at Cafe Tea & Me or wandering under fairy lights at Saras Mela — home is wherever you are.\n\nThank you for being my quiet peace, my biggest smile, and my favorite story to write.",
+    signOff: "Forever yours, Mukut ❤️"
+  }
+};
+
+const MEMORIES = [
+  {
+    id: "2026-02-07",
+    date: "2026-02-07",
+
+    // PAGE 0: FRONT COVER
+    cover: {
+      title: "Rose Day",
+      subtitle: "",
+      stamp: "07 FEB 2026",
+      vibe: "☕ Cafe Tea & Me",
+      tag: "Rose Day",
+      location: "Cafe Tea & Me",
+      heroPhoto: {
+        src: "images/2026-02-07/PXL_20260207_142637746.jpg"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "3-photo-collage",
+        pageHeader: "Cafe Tea & Me • 07 Feb 2026",
+        photos: [
+          { src: "images/2026-02-07/PXL_20260207_140723772.jpg" },
+          { src: "images/2026-02-07/PXL_20260207_140839677.jpg" },
+          { src: "images/2026-02-07/PXL_20260207_141057455.jpg" }
+        ]
+      },
+      {
+        layout: "ticket-stub",
+        pageHeader: "Cafe Tea & Me • 07 Feb 2026",
+        photos: [
+          { src: "images/2026-02-07/PXL_20260207_140456204.jpg" },
+          { src: "images/2026-02-07/PXL_20260207_140950503.jpg" }
+        ],
+        ticket: {
+          venue: "CAFE TEA & ME",
+          date: "07 FEB 2026 • ROSE DAY",
+          items: [
+            { name: "2x Warm Coffees", price: "PRICELESS" },
+            { name: "Hours of Conversation", price: "UNLIMITED" }
+          ],
+          footer: "ADMIT TWO • FOREVER ♥"
+        }
+      }
+    ],
+
+    // CLOSING PAGE
+    closing: {
+      badge: "Rose Day 🌹",
+      awardTitle: "Rose Day ☕",
+      note: "P.S. Happy Rose Day! ❤️",
+      sticker: "heart-sparkle"
+    }
+  },
+
+  {
+    id: "2026-02-08",
+    date: "2026-02-08",
+
+    // PAGE 0: FRONT COVER
+    cover: {
+      title: "Chocolate Day",
+      subtitle: "",
+      stamp: "08 FEB 2026",
+      vibe: "🎡 Saras Mela",
+      tag: "Chocolate Day",
+      location: "Saras Mela",
+      heroPhoto: {
+        src: "images/2026-02-08/PXL_20260208_120538766.jpg"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "2x2-grid",
+        pageHeader: "Saras Mela • 08 Feb 2026",
+        items: [
+          { type: "photo", src: "images/2026-02-08/PXL_20260208_114652768.PORTRAIT.jpg" },
+          { type: "photo", src: "images/2026-02-08/PXL_20260208_114943058.PORTRAIT.jpg" },
+          { type: "photo", src: "images/2026-02-08/PXL_20260208_115336799.PORTRAIT.jpg" },
+          { type: "photo", src: "images/2026-02-08/PXL_20260208_115443674.PORTRAIT.jpg" }
+        ],
+        note: "Obviously matching poses"
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Saras Mela • 08 Feb 2026",
+        photo: {
+          src: "images/2026-02-08/PXL_20260208_114423836.jpg"
+        }
+      },
+      {
+        layout: "polaroid-stack",
+        pageHeader: "Saras Mela • 08 Feb 2026",
+        photos: [
+          { src: "images/2026-02-08/PXL_20260208_120158982.jpg" },
+          { src: "images/2026-02-08/PXL_20260208_121659937.NIGHT.jpg" }
+        ],
+        note: "Do you remember something while clicking these photos?"
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Saras Mela • 08 Feb 2026",
+        photos: [
+          { src: "images/2026-02-08/PXL_20260208_120648041.jpg" },
+          { src: "images/2026-02-08/PXL_20260208_120839345.PORTRAIT.webp" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Saras Mela • 08 Feb 2026",
+        photo: {
+          src: "images/2026-02-08/PXL_20260208_144300596.jpg"
+        }
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "Saras Mela • 08 Feb 2026",
+        photos: [
+          { src: "images/2026-02-08/PXL_20260208_152605370.PORTRAIT.webp" },
+          { src: "images/2026-02-08/PXL_20260208_153304993.PORTRAIT.jpg" }
+        ]
+      }
+    ],
+
+    // CLOSING PAGE
+    closing: {
+      badge: "Chocolate Day 🍫",
+      awardTitle: "Chocolate Day ✨",
+      note: "P.S. Happy Chocolate Day! ❤️",
+      sticker: "festive-star"
+    }
+  },
+
+  {
+    id: "2026-02-11",
+    date: "2026-02-11",
+
+    // PAGE 0: FRONT COVER (Full-Bleed Thumb Heart Photo)
+    cover: {
+      title: "Promise Day",
+      subtitle: "",
+      stamp: "11 FEB 2026",
+      vibe: "☕ Cafe Tea & Me",
+      tag: "Promise Day",
+      location: "Cafe Tea & Me",
+      heroPhoto: {
+        src: "images/2026-02-11/PXL_20260211_090611541.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        photos: [
+          { src: "images/2026-02-11/PXL_20260211_101125843.jpg" },
+          { src: "images/2026-02-11/PXL_20260211_101008627.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        photos: [
+          { src: "images/2026-02-11/PXL_20260211_091215845.jpg" },
+          { src: "images/2026-02-11/PXL_20260211_092751855.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        photo: {
+          src: "images/2026-02-11/Screenshot_20261127-230016~3.jpg"
+        }
+      }
+    ],
+
+    // CLOSING PAGE
+    closing: {
+      badge: "Promise Day 🤙",
+      awardTitle: "Promise Day ☕",
+      note: "P.S. Happy Promise Day! ❤️",
+      sticker: "heart-sparkle"
+    }
+  },
+
+  {
+    id: "2026-02-13",
+    date: "2026-02-13",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Couple Portrait)
+    cover: {
+      title: "Kiss Day",
+      subtitle: "",
+      stamp: "13 FEB 2026",
+      vibe: "🍽️ The Elite",
+      tag: "Kiss Day",
+      location: "The Elite",
+      heroPhoto: {
+        src: "images/2026-02-13/PXL_20260213_110125620.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        pageHeader: "The Elite • 13 Feb 2026",
+        photo: {
+          src: "images/2026-02-13/PXL_20260213_101003563.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "The Elite • 13 Feb 2026",
+        photo: {
+          src: "images/2026-02-13/PXL_20260213_105546092.jpg"
+        }
+      },
+      {
+        layout: "2-photo-fill-vertical",
+        pageHeader: "The Elite • 13 Feb 2026",
+        photos: [
+          { src: "images/2026-02-13/PXL_20260213_105609347.jpg", focus: "top" },
+          { src: "images/2026-02-13/1770988268402.jpg", focus: "top" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "The Elite • 13 Feb 2026",
+        photo: {
+          src: "images/2026-02-13/PXL_20260213_113200520.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-05-28",
+    date: "2026-05-28",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Shadow Photo)
+    cover: {
+      title: "Ice Cream & Park Date",
+      subtitle: "",
+      stamp: "28 MAY 2026",
+      vibe: "🍨 BR & Eco Park",
+      tag: "May '26",
+      location: "Baskin Robbins & Eco Park",
+      locations: ["Baskin Robbins", "Eco Park"],
+      heroPhoto: {
+        src: "images/2026-05-28/PXL_20260528_103817210.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photo: {
+          src: "images/2026-05-28/PXL_20260528_105758423.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        frame: "stamp",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photo: {
+          src: "images/2026-05-28/PXL_20260528_110319666.jpg"
+        }
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        items: [
+          { type: "photo", src: "images/2026-05-28/PXL_20260528_110102997.jpg" },
+          { type: "photo", src: "images/2026-05-28/PXL_20260528_110151415.jpg" },
+          { type: "photo", src: "images/2026-05-28/PXL_20260528_111456946.jpg" },
+          { type: "photo", src: "images/2026-05-28/PXL_20260528_111514773.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photos: [
+          { src: "images/2026-05-28/PXL_20260528_114758526.jpg" },
+          { src: "images/2026-05-28/PXL_20260528_115203973.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photos: [
+          { src: "images/2026-05-28/PXL_20260528_121522274.jpg" },
+          { src: "images/2026-05-28/PXL_20260528_122647023.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-05-29",
+    date: "2026-05-29",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Couple Selfie)
+    cover: {
+      title: "Movie Date",
+      subtitle: "",
+      stamp: "29 MAY 2026",
+      vibe: "🎬 Rupashi & BR",
+      tag: "May '26",
+      location: "Rupashi Theatre & Baskin Robbins",
+      locations: ["Rupashi Theatre", "Baskin Robbins"],
+      heroPhoto: {
+        src: "images/2026-05-29/PXL_20260529_121128241.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "2-photo-side",
+        pageHeader: "Rupashi & BR • 29 May 2026",
+        photos: [
+          { src: "images/2026-05-29/PXL_20260529_090550886.jpg" },
+          { src: "images/2026-05-29/PXL_20260529_090625397.jpg" }
+        ]
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Rupashi & BR • 29 May 2026",
+        items: [
+          { type: "photo", src: "images/2026-05-29/PXL_20260529_085815539.jpg" },
+          { type: "photo", src: "images/2026-05-29/PXL_20260529_085844138.jpg" },
+          { type: "photo", src: "images/2026-05-29/PXL_20260529_085846877.jpg" },
+          { type: "photo", src: "images/2026-05-29/PXL_20260529_092654374.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Rupashi & BR • 29 May 2026",
+        photo: {
+          src: "images/2026-05-29/PXL_20260529_120809867.PORTRAIT.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        frame: "torn",
+        pageHeader: "Rupashi & BR • 29 May 2026",
+        photo: {
+          src: "images/2026-05-29/PXL_20260529_123129301.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-05-31",
+    date: "2026-05-31",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Hand-Holding Photo)
+    cover: {
+      title: "Shopping Time",
+      subtitle: "",
+      stamp: "31 MAY 2026",
+      vibe: "🛍️ Polo Central Mall",
+      tag: "May '26",
+      location: "Polo Central Mall",
+      heroPhoto: {
+        src: "images/2026-05-31/PXL_20260531_122431821.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        pageHeader: "Polo Central Mall • 31 May 2026",
+        photo: {
+          src: "images/2026-05-31/PXL_20260531_122808152.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Polo Central Mall • 31 May 2026",
+        photo: {
+          src: "images/2026-05-31/PXL_20260531_125300184.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Polo Central Mall • 31 May 2026",
+        photo: {
+          src: "images/2026-05-31/PXL_20260531_125805996.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Polo Central Mall • 31 May 2026",
+        photo: {
+          src: "images/2026-05-31/PXL_20260531_134650385.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Polo Central Mall • 31 May 2026",
+        photo: {
+          src: "images/2026-05-31/PXL_20260531_134951678.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-06-01",
+    date: "2026-06-01",
+
+    // PAGE 0: FRONT COVER (2-Row Hard-Printed Close-Up Selfies)
+    cover: {
+      title: "5 Months Anniversary Date",
+      subtitle: "",
+      stamp: "01 JUN 2026",
+      vibe: "🧋 Sippin' Stories",
+      tag: "June '26",
+      location: "Sippin' Stories",
+      heroPhotos: [
+        { src: "images/2026-06-01/PXL_20260601_142607026.jpg", focus: "center" },
+        { src: "images/2026-06-01/PXL_20260601_142636404.jpg", focus: "center" }
+      ]
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Sippin' Stories • 01 Jun 2026",
+        photo: {
+          src: "images/2026-06-01/PXL_20260601_135625450.jpg"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Sippin' Stories • 01 Jun 2026",
+        photos: [
+          { src: "images/2026-06-01/PXL_20260601_135424358.jpg" },
+          { src: "images/2026-06-01/PXL_20260601_135544208.jpg" }
+        ]
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Sippin' Stories • 01 Jun 2026",
+        items: [
+          { type: "photo", src: "images/2026-06-01/PXL_20260601_142431747.jpg" },
+          { type: "photo", src: "images/2026-06-01/PXL_20260601_142513516.jpg" },
+          { type: "photo", src: "images/2026-06-01/PXL_20260601_142527379.jpg" },
+          { type: "photo", src: "images/2026-06-01/PXL_20260601_142538510.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-06-02",
+    date: "2026-06-02",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Birthday Boy with Cake)
+    cover: {
+      title: "Mukutu Birthday",
+      subtitle: "",
+      stamp: "02 JUN 2026",
+      vibe: "🎂 Aquilaria",
+      tag: "Birthday",
+      location: "Aquilaria",
+      heroPhoto: {
+        src: "images/2026-06-02/IMG-20260602-WA0155.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES (14 Pages — All 26 Photos)
+    pages: [
+      {
+        layout: "single-photo",
+        frame: "stamp",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/PXL_20260602_101050442.jpg"
+        }
+      },
+      {
+        layout: "3-photo-collage",
+        variant: "top-1-bottom-2",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photos: [
+          { src: "images/2026-06-02/PXL_20260602_095049512.jpg" },
+          { src: "images/2026-06-02/PXL_20260602_102441256.jpg" },
+          { src: "images/2026-06-02/PXL_20260602_124000556.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photos: [
+          { src: "images/2026-06-02/IMG-20260602-WA0074.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0159.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/IMG-20260602-WA0144.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        items: [
+          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0098.jpg" },
+          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0110.jpg" },
+          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0132.jpg" },
+          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0135.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photos: [
+          { src: "images/2026-06-02/PXL_20260602_123240829.jpg" },
+          { src: "images/2026-06-02/PXL_20260602_123247842.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photos: [
+          { src: "images/2026-06-02/PXL_20260602_123019204.jpg" },
+          { src: "images/2026-06-02/PXL_20260602_123027182.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/PXL_20260602_122658854.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/PXL_20260602_122824810.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        frame: "torn",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/IMG-20260602-WA0069.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/PXL_20260602_122341182.jpg",
+          focus: "center"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/IMG-20260602-WA0133.jpg"
+        }
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        items: [
+          { type: "photo", src: "images/2026-06-02/PXL_20260602_123325033.jpg" },
+          { type: "photo", src: "images/2026-06-02/PXL_20260602_123337191.jpg" },
+          { type: "photo", src: "images/2026-06-02/PXL_20260602_123419811.jpg" },
+          { type: "photo", src: "images/2026-06-02/PXL_20260602_123439448.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Aquilaria • 02 Jun 2026",
+        photo: {
+          src: "images/2026-06-02/PXL_20260602_123906341.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-06-03",
+    date: "2026-06-03",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Building & Sunset)
+    cover: {
+      title: "Evening Walk",
+      subtitle: "",
+      stamp: "03 JUN 2026",
+      vibe: "🌅 Tripura University",
+      tag: "June '26",
+      location: "Tripura University",
+      heroPhoto: {
+        src: "images/2026-06-03/PXL_20260603_121058274.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        pageHeader: "Tripura University • 03 Jun 2026",
+        photo: {
+          src: "images/2026-06-03/PXL_20260603_120603540.jpg"
+        }
+      },
+      {
+        layout: "polaroid-stack",
+        pageHeader: "Tripura University • 03 Jun 2026",
+        photos: [
+          { src: "images/2026-06-03/PXL_20260603_120448093.jpg" },
+          { src: "images/2026-06-03/PXL_20260603_120508023.webp" },
+          { src: "images/2026-06-03/PXL_20260603_120519275.jpg" },
+          { src: "images/2026-06-03/PXL_20260603_120542398.jpg" },
+          { src: "images/2026-06-03/PXL_20260603_120717712.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Tripura University • 03 Jun 2026",
+        photo: {
+          src: "images/2026-06-03/PXL_20260603_121257959.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "2-photo-fill-vertical",
+        pageHeader: "Tripura University • 03 Jun 2026",
+        photos: [
+          { src: "images/2026-06-03/PXL_20260603_121250105.jpg", focus: "top" },
+          { src: "images/2026-06-03/PXL_20260603_142951052.jpg", focus: "top" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-06-04",
+    date: "2026-06-04",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Peace Photo)
+    cover: {
+      title: "Cheesecake Date",
+      subtitle: "",
+      stamp: "04 JUN 2026",
+      vibe: "🍰 Soni Cake",
+      tag: "June '26",
+      location: "Soni Cake",
+      heroPhoto: {
+        src: "images/2026-06-04/PXL_20260604_132317423.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        frame: "stamp",
+        pageHeader: "Soni Cake • 04 Jun 2026",
+        photo: {
+          src: "images/2026-06-04/PXL_20260604_130058382.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Soni Cake • 04 Jun 2026",
+        photo: {
+          src: "images/2026-06-04/PXL_20260604_132735321.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Soni Cake • 04 Jun 2026",
+        photo: {
+          src: "images/2026-06-04/PXL_20260604_134123923.jpg"
+        }
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Soni Cake • 04 Jun 2026",
+        items: [
+          { type: "photo", src: "images/2026-06-04/PXL_20260604_134158897.jpg" },
+          { type: "photo", src: "images/2026-06-04/PXL_20260604_134203637.jpg" },
+          { type: "photo", src: "images/2026-06-04/PXL_20260604_134210835.jpg" },
+          { type: "photo", src: "images/2026-06-04/PXL_20260604_134223248.jpg" }
+        ]
+      }
+    ]
+  }
+];
