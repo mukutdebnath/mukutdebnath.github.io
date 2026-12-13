@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>GymLog</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <span class="brand-name">GymLog</span>
+        </div>
+
+        <nav class="top-nav desktop-nav" aria-label="Main navigation">
+          <button class="nav-pill active" data-view="dashboard">Dashboard</button>
+          <button class="nav-pill" data-view="log">Log</button>
+          <button class="nav-pill" data-view="history">History</button>
+          <button class="nav-pill" data-view="settings">Settings</button>
+        </nav>
+
+        <div class="topbar-right">
+          <button class="hdr-ctrl sync-badge hidden" id="syncStatusBtn" title="Sync with Google Sheets">☁️</button>
+          <div class="hdr-ctrl unit-switch" id="globalUnitSwitch" title="Dashboard weight unit">
+            <button type="button" class="unit-btn active" data-unit="kg">kg</button>
+            <button type="button" class="unit-btn" data-unit="lbs">lbs</button>
+          </div>
+          <button class="hdr-ctrl theme-btn" id="themeToggleBtn" title="Toggle Light / Dark">🌙</button>
+        </div>
+      </div>
+
+      <nav class="top-nav mobile-subnav" aria-label="Mobile navigation">
+        <button class="nav-pill active" data-view="dashboard">Dashboard</button>
+        <button class="nav-pill" data-view="log">Log</button>
+        <button class="nav-pill" data-view="history">History</button>
+        <button class="nav-pill" data-view="settings">Settings</button>
+      </nav>
+    </header>
+
+    <main class="main-wrap">
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <!-- Compact 1x4 KPI Strip -->
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <span class="kpi-label">This Week</span>
+            <strong class="kpi-value" id="kpiWeekSessions">0 / 5</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Volume</span>
+            <strong class="kpi-value accent-emerald" id="kpiWeekVolume">0 kg</strong>
+            <span class="kpi-sub" id="kpiVolumeSub"></span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Sets</span>
+            <strong class="kpi-value accent-violet" id="kpiWeekSets">0</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Cardio</span>
+            <strong class="kpi-value accent-cyan" id="kpiWeekKcal">0 kcal</strong>
+          </div>
+        </div>
+
+        <!-- 2-Tab (Muscle / Warmup) 3×2 Comparison Grid -->
+        <div class="card card-compact">
+          <div class="card-head" style="margin-bottom:12px;">
+            <h2>This Week vs. Last Week</h2>
+            <div class="unit-switch" id="dashTabSwitch">
+              <button type="button" class="unit-btn active" data-dtab="muscle">Muscle</button>
+              <button type="button" class="unit-btn" data-dtab="warmup">Warmup</button>
+            </div>
+          </div>
+          <div class="muscle-grid" id="muscleCardsGrid"></div>
+        </div>
+
+        <!-- Body Weight + 12-Week Consistency -->
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h2>Body Weight (7d Avg)</h2>
+              <span class="ex-tile-last" id="bodyWeightSummary"></span>
+            </div>
+            <div class="chart-area" id="bodyWeightChartArea"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>12-Week Consistency</h2>
+            </div>
+            <div id="heatmapArea"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: INSTANT PER-EXERCISE LOG -->
+      <section class="view" id="view-log">
+        <div class="hero-row">
+          <h1>Log Exercise</h1>
+          <input type="date" id="logPickerDate" class="input" style="width: auto;" aria-label="Log date" />
+        </div>
+
+        <!-- 5 Category Tabs -->
+        <div class="cat-tabs" id="logCategoryTabs">
+          <button type="button" class="cat-tab active" data-cat="warmup">Warmup</button>
+          <button type="button" class="cat-tab" data-cat="weight">Weight Training</button>
+          <button type="button" class="cat-tab" data-cat="cardio">Cardio</button>
+          <button type="button" class="cat-tab" data-cat="body">Body</button>
+          <button type="button" class="cat-tab" data-cat="note">Note</button>
+        </div>
+
+        <!-- Muscle Group Filter (shown for Weight Training) -->
+        <div class="filter-chips hidden" id="weightMuscleFilters">
+          <button type="button" class="filter-chip active" data-mf="all">All</button>
+          <button type="button" class="filter-chip" data-mf="Chest">Chest</button>
+          <button type="button" class="filter-chip" data-mf="Triceps">Triceps</button>
+          <button type="button" class="filter-chip" data-mf="Back">Back</button>
+          <button type="button" class="filter-chip" data-mf="Biceps">Biceps</button>
+          <button type="button" class="filter-chip" data-mf="Legs">Legs</button>
+          <button type="button" class="filter-chip" data-mf="Shoulders">Shoulders</button>
+          <button type="button" class="filter-chip chip-add" id="openCustomExBtn">+ Custom</button>
+        </div>
+
+        <!-- Exercise Tiles Grid -->
+        <div class="exercise-tile-grid" id="exerciseTileGrid"></div>
+
+        <!-- Dedicated Body Weight Panel (shown when Body tab is active) -->
+        <div class="card hidden" id="bodyWeightPanel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong id="bodyDateLabel">Weigh-in for Today</strong>
+            <div class="unit-switch unit-switch-xs" id="bodyLogUnitSwitch">
+              <button type="button" class="unit-btn active" data-bu="kg">kg</button>
+              <button type="button" class="unit-btn" data-bu="lbs">lbs</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="number" step="0.1" min="20" max="300" id="bodyWeightInput" class="input" placeholder="e.g. 72.5" style="max-width:180px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="saveBodyWeightBtn">Save ✓</button>
+          </div>
+        </div>
+
+        <!-- Dedicated Daily Note Panel (shown when Note tab is active) -->
+        <div class="card hidden" id="dailyNotePanel">
+          <div class="field">
+            <label for="dailyNoteInput">Note for <span id="dailyNoteDateLabel">Today</span></label>
+            <textarea id="dailyNoteInput" class="input" rows="3" placeholder="e.g. Biceps Day — felt my muscle grow"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" id="saveDailyNoteBtn">Save Note ✓</button>
+          </div>
+        </div>
+
+        <!-- Logged on Selected Date -->
+        <div class="card" id="loggedTodayCard">
+          <div class="card-head">
+            <h2 id="loggedDateHeading">Logged Today</h2>
+          </div>
+          <div class="logs-list" id="loggedTodayList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HISTORY -->
+      <section class="view" id="view-history">
+        <div class="hero-row">
+          <h1>History</h1>
+          <select class="input select-sm" id="historyMuscleFilter" aria-label="Filter by muscle group">
+            <option value="all">All</option>
+            <option value="Chest">Chest</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Back">Back</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Legs">Legs</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Cardio">Cardio</option>
+          </select>
+        </div>
+        <div class="history-grid" id="allHistoryList"></div>
+      </section>
+
+      <!-- VIEW 4: SETTINGS & SYNC -->
+      <section class="view" id="view-settings">
+        <div class="hero-row">
+          <h1>Settings</h1>
+        </div>
+
+        <!-- Google Sheets Sync -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Google Sheets Sync</h2>
+            <span class="muted" id="syncConfigStatus">Not connected</span>
+          </div>
+          <div class="sync-form-grid">
+            <div class="field">
+              <label for="gsUrlInput">Web App URL</label>
+              <input type="url" id="gsUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="field">
+              <label for="gsPinInput">PIN</label>
+              <input type="password" id="gsPinInput" class="input" placeholder="PIN" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 12px;">
+            <button class="btn btn-primary btn-sm" id="saveSyncConfigBtn">Save &amp; Sync</button>
+            <button class="btn btn-secondary btn-sm" id="pushToSheetBtn">⬆ Push</button>
+            <button class="btn btn-secondary btn-sm" id="pullFromSheetBtn">⬇ Pull</button>
+            <button class="btn btn-ghost btn-sm" id="disconnectSyncBtn">Disconnect</button>
+          </div>
+        </div>
+
+        <!-- Default Logging Values -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Default Values</h2>
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:0.82rem;cursor:pointer;">
+              <input type="checkbox" id="autoUpdateDefaultsCheck" checked style="width:16px;height:16px;accent-color:var(--emerald);" />
+              <span>Auto-update</span>
+            </label>
+          </div>
+          <div class="logs-list" id="defaultsEditorList"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2 style="margin-bottom: 14px;">Preferences</h2>
+            <div class="setting-list">
+              <div class="setting-row">
+                <strong>Weekly Goal</strong>
+                <div class="stepper">
+                  <button class="btn btn-secondary btn-sm" id="goalDecBtn">−</button>
+                  <strong id="goalSettingVal">5</strong>
+                  <button class="btn btn-secondary btn-sm" id="goalIncBtn">+</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <strong>Name</strong>
+                <input type="text" class="input" id="userNameInput" placeholder="Optional" style="width: 160px;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-bottom: 14px;">Backup</h2>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm" id="exportJsonBtn">⬇ JSON</button>
+              <button class="btn btn-secondary btn-sm" id="exportCsvBtn">📊 CSV</button>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                ⬆ Import JSON
+                <input type="file" id="importJsonInput" accept=".json" hidden />
+              </label>
+              <button class="btn btn-danger-outline btn-sm" id="clearAllBtn">🗑 Clear Local</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SINGLE-EXERCISE QUICK LOG MODAL -->
+  <div class="modal-backdrop hidden" id="quickLogModal" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="quickLogTitle">Exercise</h2>
+          <span class="muscle-tag" id="quickLogMuscleTag"></span>
+        </div>
+        <button type="button" class="icon-btn" id="closeQuickLogBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="quickLogBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelQuickLogBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveQuickLogBtn">Save ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM EXERCISE MODAL -->
+  <div class="modal-backdrop hidden" id="customExModal" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <h2>New Exercise</h2>
+        <button type="button" class="icon-btn" id="closeCustomExBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="newExName">Name</label>
+          <input type="text" id="newExName" class="input" placeholder="e.g. Calf Raise" />
+        </div>
+        <div class="field">
+          <label for="newExMuscle">Muscle Group</label>
+          <select id="newExMuscle" class="input">
+            <option value="Chest">Chest</option>
+            <option value="Triceps">Triceps</option>
+            <option value="Back">Back</option>
+            <option value="Biceps">Biceps</option>
+            <option value="Legs">Legs</option>
+            <option value="Shoulders">Shoulders</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newExKind">Type</label>
+          <select id="newExKind" class="input">
+            <option value="weighted">Weighted</option>
+            <option value="bodyweight">Bodyweight</option>
+            <option value="assisted">Assisted</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelCustomExBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveCustomExBtn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSCLE GROUP DETAIL MODAL -->
+  <div class="modal-backdrop hidden" id="muscleDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="muscleDetailTitle">Chest</h2>
+        <button type="button" class="icon-btn" id="closeMuscleDetailBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="card" style="background: var(--surface-2);">
+          <div class="card-head" style="margin-bottom: 8px;">
+            <strong id="muscleChartMetricLabel">Weekly Volume</strong>
+            <span class="muted">8 weeks</span>
+          </div>
+          <div class="chart-area" id="muscleDetailChart"></div>
+        </div>
+        <div class="logs-list" id="muscleDetailExercises"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
