@@ -304,10 +304,10 @@ h2 { font-size: 1.02rem; font-weight: 700; }
 
 .card-compact { padding: 14px 14px; }
 
-/* 3×2 Comparison Grid (Muscle / Warmup tabs) */
+/* 2×3 Comparison Grid on desktop, 3×2 on phone */
 .muscle-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
