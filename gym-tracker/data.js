@@ -33,7 +33,8 @@ window.GymConfig = (() => {
     { name: 'Chest Press', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 10, defaultWeightKg: 20, variations: ['Machine', 'Dumbbell', 'Barbell'] },
     { name: 'Incline Bench Press', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 10, defaultWeightKg: 20, variations: ['Barbell', 'Dumbbell', 'Machine'] },
     { name: 'Pec Fly', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 12, defaultWeightKg: 20, variations: ['Machine', 'Cable', 'Dumbbell'] },
-    { name: 'Tricep Extension', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Cable', 'Dumbbell', 'Overhead'] },
+    { name: 'Triceps Pushdown', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Cable', 'Rope', 'Bar'] },
+    { name: 'Triceps Overhead Extension', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 10, variations: ['Dumbbell', 'Cable'], singleWeight: true },
 
     // Back & Biceps
     { name: 'Seated Row', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Cable', 'Machine'] },
@@ -42,7 +43,7 @@ window.GymConfig = (() => {
     { name: 'Biceps Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 7.5, variations: ['Dumbbell', 'Cable', 'Machine'] },
 
     // Legs & Shoulders
-    { name: 'Dumbbell Squats', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15 },
+    { name: 'Dumbbell Squats', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, singleWeight: true },
     { name: 'Leg Curl', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25 },
     { name: 'Leg Extension', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25 },
     { name: 'Shoulder Press', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['Dumbbell', 'Machine', 'Barbell'] },

@@ -25,7 +25,10 @@
   // or cardio: { type: 'cardio', date, editSessionId, editIndex, machine, values }
 
   function normalizeExerciseName(name) {
-    return String(name || '').toLowerCase() === 'assisted pull-ups' ? 'Pull-ups' : name;
+    const low = String(name || '').toLowerCase();
+    if (low === 'assisted pull-ups') return 'Pull-ups';
+    if (low === 'tricep extension') return 'Triceps Pushdown';
+    return name;
   }
 
   function normalizeSession(s) {
@@ -54,6 +57,10 @@
         if (defs.exercises && defs.exercises['Assisted Pull-ups']) {
           defs.exercises['Pull-ups'] = defs.exercises['Assisted Pull-ups'];
           delete defs.exercises['Assisted Pull-ups'];
+        }
+        if (defs.exercises && defs.exercises['Tricep Extension']) {
+          defs.exercises['Triceps Pushdown'] = defs.exercises['Tricep Extension'];
+          delete defs.exercises['Tricep Extension'];
         }
         // Default to light mode and kg unless explicitly toggled
         const theme = p.settings?.themeV4Set ? p.settings.theme : 'light';
@@ -625,7 +632,8 @@
     const defaultPerHand =
       editOpts?.existing
         ? Boolean(editOpts.existing.perHand)
-        : kind === 'weighted' &&
+        : !exDef.singleWeight &&
+          kind === 'weighted' &&
           (variation.toLowerCase() === 'dumbbell' || exDef.name.toLowerCase().includes('dumbbell'));
 
     quickDraft = {
@@ -636,6 +644,7 @@
       name: exDef.name,
       muscle: exDef.muscle || 'Chest',
       kind,
+      singleWeight: Boolean(exDef.singleWeight),
       perHand: defaultPerHand,
       unit,
       variation,
@@ -752,7 +761,7 @@
         b.addEventListener('click', () => {
           d.variation = d.variation === b.dataset.pickVar ? '' : b.dataset.pickVar;
           if (d.kind === 'weighted') {
-            d.perHand = d.variation.toLowerCase() === 'dumbbell' || d.name.toLowerCase().includes('dumbbell');
+            d.perHand = !d.singleWeight && (d.variation.toLowerCase() === 'dumbbell' || d.name.toLowerCase().includes('dumbbell'));
           }
           renderQuickLogBody();
         })
