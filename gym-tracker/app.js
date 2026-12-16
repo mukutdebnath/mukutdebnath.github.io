@@ -1090,13 +1090,14 @@
   function renderHistory() {
     const unit = state.settings.displayUnit || 'kg';
     const filter = document.getElementById('historyMuscleFilter').value;
+    const warmupNames = new Set(EXERCISES.filter((e) => e.category === 'warmup').map((e) => e.name));
     const sorted = [...state.sessions]
       .sort((a, b) => b.date.localeCompare(a.date))
       .filter((s) => {
         if (filter === 'all') return true;
         if (filter === 'Cardio') return (s.cardio || []).some((c) => c.id !== 'walk');
         if (filter === 'Walk') return (s.cardio || []).some((c) => c.id === 'walk');
-        return (s.exercises || []).some((e) => e.muscle === filter);
+        return (s.exercises || []).some((e) => e.muscle === filter && !warmupNames.has(e.name));
       });
 
     const el = document.getElementById('allHistoryList');
