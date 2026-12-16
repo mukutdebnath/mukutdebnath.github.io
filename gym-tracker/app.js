@@ -1090,7 +1090,7 @@
   function renderHistory() {
     const unit = state.settings.displayUnit || 'kg';
     const filter = document.getElementById('historyMuscleFilter').value;
-    const warmupNames = new Set(EXERCISES.filter((e) => e.category === 'warmup').map((e) => e.name));
+    const warmupNames = new Set(WARMUP_EXERCISES.map((e) => e.name));
     const sorted = [...state.sessions]
       .sort((a, b) => b.date.localeCompare(a.date))
       .filter((s) => {
