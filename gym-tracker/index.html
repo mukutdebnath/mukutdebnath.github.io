@@ -86,22 +86,12 @@
           <div class="muscle-grid" id="muscleCardsGrid"></div>
         </div>
 
-        <!-- Body Weight + 12-Week Consistency -->
-        <div class="two-col">
-          <div class="card">
-            <div class="card-head">
-              <h2>Body Weight (7d Avg)</h2>
-              <span class="ex-tile-last" id="bodyWeightSummary"></span>
-            </div>
-            <div class="chart-area" id="bodyWeightChartArea"></div>
+        <!-- 12-Week Consistency -->
+        <div class="card">
+          <div class="card-head">
+            <h2>12-Week Consistency</h2>
           </div>
-
-          <div class="card">
-            <div class="card-head">
-              <h2>12-Week Consistency</h2>
-            </div>
-            <div id="heatmapArea"></div>
-          </div>
+          <div id="heatmapArea"></div>
         </div>
       </section>
 
@@ -112,12 +102,11 @@
           <input type="date" id="logPickerDate" class="input" style="width: auto;" aria-label="Log date" />
         </div>
 
-        <!-- 5 Category Tabs -->
+        <!-- 4 Category Tabs -->
         <div class="cat-tabs" id="logCategoryTabs">
           <button type="button" class="cat-tab active" data-cat="warmup">Warmup</button>
           <button type="button" class="cat-tab" data-cat="weight">Weight Training</button>
           <button type="button" class="cat-tab" data-cat="cardio">Cardio</button>
-          <button type="button" class="cat-tab" data-cat="body">Body</button>
           <button type="button" class="cat-tab" data-cat="note">Note</button>
         </div>
 
@@ -135,21 +124,6 @@
 
         <!-- Exercise Tiles Grid -->
         <div class="exercise-tile-grid" id="exerciseTileGrid"></div>
-
-        <!-- Dedicated Body Weight Panel (shown when Body tab is active) -->
-        <div class="card hidden" id="bodyWeightPanel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <strong id="bodyDateLabel">Weigh-in for Today</strong>
-            <div class="unit-switch unit-switch-xs" id="bodyLogUnitSwitch">
-              <button type="button" class="unit-btn active" data-bu="kg">kg</button>
-              <button type="button" class="unit-btn" data-bu="lbs">lbs</button>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input type="number" step="0.1" min="20" max="300" id="bodyWeightInput" class="input" placeholder="e.g. 72.5" style="max-width:180px;" />
-            <button type="button" class="btn btn-primary btn-sm" id="saveBodyWeightBtn">Save ✓</button>
-          </div>
-        </div>
 
         <!-- Dedicated Daily Note Panel (shown when Note tab is active) -->
         <div class="card hidden" id="dailyNotePanel">

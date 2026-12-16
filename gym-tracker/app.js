@@ -17,7 +17,6 @@
   let logCategory = 'warmup';
   let weightMuscleFilter = 'all';
   let selectedLogDate = C.toISO(new Date());
-  let bodyLogUnit = 'kg';
 
   // Quick-log modal draft (single exercise or cardio entry)
   let quickDraft = null;
@@ -353,17 +352,6 @@
       btn.addEventListener('click', () => openMuscleDetail(btn.dataset.openMuscle));
     });
 
-    // Body Weight 7-day rolling chart
-    const bwPts = C.computeBodyWeightRolling(state.bodyLogs || [], unit);
-    const bwSumEl = document.getElementById('bodyWeightSummary');
-    if (bwPts.length) {
-      const last = bwPts[bwPts.length - 1];
-      bwSumEl.textContent = `${last.raw} ${unit} (7d avg: ${last.avg} ${unit})`;
-    } else {
-      bwSumEl.textContent = '';
-    }
-    C.renderBodyWeightChart(document.getElementById('bodyWeightChartArea'), bwPts, unit);
-
     C.renderHeatmap(document.getElementById('heatmapArea'), sessions);
   }
 
@@ -390,24 +378,14 @@
 
     const grid = document.getElementById('exerciseTileGrid');
     const notePanel = document.getElementById('dailyNotePanel');
-    const bodyPanel = document.getElementById('bodyWeightPanel');
     const unit = state.settings.displayUnit || 'kg';
 
-    grid.classList.toggle('hidden', logCategory === 'note' || logCategory === 'body');
+    grid.classList.toggle('hidden', logCategory === 'note');
     notePanel.classList.toggle('hidden', logCategory !== 'note');
-    bodyPanel.classList.toggle('hidden', logCategory !== 'body');
 
     if (logCategory === 'note') {
       document.getElementById('dailyNoteDateLabel').textContent =
         selectedLogDate === C.toISO(new Date()) ? 'Today' : selectedLogDate;
-    } else if (logCategory === 'body') {
-      document.getElementById('bodyDateLabel').textContent =
-        selectedLogDate === C.toISO(new Date()) ? 'Weigh-in for Today' : `Weigh-in for ${selectedLogDate}`;
-      const existingBw = (state.bodyLogs || []).find((b) => b.date === selectedLogDate);
-      document.getElementById('bodyWeightInput').value = existingBw ? C.kgToDisplay(existingBw.weightKg, bodyLogUnit) : '';
-      document.querySelectorAll('#bodyLogUnitSwitch .unit-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.bu === bodyLogUnit);
-      });
     } else if (logCategory === 'cardio') {
       grid.innerHTML = CARDIO_MACHINES.map((m) => {
         const last = getLastCardioLog(m.id);
@@ -1518,37 +1496,6 @@
         customModal.classList.add('hidden');
         document.getElementById('muscleDetailModal').classList.add('hidden');
       }
-    });
-
-    // Body weight tab controls
-    document.querySelectorAll('#bodyLogUnitSwitch .unit-btn').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        const nu = btn.dataset.bu;
-        if (nu === bodyLogUnit) return;
-        const inp = document.getElementById('bodyWeightInput');
-        if (inp.value) {
-          inp.value = C.kgToDisplay(C.displayToKg(Number(inp.value), bodyLogUnit), nu);
-        }
-        bodyLogUnit = nu;
-        renderLogView();
-      })
-    );
-
-    document.getElementById('saveBodyWeightBtn').addEventListener('click', () => {
-      const raw = Number(document.getElementById('bodyWeightInput').value);
-      if (!raw || raw <= 0) {
-        showToast('Enter a valid weight');
-        return;
-      }
-      const kg = C.displayToKg(raw, bodyLogUnit);
-      if (!Array.isArray(state.bodyLogs)) state.bodyLogs = [];
-      const idx = state.bodyLogs.findIndex((b) => b.date === selectedLogDate);
-      if (idx >= 0) state.bodyLogs[idx].weightKg = kg;
-      else state.bodyLogs.push({ date: selectedLogDate, weightKg: kg });
-      saveState();
-      render();
-      showToast(`Saved ${raw} ${bodyLogUnit}`);
-      if (isSyncConfigured()) pushToGoogleSheets(true);
     });
 
     // Offline auto-sync when connection returns
