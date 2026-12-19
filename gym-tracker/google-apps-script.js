@@ -87,9 +87,10 @@ function doGet(e) {
     const defaults = readDefaultsSheet();
     const bodyLogs = readBodySheet();
     const customExercises = readCustomExercises();
+    const profile = readProfile();
 
     if (data.length <= 1) {
-      return jsonOut({ ok: true, sessions: [], customExercises: customExercises, defaults: defaults, bodyLogs: bodyLogs });
+      return jsonOut({ ok: true, sessions: [], customExercises: customExercises, defaults: defaults, bodyLogs: bodyLogs, profile: profile });
     }
 
     const idx = {};
@@ -187,7 +188,7 @@ function doGet(e) {
     }
 
     const sessions = Object.values(sessionMap).sort((a, b) => a.date.localeCompare(b.date));
-    return jsonOut({ ok: true, sessions: sessions, customExercises: customExercises, defaults: defaults, bodyLogs: bodyLogs });
+    return jsonOut({ ok: true, sessions: sessions, customExercises: customExercises, defaults: defaults, bodyLogs: bodyLogs, profile: profile });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
   }
@@ -327,6 +328,9 @@ function doPost(e) {
     }
     if (Array.isArray(payload.customExercises)) {
       saveCustomExercises(payload.customExercises);
+    }
+    if (payload.profile && typeof payload.profile === 'object') {
+      saveProfile(payload.profile);
     }
 
     return jsonOut({ ok: true, rowCount: rows.length - 1 });
@@ -481,5 +485,20 @@ function readCustomExercises() {
 function saveCustomExercises(list) {
   const sh = getOrCreateSheet(META_SHEET_NAME, null);
   sh.getRange('A1').setValue(JSON.stringify(list));
+  sh.hideSheet();
+}
+
+function readProfile() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(META_SHEET_NAME);
+  if (!sh) return {};
+  const val = sh.getRange('B1').getValue();
+  if (!val) return {};
+  try { return JSON.parse(val); } catch (_) { return {}; }
+}
+
+function saveProfile(obj) {
+  const sh = getOrCreateSheet(META_SHEET_NAME, null);
+  sh.getRange('B1').setValue(JSON.stringify(obj));
   sh.hideSheet();
 }

@@ -220,6 +220,9 @@
       if (Array.isArray(data.customExercises) && data.customExercises.length) {
         state.customExercises = data.customExercises;
       }
+      if (data.profile && typeof data.profile === 'object' && Number(data.profile.heightCm) > 0) {
+        state.settings.heightCm = Number(data.profile.heightCm);
+      }
       if (data.defaults && typeof data.defaults === 'object') {
         const mergedEx = { ...(state.defaults?.exercises || {}), ...(data.defaults.exercises || {}) };
         if (mergedEx['Assisted Pull-ups']) {
@@ -264,6 +267,7 @@
           bodyLogs: state.bodyLogs || [],
           customExercises: state.customExercises,
           defaults: state.defaults,
+          profile: { heightCm: Number(state.settings.heightCm) || '' },
         }),
       });
       const data = await res.json();
@@ -1694,7 +1698,10 @@
       state.settings.heightCm = val > 0 ? val : '';
       saveState();
       render();
-      if (val > 0) showToast(`Height set to ${val} cm`);
+      if (val > 0) {
+        showToast(`Height set to ${val} cm`);
+        if (isSyncConfigured()) pushToGoogleSheets(true);
+      }
     });
 
     // Body Log tab & quick add controls
