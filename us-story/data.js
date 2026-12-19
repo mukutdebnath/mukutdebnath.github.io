@@ -29,6 +29,13 @@ const STORY_CONFIG = {
       monthShort: "May–Jun '26",
       startDate: "2026-05-17",
       endDate: "2026-06-20"
+    },
+    {
+      id: "2026-10-11",
+      monthName: "Oct – Nov 2026",
+      monthShort: "Oct–Nov '26",
+      startDate: "2026-10-11",
+      endDate: "2026-11-14"
     }
   ],
   // Optional: drop an mp3 file in us-story/audio/our-song.mp3 and set path here.
@@ -794,6 +801,516 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134210835.jpg" },
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134223248.jpg" }
         ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-06-05",
+    date: "2026-06-05",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Vertical Group Selfie)
+    cover: {
+      title: "TU Walk & Cafe",
+      subtitle: "",
+      stamp: "05 JUN 2026",
+      vibe: "☕ Chhaya Cafe",
+      tag: "June '26",
+      location: "Chhaya Cafe",
+      heroPhoto: {
+        src: "images/2026-06-05/PXL_20260605_134915297.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES (5 Pages — All 12 Photos)
+    pages: [
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Chhaya Cafe • 05 Jun 2026",
+        photos: [
+          { src: "images/2026-06-05/PXL_20260605_125240192.jpg" },
+          { src: "images/2026-06-05/PXL_20260605_125839804.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Chhaya Cafe • 05 Jun 2026",
+        photo: {
+          src: "images/2026-06-05/IMG-20260606-WA0009.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Chhaya Cafe • 05 Jun 2026",
+        photos: [
+          { src: "images/2026-06-05/PXL_20260605_140355947.jpg" },
+          { src: "images/2026-06-05/PXL_20260605_141446870.PORTRAIT.jpg" }
+        ]
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Chhaya Cafe • 05 Jun 2026",
+        items: [
+          { type: "photo", src: "images/2026-06-05/PXL_20260605_142152616.PORTRAIT.jpg" },
+          { type: "photo", src: "images/2026-06-05/PXL_20260605_142242460.PORTRAIT.jpg" },
+          { type: "photo", src: "images/2026-06-05/PXL_20260605_142252699.PORTRAIT.jpg" },
+          { type: "photo", src: "images/2026-06-05/PXL_20260605_142340966.PORTRAIT.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Chhaya Cafe • 05 Jun 2026",
+        photos: [
+          { src: "images/2026-06-05/IMG-20260605-WA0118.jpg" },
+          { src: "images/2026-06-05/IMG-20260605-WA0119.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-06-06",
+    date: "2026-06-06",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Vertical Couple Selfie)
+    cover: {
+      title: "June Last Date",
+      subtitle: "",
+      stamp: "06 JUN 2026",
+      vibe: "🍨 Park, Dining & Gelato",
+      tag: "June '26",
+      location: "Heritage Park, Pahuna Dining & Frozen Gelato",
+      locations: ["Heritage Park", "Pahuna Dining", "Frozen Gelato"],
+      heroPhoto: {
+        src: "images/2026-06-06/PXL_20260606_143425464.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES (8 Pages — All 18 Photos)
+    pages: [
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Heritage Park • 06 Jun 2026",
+        photos: [
+          { src: "images/2026-06-06/PXL_20260606_121557320.jpg" },
+          { src: "images/2026-06-06/PXL_20260606_121615044.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "Heritage Park • 06 Jun 2026",
+        photos: [
+          { src: "images/2026-06-06/PXL_20260606_121653242.jpg" },
+          { src: "images/2026-06-06/PXL_20260606_121719351.jpg" }
+        ]
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "Pahuna Dining • 06 Jun 2026",
+        items: [
+          { type: "photo", src: "images/2026-06-06/PXL_20260606_131257455.jpg" },
+          { type: "photo", src: "images/2026-06-06/PXL_20260606_131312253.jpg" },
+          { type: "photo", src: "images/2026-06-06/PXL_20260606_131315323.jpg" },
+          { type: "photo", src: "images/2026-06-06/PXL_20260606_131330348.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Pahuna Dining • 06 Jun 2026",
+        photos: [
+          { src: "images/2026-06-06/PXL_20260606_130837929.PORTRAIT.jpg" },
+          { src: "images/2026-06-06/PXL_20260606_130624407.PORTRAIT.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "Frozen Gelato • 06 Jun 2026",
+        photos: [
+          { src: "images/2026-06-06/PXL_20260606_141142655.PORTRAIT.jpg" },
+          { src: "images/2026-06-06/PXL_20260606_141319664.PORTRAIT.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Frozen Gelato • 06 Jun 2026",
+        photos: [
+          { src: "images/2026-06-06/PXL_20260606_142603665.jpg" },
+          { src: "images/2026-06-06/PXL_20260606_143307460.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Frozen Gelato • 06 Jun 2026",
+        photo: {
+          src: "images/2026-06-06/PXL_20260606_143455140.jpg"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Frozen Gelato • 06 Jun 2026",
+        photos: [
+          { src: "images/2026-06-06/PXL_20260606_142917698.jpg" },
+          { src: "images/2026-06-06/PXL_20260606_142905240.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-14",
+    date: "2026-10-14",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Mirror Selfie)
+    cover: {
+      title: "Shopping & Dinner",
+      subtitle: "",
+      stamp: "14 OCT 2026",
+      vibe: "🛍️ Bikaner",
+      tag: "Oct '26",
+      location: "Bikaner",
+      heroPhoto: {
+        src: "images/2026-10-14/PXL_20261014_102441610.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Bikaner • 14 Oct 2026",
+        photo: {
+          src: "images/2026-10-14/PXL_20261014_124628342.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-15",
+    date: "2026-10-15",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Selfie 45113)
+    cover: {
+      title: "Movie & Dinner",
+      subtitle: "",
+      stamp: "15 OCT 2026",
+      vibe: "🍽️ The Social Klub",
+      tag: "Oct '26",
+      location: "The Social Klub",
+      heroPhoto: {
+        src: "images/2026-10-15/PXL_20261015_110145113.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES (5 Pages — All 12 Photos)
+    pages: [
+      {
+        layout: "single-photo",
+        pageHeader: "The Social Klub • 15 Oct 2026",
+        photo: {
+          src: "images/2026-10-15/PXL_20261015_110239708.jpg"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "The Social Klub • 15 Oct 2026",
+        photos: [
+          { src: "images/2026-10-15/PXL_20261015_141507944.jpg" },
+          { src: "images/2026-10-15/PXL_20261015_141643926.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "The Social Klub • 15 Oct 2026",
+        photos: [
+          { src: "images/2026-10-15/PXL_20261015_145352965.jpg" },
+          { src: "images/2026-10-15/PXL_20261015_145903368.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "The Social Klub • 15 Oct 2026",
+        photos: [
+          { src: "images/2026-10-15/PXL_20261015_141520379.jpg" },
+          { src: "images/2026-10-15/PXL_20261015_141552804.jpg" }
+        ]
+      },
+      {
+        layout: "2x2-grid",
+        pageHeader: "The Social Klub • 15 Oct 2026",
+        items: [
+          { type: "photo", src: "images/2026-10-15/PXL_20261015_150423335.jpg" },
+          { type: "photo", src: "images/2026-10-15/PXL_20261015_150443720.jpg" },
+          { type: "photo", src: "images/2026-10-15/PXL_20261015_150520861.jpg" },
+          { type: "photo", src: "images/2026-10-15/PXL_20261015_150530805.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-16",
+    date: "2026-10-16",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Portrait 36777 3:4)
+    cover: {
+      title: "Shosthi",
+      subtitle: "",
+      stamp: "16 OCT 2026",
+      vibe: "🪔 Durga Puja",
+      tag: "Puja '26",
+      location: "",
+      heroPhoto: {
+        src: "images/2026-10-16/PXL_20261016_161836777_c.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES (4 Pages — All 16 Photos)
+    pages: [
+      {
+        layout: "2x2-grid",
+        pageHeader: "Shosthi • 16 Oct 2026",
+        items: [
+          { type: "photo", src: "images/2026-10-16/PXL_20261016_122538630.jpg" },
+          { type: "photo", src: "images/2026-10-16/PXL_20261016_142929703.jpg" },
+          { type: "photo", src: "images/2026-10-16/PXL_20261016_155136688.jpg" },
+          { type: "photo", src: "images/2026-10-16/PXL_20261016_155233119.jpg" }
+        ]
+      },
+      {
+        layout: "polaroid-stack",
+        pageHeader: "Shosthi • 16 Oct 2026",
+        photos: [
+          { src: "images/2026-10-16/PXL_20261016_161856316.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_161945275.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_161946094.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_161950926.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_161952162.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_162006991.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_162031810 (1).jpg" },
+          { src: "images/2026-10-16/PXL_20261016_162034067.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Shosthi • 16 Oct 2026",
+        photos: [
+          { src: "images/2026-10-16/PXL_20261016_164648113.jpg" },
+          { src: "images/2026-10-16/PXL_20261016_164651083.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Shosthi • 16 Oct 2026",
+        photo: {
+          src: "images/2026-10-16/PXL_20261016_142858825.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-17",
+    date: "2026-10-17",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed 3898 3:4)
+    cover: {
+      title: "Shaptami Day 1",
+      subtitle: "",
+      stamp: "17 OCT 2026",
+      vibe: "🪔 Durga Puja",
+      tag: "Puja '26",
+      location: "",
+      heroPhoto: {
+        src: "images/2026-10-17/PXL_20261017_142653898.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES (3 Pages — All 5 Photos)
+    pages: [
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Shaptami Day 1 • 17 Oct 2026",
+        photos: [
+          { src: "images/2026-10-17/PXL_20261017_153204372.jpg" },
+          { src: "images/2026-10-17/PXL_20261017_153218079.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Shaptami Day 1 • 17 Oct 2026",
+        photo: {
+          src: "images/2026-10-17/PXL_20261017_153144534.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Shaptami Day 1 • 17 Oct 2026",
+        photo: {
+          src: "images/2026-10-17/PXL_20261017_155007029.jpg",
+          focus: "top"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-18",
+    date: "2026-10-18",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Portrait 4704 3:4)
+    cover: {
+      title: "Shaptami Day 2",
+      subtitle: "",
+      stamp: "18 OCT 2026",
+      vibe: "🪔 Durga Puja",
+      tag: "Puja '26",
+      location: "",
+      heroPhoto: {
+        src: "images/2026-10-18/PXL_20261018_142134704.PORTRAIT.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES (3 Pages — All 6 Photos)
+    pages: [
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Shaptami Day 2 • 18 Oct 2026",
+        photos: [
+          { src: "images/2026-10-18/PXL_20261018_165648344.jpg" },
+          { src: "images/2026-10-18/PXL_20261018_165654880.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Shaptami Day 2 • 18 Oct 2026",
+        photos: [
+          { src: "images/2026-10-18/PXL_20261018_155210403.jpg" },
+          { src: "images/2026-10-18/PXL_20261018_165614325.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Shaptami Day 2 • 18 Oct 2026",
+        photo: {
+          src: "images/2026-10-18/PXL_20261018_141945634.jpg"
+        }
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-19",
+    date: "2026-10-19",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Selfie 5501 3:4)
+    cover: {
+      title: "Ashtami",
+      subtitle: "",
+      stamp: "19 OCT 2026",
+      vibe: "🪔 Durga Puja",
+      tag: "Puja '26",
+      location: "",
+      heroPhoto: {
+        src: "images/2026-10-19/PXL_20261019_181805501.jpg",
+        focus: "top"
+      }
+    },
+
+    // INSIDE PAGES (5 Pages — All 10 Photos)
+    pages: [
+      {
+        layout: "2-photo-side",
+        pageHeader: "Ashtami • 19 Oct 2026",
+        photos: [
+          { src: "images/2026-10-19/PXL_20261019_152046957.jpg" },
+          { src: "images/2026-10-19/PXL_20261019_152143493.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Ashtami • 19 Oct 2026",
+        photo: {
+          src: "images/2026-10-19/PXL_20261019_153003148.PORTRAIT.jpg"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Ashtami • 19 Oct 2026",
+        photos: [
+          { src: "images/2026-10-19/PXL_20261019_164100648.jpg" },
+          { src: "images/2026-10-19/PXL_20261019_164309409.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Ashtami • 19 Oct 2026",
+        photos: [
+          { src: "images/2026-10-19/PXL_20261019_164157522.jpg" },
+          { src: "images/2026-10-19/PXL_20261019_164220870.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Ashtami • 19 Oct 2026",
+        photos: [
+          { src: "images/2026-10-19/PXL_20261019_181515425.jpg" },
+          { src: "images/2026-10-19/PXL_20261019_181537861.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-11-03",
+    date: "2026-11-03",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Airport Selfie)
+    cover: {
+      title: "Airport Tata",
+      subtitle: "",
+      stamp: "03 NOV 2026",
+      vibe: "✈️ Airport",
+      tag: "Nov '26",
+      location: "Airport",
+      heroPhoto: {
+        src: "images/2026-11-03/PXL_20261103_083047170.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES
+    pages: [
+      {
+        layout: "2x2-grid",
+        pageHeader: "Airport • 03 Nov 2026",
+        items: [
+          { type: "photo", src: "images/2026-11-03/PXL_20261103_083101652.jpg" },
+          { type: "photo", src: "images/2026-11-03/PXL_20261103_083103720.jpg" },
+          { type: "photo", src: "images/2026-11-03/PXL_20261103_083405020.jpg" },
+          { type: "photo", src: "images/2026-11-03/PXL_20261103_083420231.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Airport • 03 Nov 2026",
+        photo: {
+          src: "images/2026-11-03/PXL_20261103_083032975.jpg"
+        }
       }
     ]
   }

@@ -107,14 +107,13 @@
   let currentGallery = [];
   let currentLightboxIndex = 0;
 
-  // Dynamic Scrapbook Palette Pairs
+  // Cohesive Warm Archival Paper Palettes (Unified with Light-Oak Studio Aesthetic)
   const SCRAPBOOK_PALETTES = [
-    { name: "lemon", light: "#FFFEEA", medium: "#FFF3B8", accent: "#C29314", grid: "#FFEAA7", tagBg: "#FFE082" },
-    { name: "sage", light: "#F2F9F4", medium: "#D8EEDC", accent: "#3B7A4A", grid: "#C5E3CB", tagBg: "#B9DFC1" },
-    { name: "rose", light: "#FFF2F4", medium: "#FADCE0", accent: "#C24A5E", grid: "#F5C6CD", tagBg: "#F3BAC3" },
-    { name: "periwinkle", light: "#F0F5FF", medium: "#D7E5FD", accent: "#3A64B0", grid: "#C2D8FB", tagBg: "#B6D0FA" },
-    { name: "lavender", light: "#F8F2FF", medium: "#E8D8FC", accent: "#7444A8", grid: "#DBC4FA", tagBg: "#D1B5F8" },
-    { name: "apricot", light: "#FFF5EE", medium: "#FCE0CC", accent: "#C66428", grid: "#F8CEB1", tagBg: "#F6C2A0" }
+    { name: "ivory",     light: "#FBF8F2", medium: "#F2EADF", accent: "#A25C43", grid: "#E6DAC7", tagBg: "#EFE2CF" },
+    { name: "parchment", light: "#F8F4EC", medium: "#ECE3D4", accent: "#8E653E", grid: "#DFD2BC", tagBg: "#E9DCC8" },
+    { name: "blush",     light: "#FCF5F4", medium: "#F3E3E0", accent: "#B05A60", grid: "#E8D2CE", tagBg: "#EFD9D5" },
+    { name: "sage",      light: "#F5F8F4", medium: "#E5EDE3", accent: "#4E7458", grid: "#D3DFD0", tagBg: "#DCE8DA" },
+    { name: "sand",      light: "#FAF5EE", medium: "#EFE4D4", accent: "#A3693D", grid: "#E3D4BE", tagBg: "#EADAC4" }
   ];
 
   const CUTE_STICKERS = [
@@ -132,12 +131,18 @@
   const dateView = document.getElementById('date-view');
   const ambientDust = document.getElementById('ambient-dust');
 
-  // Room Controls
+  // Room Controls & 3D Bedroom Elements
   const btnOpenRewind = document.getElementById('btn-open-rewind');
   const btnReplayEnvelope = document.getElementById('btn-replay-envelope');
   const btnLampToggle = document.getElementById('btn-lamp-toggle');
   const btnSfxToggle = document.getElementById('btn-sfx-toggle');
   const daysTogetherBadge = document.getElementById('days-together-badge');
+  const roomWindowBtn = document.getElementById('room-window-btn');
+  const windowModeChip = document.getElementById('window-mode-chip');
+  const windowSeasonLayer = document.getElementById('window-season-layer');
+  const bedsideLampBtn = document.getElementById('bedside-lamp-btn');
+  let calendarBgTimer = null;
+  let rackPeekTimer = null;
 
   // Intro Envelope
   const introOverlay = document.getElementById('intro-envelope-overlay');
@@ -147,8 +152,13 @@
   const btnSkipIntro = document.getElementById('btn-skip-intro');
 
   // Desk Props & Tent Calendar
+  const pinnedPolaroidsRow = document.getElementById('pinned-polaroids-row');
+  const staticShelfBooks = document.getElementById('static-shelf-books');
   const deskBookLeft = document.getElementById('desk-book-left');
   const deskBookRight = document.getElementById('desk-book-right');
+  const deskPinnedPolaroid = document.getElementById('desk-pinned-polaroid');
+  const deskPinnedImg = document.getElementById('desk-pinned-img');
+  const deskPinnedCaption = document.getElementById('desk-pinned-caption');
   const deskStickyNote = document.getElementById('desk-sticky-note');
   const deskStickyText = document.getElementById('desk-sticky-text');
   const deskCoffeeMug = document.getElementById('desk-coffee-mug');
@@ -157,9 +167,12 @@
   const vinylStatusTag = document.getElementById('vinyl-status-tag');
   const bgMusicAudio = document.getElementById('bg-music-audio');
 
-  // Mobile Desk Strip Props (Top: Note + Vinyl, Bottom: 2 Mini Closed Scrapbooks)
+  // Mobile Desk Strip Props (Top: Pinned Photo Book, Bottom: 2 Mini Closed Scrapbooks)
   const mobileBookLeft = document.getElementById('mobile-book-left');
   const mobileBookRight = document.getElementById('mobile-book-right');
+  const mobilePinnedPolaroid = document.getElementById('mobile-pinned-polaroid');
+  const mobilePinnedImg = document.getElementById('mobile-pinned-img');
+  const mobilePinnedCaption = document.getElementById('mobile-pinned-caption');
   const mobileStickyNote = document.getElementById('mobile-sticky-note');
   const mobileStickyText = document.getElementById('mobile-sticky-text');
   const mobileVinylBtn = document.getElementById('mobile-vinyl-btn');
@@ -184,6 +197,7 @@
   const slideshowIconPlay = document.getElementById('slideshow-icon-play');
   const slideshowIconPause = document.getElementById('slideshow-icon-pause');
   const btnScrapbookMusic = document.getElementById('btn-scrapbook-music');
+  const btnScrapbookLamp = document.getElementById('btn-scrapbook-lamp');
   const scrapbookBook = document.getElementById('scrapbook-book');
   const pageLeft = document.getElementById('page-left');
   const pageRight = document.getElementById('page-right');
@@ -444,43 +458,41 @@
   }
 
   function initAmbientDust() {
-    if (!ambientDust) return;
-    ambientDust.innerHTML = '';
-    const count = 18;
-    for (let i = 0; i < count; i++) {
-      const mote = document.createElement('span');
-      mote.className = 'dust-mote';
-      const size = (Math.random() * 5 + 3).toFixed(1);
-      mote.style.width = `${size}px`;
-      mote.style.height = `${size}px`;
-      mote.style.left = `${(Math.random() * 100).toFixed(1)}%`;
-      mote.style.top = `${(Math.random() * 100).toFixed(1)}%`;
-      mote.style.animationDuration = `${(Math.random() * 9 + 7).toFixed(1)}s`;
-      mote.style.animationDelay = `${(Math.random() * 6).toFixed(1)}s`;
-      ambientDust.appendChild(mote);
-    }
+    // Disabled continuous dust motes so scrolling/tapping stays locked at silky 60fps
+    if (ambientDust) ambientDust.innerHTML = '';
   }
 
   function initNightMode() {
-    try {
-      if (localStorage.getItem('us_story_night_mode') === '1') {
-        document.body.classList.add('night-mode');
-        if (btnLampToggle) {
-          btnLampToggle.textContent = '☀️';
-          btnLampToggle.classList.add('is-active');
-        }
-      }
-    } catch (_) {}
-
-    if (btnLampToggle) {
-      btnLampToggle.addEventListener('click', () => {
-        const isNight = document.body.classList.toggle('night-mode');
-        btnLampToggle.textContent = isNight ? '☀️' : '🕯️';
+    const syncRoomLighting = (isNight, withSound = false) => {
+      document.body.classList.toggle('night-mode', isNight);
+      if (btnLampToggle) {
+        btnLampToggle.textContent = isNight ? '☀️' : '🌙';
         btnLampToggle.classList.toggle('is-active', isNight);
-        playChimeSound(isNight ? 440 : 660);
-        try { localStorage.setItem('us_story_night_mode', isNight ? '1' : '0'); } catch (_) {}
-      });
-    }
+      }
+      if (btnScrapbookLamp) {
+        btnScrapbookLamp.textContent = isNight ? '☀️' : '🌙';
+        btnScrapbookLamp.classList.toggle('is-active', isNight);
+      }
+      if (withSound) playChimeSound(isNight ? 440 : 660);
+      try { localStorage.setItem('us_story_night_mode', isNight ? '1' : '0'); } catch (_) {}
+    };
+
+    let initialNight = false;
+    try {
+      initialNight = localStorage.getItem('us_story_night_mode') === '1';
+    } catch (_) {}
+    syncRoomLighting(initialNight, false);
+
+    const toggleNight = (el) => {
+      if (el && el.blur) el.blur();
+      const nextNight = !document.body.classList.contains('night-mode');
+      syncRoomLighting(nextNight, true);
+    };
+
+    if (btnLampToggle) btnLampToggle.addEventListener('click', () => toggleNight(btnLampToggle));
+    if (btnScrapbookLamp) btnScrapbookLamp.addEventListener('click', () => toggleNight(btnScrapbookLamp));
+    if (roomWindowBtn) roomWindowBtn.addEventListener('click', () => toggleNight(roomWindowBtn));
+    if (bedsideLampBtn) bedsideLampBtn.addEventListener('click', () => toggleNight(bedsideLampBtn));
 
     if (btnSfxToggle) {
       btnSfxToggle.addEventListener('click', () => {
@@ -490,6 +502,11 @@
         if (sfxEnabled) playChimeSound(523.25);
       });
     }
+  }
+
+  function renderWindowSeason() {
+    // Kept static & lightweight for zero idle GPU repaint lag
+    if (windowSeasonLayer) windowSeasonLayer.innerHTML = '';
   }
 
   // --- 4. WAX-SEALED ANNIVERSARY ENVELOPE INTRO ---
@@ -548,8 +565,20 @@
     });
   }
 
-  // --- 5. PLAYFUL DESK PROPS & MINI CLOSED SCRAPBOOKS MONTH REEL ---
-  function renderMiniBookCard(containerEl, memory, animate = false) {
+  // --- 5. PLAYFUL DESK PROPS & LOWER RACK ANIMATED PAGE-PEEKING SCRAPBOOKS ---
+  function getMemoryInsidePreview(memory, step = 0) {
+    if (!memory) return null;
+    const allPhotos = collectMemoryPhotos(memory);
+    if (!allPhotos.length) return null;
+    // Prefer inside page photos (index >= 1) when available so peeking shows inside pages!
+    if (allPhotos.length > 1) {
+      const insidePool = allPhotos.slice(1);
+      return insidePool[Math.abs(step) % insidePool.length];
+    }
+    return allPhotos[0];
+  }
+
+  function renderMiniBookCard(containerEl, memory, animate = false, previewStep = 0) {
     if (!containerEl) return;
     if (!memory) {
       containerEl.style.display = 'none';
@@ -563,6 +592,8 @@
     const dObj = new Date(memory.date + 'T00:00:00');
     const shortDate = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     const stampTxt = c.stamp || shortDate;
+    const insidePeek = getMemoryInsidePreview(memory, previewStep);
+    const pageCount = (memory.pages ? memory.pages.length : 0) + 1;
 
     const buildHTML = () => {
       const photosHtml = coverPhotos.length
@@ -571,10 +602,18 @@
           </div>`
         : '';
 
+      const insidePeekHtml = insidePeek
+        ? `<div class="mini-book-inside-peek" aria-hidden="true">
+            <img src="${escapeAttr(insidePeek.src)}" alt="" loading="lazy" />
+            <span class="mini-book-inside-caption">${escapeAttr(title)} • ${pageCount}p</span>
+          </div>`
+        : '';
+
       const ringsHtml = `<div class="mini-book-spine" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>`;
 
       containerEl.innerHTML = `
         ${ringsHtml}
+        ${insidePeekHtml}
         <div class="mini-book-cover-face">
           ${photosHtml}
           <div class="mini-book-scrim" aria-hidden="true"></div>
@@ -592,6 +631,7 @@
     };
 
     if (animate) {
+      containerEl.classList.remove('is-peeking');
       containerEl.classList.add('is-swapping');
       setTimeout(buildHTML, 220);
     } else {
@@ -604,126 +644,149 @@
       clearInterval(monthReelTimer);
       monthReelTimer = null;
     }
-    if (!mItem || !mItem.memories || !mItem.memories.length) return;
-
-    const pool = [...mItem.memories];
-    let leftIdx = 0;
-    let rightIdx = pool.length > 1 ? 1 : -1;
-
-    // Initial render for Desktop (left/right) and Mobile (2 books side-by-side below calendar)
-    renderMiniBookCard(deskBookLeft, pool[leftIdx], false);
-    renderMiniBookCard(deskBookRight, rightIdx >= 0 ? pool[rightIdx] : null, false);
-    renderMiniBookCard(mobileBookLeft, pool[leftIdx], false);
-    renderMiniBookCard(mobileBookRight, rightIdx >= 0 ? pool[rightIdx] : null, false);
-
-    // If month has 2+ scrapbooks, gently cycle through them in random order!
-    if (pool.length > 1) {
-      monthReelTimer = setInterval(() => {
-        if (calendarView.style.display === 'none') return;
-
-        if (pool.length === 2) {
-          // Swap the 2 books gently so both covers keep shifting
-          const tmp = leftIdx;
-          leftIdx = rightIdx;
-          rightIdx = tmp;
-        } else {
-          // Pick 2 fresh distinct random scrapbooks from the month
-          let nextLeft = Math.floor(Math.random() * pool.length);
-          if (nextLeft === leftIdx) nextLeft = (leftIdx + 1) % pool.length;
-          leftIdx = nextLeft;
-
-          let nextRight = Math.floor(Math.random() * pool.length);
-          if (nextRight === leftIdx) nextRight = (leftIdx + 1) % pool.length;
-          rightIdx = nextRight;
-        }
-
-        renderMiniBookCard(deskBookLeft, pool[leftIdx], true);
-        renderMiniBookCard(deskBookRight, pool[rightIdx], true);
-        renderMiniBookCard(mobileBookLeft, pool[leftIdx], true);
-        renderMiniBookCard(mobileBookRight, pool[rightIdx], true);
-      }, 4200);
+    if (rackPeekTimer) {
+      clearInterval(rackPeekTimer);
+      rackPeekTimer = null;
     }
+    if (!staticShelfBooks || !mItem || !mItem.memories || !mItem.memories.length) return;
+
+    // 100% Static 3:4 Scrapbook Shelf — pure hard-printed covers, zero peeking or auto-swapping!
+    staticShelfBooks.innerHTML = '';
+    mItem.memories.forEach((memory) => {
+      const c = memory.cover || {};
+      const coverPhotos = getCoverPhotos(c);
+      const isDual = coverPhotos.length >= 2;
+      const title = c.title || memory.title || 'Our Memory';
+      const dObj = new Date(memory.date + 'T00:00:00');
+      const shortDate = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const stampTxt = c.stamp || shortDate;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'static-shelf-book';
+      btn.setAttribute('data-date', memory.date);
+      btn.setAttribute('title', `${title} (${shortDate})`);
+      btn.setAttribute('aria-label', `Open scrapbook ${title}`);
+
+      const photosHtml = coverPhotos.length
+        ? `<div class="static-book-bg ${isDual ? 'is-dual' : ''}">
+            ${coverPhotos.slice(0, 2).map(ph => `<img src="${escapeAttr(ph.src)}" class="${focusClass(ph)}" alt="" loading="lazy" />`).join('')}
+          </div>`
+        : '';
+
+      btn.innerHTML = `
+        ${photosHtml}
+        <div class="static-book-scrim" aria-hidden="true"></div>
+        <div class="static-book-header">
+          <span class="static-book-date">${escapeAttr(stampTxt)}</span>
+          <strong class="static-book-title">${escapeAttr(title)}</strong>
+        </div>
+      `;
+
+      btn.addEventListener('click', () => {
+        btn.blur();
+        pendingEntryEdge = 'start';
+        playPaperFlipSound();
+        navigateToDate(memory.date);
+      });
+
+      staticShelfBooks.appendChild(btn);
+    });
   }
 
   function initDeskProps() {
-    // Peelable Desk Sticky Note (Desktop + Mobile synced!)
-    const notes = (typeof STORY_CONFIG !== 'undefined' && Array.isArray(STORY_CONFIG.deskNotes) && STORY_CONFIG.deskNotes.length)
-      ? STORY_CONFIG.deskNotes
-      : ["\"Every date with you is a core memory...\""];
-    let stickyIdx = 0;
-    if (deskStickyText) deskStickyText.textContent = notes[0];
-    if (mobileStickyText) mobileStickyText.textContent = notes[0];
+    // 2x4 Upright White Pinned Polaroids Wall (8 pinned photos + short title + pink pushpin!)
+    const PINNED_POLAROID_PHOTOS = [
+      { src: 'images/2026-02-07/PXL_20260207_140723772.jpg', caption: 'First Date' },
+      { src: 'images/2026-02-08/PXL_20260208_120158982.jpg', caption: 'First Mela' },
+      { src: 'images/2026-02-11/PXL_20260211_101125843.jpg', caption: 'Promise Day' },
+      { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', caption: 'First Lunch' },
+      { src: 'images/2026-05-28/PXL_20260528_105758423.jpg', caption: 'Park Date' },
+      { src: 'images/2026-05-29/PXL_20260529_121128241.jpg', caption: 'Movie Date' },
+      { src: 'images/2026-05-31/PXL_20260531_125300184.jpg', caption: 'Shopping' },
+      { src: 'images/2026-06-01/PXL_20260601_142607026.jpg', caption: '5 Months' },
+      { src: 'images/2026-06-02/PXL_20260602_124000556.jpg', caption: 'Birthday' },
+      { src: 'images/2026-06-03/PXL_20260603_121257959.jpg', caption: 'Evening Walk' },
+      { src: 'images/2026-06-04/PXL_20260604_132735321.jpg', caption: 'Cheesecake' },
+      { src: 'images/2026-06-06/PXL_20260606_143425464.jpg', caption: 'June Finale' },
+      { src: 'images/2026-10-14/PXL_20261014_124628342.jpg', caption: 'Dinner Date' },
+      { src: 'images/2026-10-15/PXL_20261015_110145113.jpg', caption: 'Puja Night' },
+      { src: 'images/2026-10-17/PXL_20261017_153204372.jpg', caption: 'Shaptami' },
+      { src: 'images/2026-10-19/PXL_20261019_181805501.jpg', caption: 'Ashtami' },
+      { src: 'images/2026-11-03/PXL_20261103_083047170.jpg', caption: 'Airport Tata' }
+    ];
 
-    const peelSticky = (noteEl) => {
-      if (!noteEl) return;
-      noteEl.blur();
-      playPaperFlipSound();
-      noteEl.classList.add('is-peeling');
-      setTimeout(() => {
-        stickyIdx = (stickyIdx + 1) % notes.length;
-        if (deskStickyText) deskStickyText.textContent = notes[stickyIdx];
-        if (mobileStickyText) mobileStickyText.textContent = notes[stickyIdx];
-        noteEl.classList.remove('is-peeling');
-      }, 160);
-    };
+    const PUSHPIN_SVG = `
+      <svg class="polaroid-pin-svg" viewBox="0 0 28 32" width="18" height="21" aria-hidden="true">
+        <g transform="rotate(24 14 16)">
+          <ellipse cx="14" cy="28" rx="3" ry="1.4" fill="rgba(0,0,0,0.22)"/>
+          <line x1="14" y1="18" x2="14" y2="27" stroke="#A7A7A7" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="14" cy="17" rx="7.2" ry="3.2" fill="#D82E66"/>
+          <path d="M9.8 7.5 L18.2 7.5 L16.8 16.5 L11.2 16.5 Z" fill="#EC407A"/>
+          <ellipse cx="14" cy="7.5" rx="6.2" ry="2.8" fill="#F46696"/>
+          <ellipse cx="12.5" cy="6.8" rx="2.4" ry="1" fill="rgba(255,255,255,0.45)"/>
+        </g>
+      </svg>
+    `;
 
-    if (deskStickyNote) deskStickyNote.addEventListener('click', () => peelSticky(deskStickyNote));
-    if (mobileStickyNote) mobileStickyNote.addEventListener('click', () => peelSticky(mobileStickyNote));
+    if (pinnedPolaroidsRow) {
+      // Pick 8 distinct initial photos for 2 rows x 4 columns
+      const poolIndices = PINNED_POLAROID_PHOTOS.map((_, i) => i);
+      for (let i = poolIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [poolIndices[i], poolIndices[j]] = [poolIndices[j], poolIndices[i]];
+      }
+      const activeIndices = poolIndices.slice(0, 8);
+      const tilts = ['-2.6deg', '1.8deg', '-1.4deg', '2.3deg', '1.9deg', '-2.2deg', '1.5deg', '-2.4deg'];
 
-    // Clicking ANY Mini Closed Scrapbook on Desktop or Mobile opens that exact scrapbook!
-    [deskBookLeft, deskBookRight, mobileBookLeft, mobileBookRight].forEach(bookBtn => {
-      if (!bookBtn) return;
-      bookBtn.addEventListener('click', () => {
-        bookBtn.blur();
-        const dateStr = bookBtn.getAttribute('data-reel-date');
-        if (dateStr && memoryMap.has(dateStr)) {
-          pendingEntryEdge = 'start';
+      pinnedPolaroidsRow.innerHTML = '';
+      activeIndices.forEach((photoIdx, slotIdx) => {
+        const item = PINNED_POLAROID_PHOTOS[photoIdx];
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `studio-polaroid slot-${slotIdx}`;
+        card.style.setProperty('--p-tilt', tilts[slotIdx]);
+        card.setAttribute('title', 'Tap to swap photo');
+        card.innerHTML = `
+          ${PUSHPIN_SVG}
+          <div class="studio-polaroid-img-wrap">
+            <img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.caption)}" />
+          </div>
+          <span class="studio-polaroid-title">${escapeAttr(item.caption)}</span>
+        `;
+
+        card.addEventListener('click', () => {
+          card.blur();
           playPaperFlipSound();
-          navigateToDate(dateStr);
-        }
-      });
-    });
+          card.classList.add('is-swapping');
+          setTimeout(() => {
+            const candidates = PINNED_POLAROID_PHOTOS
+              .map((_, i) => i)
+              .filter(i => !activeIndices.includes(i));
+            const nextIdx = candidates.length
+              ? candidates[Math.floor(Math.random() * candidates.length)]
+              : (activeIndices[slotIdx] + 1) % PINNED_POLAROID_PHOTOS.length;
+            activeIndices[slotIdx] = nextIdx;
+            const nextItem = PINNED_POLAROID_PHOTOS[nextIdx];
+            const imgEl = card.querySelector('img');
+            const titleEl = card.querySelector('.studio-polaroid-title');
+            if (imgEl) {
+              imgEl.src = nextItem.src;
+              imgEl.alt = nextItem.caption;
+            }
+            if (titleEl) titleEl.textContent = nextItem.caption;
+            card.classList.remove('is-swapping');
+          }, 140);
+        });
 
-    // Interactive Coffee Mug Heart Burst
-    if (deskCoffeeMug && mugHeartsContainer) {
-      deskCoffeeMug.addEventListener('click', () => {
-        deskCoffeeMug.blur();
-        playChimeSound(659.25);
-        for (let i = 0; i < 3; i++) {
-          const heart = document.createElement('span');
-          heart.className = 'floating-mug-heart';
-          heart.textContent = i === 1 ? '💖' : '♥';
-          heart.style.setProperty('--drift', `${(Math.random() * 34 - 17).toFixed(0)}px`);
-          heart.style.animationDelay = `${i * 0.12}s`;
-          mugHeartsContainer.appendChild(heart);
-          setTimeout(() => heart.remove(), 1400);
-        }
-      });
-    }
-
-    // Vinyl Player (Desktop + Mobile + Scrapbook)
-    if (deskVinylPlayer) {
-      deskVinylPlayer.addEventListener('click', () => {
-        deskVinylPlayer.blur();
-        toggleBackgroundMusic();
-      });
-    }
-    if (mobileVinylBtn) {
-      mobileVinylBtn.addEventListener('click', () => {
-        mobileVinylBtn.blur();
-        toggleBackgroundMusic();
-      });
-    }
-    if (btnScrapbookMusic) {
-      btnScrapbookMusic.addEventListener('click', () => {
-        btnScrapbookMusic.blur();
-        toggleBackgroundMusic();
+        pinnedPolaroidsRow.appendChild(card);
       });
     }
   }
 
-  // --- 6. TENT DESK CALENDAR ENGINE ---
+  // --- 6. PRINTED EDITORIAL PHOTO CALENDAR ENGINE ---
   function renderTentTopSpiral() {
+    if (!tentTopSpiral) return;
     tentTopSpiral.innerHTML = '';
     for (let i = 0; i < 10; i++) {
       const ring = document.createElement('div');
@@ -733,32 +796,183 @@
     }
   }
 
+  function getEditorialMonthMeta(mItem) {
+    if (mItem.isCustomRange) {
+      const [, sm] = mItem.startDate.split('-');
+      const [, em] = mItem.endDate.split('-');
+      const startObj = new Date(mItem.startDate + 'T00:00:00');
+      const endObj = new Date(mItem.endDate + 'T00:00:00');
+      const m1 = startObj.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+      const m2 = endObj.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+      return {
+        num: `${sm}–${em}`,
+        label: `${m1} – ${m2}`,
+        isRange: true
+      };
+    }
+    const mm = String(mItem.month + 1).padStart(2, '0');
+    const monthOnly = new Date(mItem.year, mItem.month, 1)
+      .toLocaleDateString('en-US', { month: 'long' })
+      .toUpperCase();
+    return { num: mm, label: monthOnly, isRange: false };
+  }
+
+  // Curated Couple-Selfie Hero Pools per Calendar Sheet (Hero slot is ALWAYS a selfie of both of you!)
+  const MONTH_HERO_SELFIES = {
+    '2026-02': [
+      'images/2026-02-07/PXL_20260207_140723772.jpg',
+      'images/2026-02-08/PXL_20260208_120158982.jpg',
+      'images/2026-02-11/PXL_20260211_101125843.jpg',
+      'images/2026-02-13/PXL_20260213_110125620.jpg',
+      'images/2026-02-13/PXL_20260213_105609347.jpg'
+    ],
+    '2026-05-06': [
+      'images/2026-05-28/PXL_20260528_105758423.jpg',
+      'images/2026-05-29/PXL_20260529_121128241.jpg',
+      'images/2026-06-01/PXL_20260601_142607026.jpg',
+      'images/2026-06-02/PXL_20260602_124000556.jpg',
+      'images/2026-06-03/PXL_20260603_121257959.jpg',
+      'images/2026-06-04/PXL_20260604_132735321.jpg',
+      'images/2026-06-06/PXL_20260606_143425464.jpg'
+    ],
+    '2026-10-11': [
+      'images/2026-10-14/PXL_20261014_124628342.jpg',
+      'images/2026-10-15/PXL_20261015_110145113.jpg',
+      'images/2026-10-15/PXL_20261015_141507944.jpg',
+      'images/2026-10-16/PXL_20261016_122538630.jpg',
+      'images/2026-10-17/PXL_20261017_153204372.jpg',
+      'images/2026-10-18/PXL_20261018_155210403.jpg',
+      'images/2026-10-19/PXL_20261019_181805501.jpg',
+      'images/2026-11-03/PXL_20261103_083047170.jpg'
+    ]
+  };
+
+  // Cached once per page load so collage & layout randomize on refresh (not on tap!)
+  const sessionMonthCollages = {};
+
+  function getOrBuildMonthCollage(mItem) {
+    const key = mItem.id || mItem.ym || 'month';
+    if (sessionMonthCollages[key]) return sessionMonthCollages[key];
+
+    const shuffle = (arr) => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    // 1. Pick Hero Couple Selfie
+    const heroPool = MONTH_HERO_SELFIES[key] || [];
+    let heroSrc = heroPool.length ? heroPool[Math.floor(Math.random() * heroPool.length)] : '';
+
+    // 2. Gather all other photos from this month's memories
+    const allMonthSrcs = [];
+    const seen = new Set();
+    (mItem.memories || []).forEach(mem => {
+      collectMemoryPhotos(mem).forEach(ph => {
+        if (ph.src && !seen.has(ph.src)) {
+          seen.add(ph.src);
+          allMonthSrcs.push(ph.src);
+        }
+      });
+    });
+
+    if (!heroSrc && allMonthSrcs.length) heroSrc = allMonthSrcs[0];
+    const supportingPool = shuffle(allMonthSrcs.filter(src => src !== heroSrc));
+
+    // 3. Pick one of 4 crisp printed editorial layouts on page load!
+    const layouts = supportingPool.length >= 4
+      ? ['hero-left-2', 'hero-right-2', 'triptych-3', 'hero-left-4']
+      : ['hero-left-2', 'hero-right-2', 'triptych-3'];
+    const layout = layouts[Math.floor(Math.random() * layouts.length)];
+    const neededSubs = layout === 'hero-left-4' ? 4 : 2;
+    const subs = supportingPool.slice(0, neededSubs);
+
+    const result = { layout, heroSrc, subs };
+    sessionMonthCollages[key] = result;
+    return result;
+  }
+
+  function renderEditorialCollageHTML(mItem) {
+    const { layout, heroSrc, subs } = getOrBuildMonthCollage(mItem);
+    const cell = (src, cls = '') => src
+      ? `<div class="collage-cell ${cls}"><img src="${escapeAttr(src)}" alt="" /></div>`
+      : '';
+
+    if (layout === 'hero-left-4' && subs.length >= 4) {
+      return `
+        <div class="editorial-collage layout-hero-left-4">
+          ${cell(heroSrc, 'is-hero')}
+          <div class="collage-subgrid-2x2">
+            ${subs.slice(0, 4).map(s => cell(s)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (layout === 'hero-right-2' && subs.length >= 2) {
+      return `
+        <div class="editorial-collage layout-hero-right-2">
+          <div class="collage-stack-2">
+            ${cell(subs[0])}
+            ${cell(subs[1])}
+          </div>
+          ${cell(heroSrc, 'is-hero')}
+        </div>
+      `;
+    }
+
+    if (layout === 'triptych-3' && subs.length >= 2) {
+      return `
+        <div class="editorial-collage layout-triptych-3">
+          ${cell(subs[0])}
+          ${cell(heroSrc, 'is-hero')}
+          ${cell(subs[1])}
+        </div>
+      `;
+    }
+
+    // Default: hero-left-2 (3 photos)
+    return `
+      <div class="editorial-collage layout-hero-left-2">
+        ${cell(heroSrc, 'is-hero')}
+        <div class="collage-stack-2">
+          ${cell(subs[0] || heroSrc)}
+          ${cell(subs[1] || heroSrc)}
+        </div>
+      </div>
+    `;
+  }
+
   function renderTentCalendar(monthIndex, animateDirection = null) {
-    if (!monthsData.length) return;
+    if (!monthsData.length || !tentCalendarCard) return;
     monthIndex = Math.max(0, Math.min(monthIndex, monthsData.length - 1));
     currentMonthIndex = monthIndex;
 
     const mItem = monthsData[monthIndex];
-    const count = mItem.memories.length;
+    const meta = getEditorialMonthMeta(mItem);
 
     const cardHtml = `
-      <div class="tent-card-inner">
-        <div class="tent-header-row">
-          <div class="tent-month-info">
-            <h2 class="tent-month-name">${mItem.monthName}</h2>
-            <span class="tent-date-counter">${count} date${count > 1 ? 's' : ''} with us</span>
-          </div>
-          <div class="tent-stamp-badge">
-            <span>MEMORIES</span>
-          </div>
+      <div class="editorial-photo-slot">
+        ${renderEditorialCollageHTML(mItem)}
+      </div>
+
+      <div class="editorial-cal-body">
+        <div class="editorial-month-meta">
+          <span class="editorial-month-num ${meta.isRange ? 'is-range' : ''}">${meta.num}</span>
+          <span class="editorial-month-rule" aria-hidden="true"></span>
+          <span class="editorial-month-label">${meta.label}</span>
         </div>
 
-        <div class="tent-weekdays-row">
-          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-        </div>
-
-        <div class="tent-days-grid">
-          ${renderDaysGridHTML(mItem)}
+        <div class="editorial-cal-grid-wrap">
+          <div class="editorial-weekdays">
+            <span class="is-sun">SU</span><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span>
+          </div>
+          <div class="tent-days-grid editorial-days-grid">
+            ${renderDaysGridHTML(mItem)}
+          </div>
         </div>
       </div>
     `;
@@ -805,8 +1019,8 @@
       btn.addEventListener('mouseleave', hideCalendarHoverPeek);
     });
 
-    btnMonthPrev.disabled = (monthIndex === 0);
-    btnMonthNext.disabled = (monthIndex === monthsData.length - 1);
+    if (btnMonthPrev) btnMonthPrev.disabled = (monthIndex === 0);
+    if (btnMonthNext) btnMonthNext.disabled = (monthIndex === monthsData.length - 1);
 
     updateMiniMonthStripHighlight();
     startMonthPhotoReel(mItem);
@@ -819,13 +1033,14 @@
   function renderDaysGridHTML(mItem) {
     let html = '';
 
-    const buildDayCell = (d, fullDateStr, extraCls = '', monthTag = '') => {
+    const buildDayCell = (d, fullDateStr, extraCls = '', monthTag = '', isSunday = false) => {
       const mem = memoryMap.get(fullDateStr);
+      const sunCls = isSunday ? 'is-sunday' : '';
       const tagHtml = monthTag ? `<span class="split-month-tag">${monthTag}</span>` : '';
       if (mem) {
         const title = (mem.cover && mem.cover.title) || mem.title || 'Our Date';
         return `
-          <button class="tent-day has-memory ${extraCls}" data-date="${fullDateStr}" title="${escapeAttr(title)} (${fullDateStr})" aria-label="Date on ${fullDateStr}: ${escapeAttr(title)}">
+          <button class="tent-day has-memory ${extraCls} ${sunCls}" data-date="${fullDateStr}" title="${escapeAttr(title)} (${fullDateStr})" aria-label="Date on ${fullDateStr}: ${escapeAttr(title)}">
             ${tagHtml}
             <span class="day-num">${d}</span>
             <span class="heart-dot" aria-hidden="true">♥</span>
@@ -833,7 +1048,7 @@
         `;
       }
       return `
-        <div class="tent-day plain-day ${extraCls}" data-day="${d}">
+        <div class="tent-day plain-day ${extraCls} ${sunCls}" data-day="${d}">
           ${tagHtml}
           <span class="day-num">${d}</span>
         </div>
@@ -863,7 +1078,7 @@
         if (d === 1 || (y === sy && m === sm - 1 && d === sd)) {
           monthTag = cur.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
         }
-        html += buildDayCell(d, fullDateStr, extraCls, monthTag);
+        html += buildDayCell(d, fullDateStr, extraCls, monthTag, cur.getDay() === 0);
         cur.setDate(cur.getDate() + 1);
       }
       return html;
@@ -876,12 +1091,13 @@
     for (let d = 1; d <= mItem.totalDays; d++) {
       const dayFormatted = d.toString().padStart(2, '0');
       const fullDateStr = `${mItem.ym}-${dayFormatted}`;
-      html += buildDayCell(d, fullDateStr);
+      const isSun = ((mItem.firstDayWeekday + d - 1) % 7 === 0);
+      html += buildDayCell(d, fullDateStr, '', '', isSun);
     }
     return html;
   }
 
-  // --- 7. MINIATURE MONTH FILMSTRIP ---
+  // --- 7. MINIATURE MONTH FILMSTRIP (DESKTOP ONLY) ---
   function renderMiniMonthStrip() {
     if (!calendarMiniStrip) return;
     calendarMiniStrip.innerHTML = '';
@@ -891,10 +1107,7 @@
       btn.className = `mini-month-card ${idx === currentMonthIndex ? 'is-active' : ''}`;
       btn.setAttribute('data-index', idx);
       btn.setAttribute('title', `Go to ${mItem.monthName}`);
-      btn.innerHTML = `
-        <span class="mini-month-txt">${mItem.monthShort}</span>
-        <span class="mini-month-badge">♥ ${mItem.memories.length}</span>
-      `;
+      btn.innerHTML = `<span class="mini-month-txt">${mItem.monthShort}</span>`;
       btn.addEventListener('click', () => {
         btn.blur();
         const dir = idx > currentMonthIndex ? 'up' : 'down';
@@ -924,21 +1137,23 @@
     }
   }
 
-  btnMonthNext.addEventListener('click', flipMonthUp);
-  btnMonthPrev.addEventListener('click', flipMonthDown);
+  if (btnMonthNext) btnMonthNext.addEventListener('click', flipMonthUp);
+  if (btnMonthPrev) btnMonthPrev.addEventListener('click', flipMonthDown);
 
   let calTouchStartY = 0;
-  tentCalendarCard.addEventListener('touchstart', (e) => {
-    calTouchStartY = e.changedTouches[0].screenY;
-  }, { passive: true });
+  if (tentCalendarCard) {
+    tentCalendarCard.addEventListener('touchstart', (e) => {
+      calTouchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
 
-  tentCalendarCard.addEventListener('touchend', (e) => {
-    const diffY = e.changedTouches[0].screenY - calTouchStartY;
-    if (Math.abs(diffY) > 35) {
-      if (diffY < 0) flipMonthUp();
-      else flipMonthDown();
-    }
-  }, { passive: true });
+    tentCalendarCard.addEventListener('touchend', (e) => {
+      const diffY = e.changedTouches[0].screenY - calTouchStartY;
+      if (Math.abs(diffY) > 30) {
+        if (diffY < 0) flipMonthUp();
+        else flipMonthDown();
+      }
+    }, { passive: true });
+  }
 
   // --- 8. SPIRAL BINDING FOR SCRAPBOOK ---
   function renderSpiralRings() {
@@ -1007,6 +1222,10 @@
           signOff: "Forever yours, Mukut ❤️"
         };
 
+    const startStr = (typeof STORY_CONFIG !== 'undefined' && STORY_CONFIG.anniversaryDate) ? STORY_CONFIG.anniversaryDate : '2026-01-01';
+    const startObj = new Date(startStr + 'T00:00:00');
+    const daysTogether = Math.max(1, Math.floor((new Date() - startObj) / (1000 * 60 * 60 * 24)) + 1);
+
     return [
       {
         pageType: 'rewind-stats',
@@ -1014,7 +1233,7 @@
           totalDates,
           totalPhotos,
           totalPages,
-          visitedCount: visitedDates.size,
+          daysTogether,
           locations: [...locations]
         }
       },
@@ -1228,9 +1447,17 @@
 
   function renderPageHTML(pageData, pageNumber) {
     if (!pageData) {
+      const chapTitle = (currentMemory && ((currentMemory.cover && currentMemory.cover.title) || currentMemory.title)) || 'Our Story';
+      const chapDate = (currentMemory && currentMemory.cover && currentMemory.cover.stamp) || '';
       return `
         <div class="page-inner endpaper-pattern">
-          <div class="endpaper-watermark">Our Story • End of Chapter</div>
+          <div class="endpaper-monogram-card">
+            <span class="endpaper-ornament-top">✦ ─── ♥ ─── ✦</span>
+            <div class="endpaper-monogram">M <span class="endpaper-heart">♥</span> C</div>
+            <div class="endpaper-chapter-name">${escapeAttr(chapTitle)}</div>
+            ${chapDate ? `<div class="endpaper-chapter-date">${escapeAttr(chapDate)}</div>` : ''}
+            <span class="endpaper-ornament-bot">End of Chapter • Flip for next memory ➔</span>
+          </div>
         </div>
       `;
     }
@@ -1272,43 +1499,41 @@
       const coupleNames = (typeof STORY_CONFIG !== 'undefined' && STORY_CONFIG.coupleNames) ? STORY_CONFIG.coupleNames : 'Our Story';
       return `
         <div class="page-inner rewind-page-layout rewind-stats-page">
-          <div class="page-color-header-block"></div>
-          <div class="washi-tape washi-top-center"></div>
+          <div class="rewind-editorial-frame">
+            <div class="rewind-page-header">
+              <span class="rewind-eyebrow">${escapeAttr(coupleNames)} • YEAR ONE</span>
+              <h2 class="rewind-page-title">Our Year in Numbers</h2>
+              <span class="rewind-title-rule" aria-hidden="true"></span>
+            </div>
 
-          <div class="rewind-page-header">
-            <span class="rewind-stamp-pill">YEAR IN REVIEW • ${escapeAttr(coupleNames)}</span>
-            <h2 class="rewind-page-title">Our First Year Rewind ✨</h2>
-          </div>
-
-          <div class="rewind-book-stats-grid">
-            <div class="rewind-book-stat">
-              <span class="rewind-stat-num">${s.totalDates}</span>
-              <span class="rewind-stat-label">Special Dates</span>
-            </div>
-            <div class="rewind-book-stat">
-              <span class="rewind-stat-num">${s.totalPhotos}</span>
-              <span class="rewind-stat-label">Captured Moments</span>
-            </div>
-            <div class="rewind-book-stat">
-              <span class="rewind-stat-num">${s.totalPages}</span>
-              <span class="rewind-stat-label">Scrapbook Pages</span>
-            </div>
-            <div class="rewind-book-stat">
-              <span class="rewind-stat-num">${s.visitedCount} / ${s.totalDates}</span>
-              <span class="rewind-stat-label">Memories Relived ★</span>
-            </div>
-          </div>
-
-          ${s.locations.length ? `
-            <div class="rewind-places-wrap">
-              <span class="rewind-places-heading">Places We Made Ours</span>
-              <div class="rewind-places-strip">
-                ${s.locations.map(loc => `<span class="rewind-place-chip">📍 ${escapeAttr(loc)}</span>`).join('')}
+            <div class="rewind-book-stats-grid">
+              <div class="rewind-book-stat">
+                <span class="rewind-stat-num">${s.totalDates}</span>
+                <span class="rewind-stat-label">Special Dates</span>
+              </div>
+              <div class="rewind-book-stat">
+                <span class="rewind-stat-num">${s.totalPhotos}</span>
+                <span class="rewind-stat-label">Moments Kept</span>
+              </div>
+              <div class="rewind-book-stat">
+                <span class="rewind-stat-num">${s.totalPages}</span>
+                <span class="rewind-stat-label">Pages Filled</span>
+              </div>
+              <div class="rewind-book-stat">
+                <span class="rewind-stat-num">${s.daysTogether}</span>
+                <span class="rewind-stat-label">Days Together</span>
               </div>
             </div>
-          ` : ''}
 
-          <div class="page-corner-number">${pageNumber}</div>
+            ${s.locations.length ? `
+              <div class="rewind-places-wrap">
+                <span class="rewind-places-heading">Places We Made Ours</span>
+                <div class="rewind-places-strip">
+                  ${s.locations.map(loc => `<span class="rewind-place-chip">${escapeAttr(loc)}</span>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
         </div>
       `;
     }
@@ -1317,21 +1542,14 @@
       const fl = pageData.letter || {};
       return `
         <div class="page-inner rewind-page-layout rewind-letter-page">
-          <div class="page-color-header-block"></div>
-          <div class="washi-tape washi-top-right"></div>
-
-          <div class="rewind-page-header">
-            <span class="rewind-stamp-pill">${escapeAttr(fl.badge || 'HAPPY 1ST ANNIVERSARY • 1 JANUARY')}</span>
-            <h2 class="rewind-page-title">${escapeAttr(fl.heading || "Here's to Every Chapter Ahead")}</h2>
-          </div>
-
-          <div class="rewind-book-letter-paper">
-            <div class="letter-wax-mini">♥</div>
-            <p class="rewind-book-letter-body">${fl.body ? fl.body.replace(/\n/g, '<br>') : ''}</p>
+          <div class="rewind-letter-stationery">
+            <div class="letter-wax-emblem" aria-hidden="true">♥</div>
+            <span class="rewind-eyebrow">${escapeAttr(fl.badge || 'HAPPY 1ST ANNIVERSARY • 1 JANUARY')}</span>
+            <h2 class="rewind-letter-heading">${escapeAttr(fl.heading || "Here's to Every Chapter Ahead")}</h2>
+            <span class="rewind-title-rule" aria-hidden="true"></span>
+            <div class="rewind-book-letter-body">${fl.body ? '<p>' + fl.body.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>') + '</p>' : ''}</div>
             <p class="rewind-book-letter-signoff">${fl.signOff || 'Forever yours ❤️'}</p>
           </div>
-
-          <div class="page-corner-number">${pageNumber}</div>
         </div>
       `;
     }
@@ -1921,7 +2139,9 @@
         card.blur();
         stopSlideshow();
         if (isDesktopMode()) {
-          const targetSpread = Math.floor(idx / 2);
+          const targetSpread = isRewindMode
+            ? Math.floor(idx / 2)
+            : (idx === 0 ? 0 : 1 + Math.floor((idx - 1) / 2));
           const dir = targetSpread > currentSpreadIndex ? 'next' : 'prev';
           currentSpreadIndex = targetSpread;
           renderBookView(dir);
@@ -1943,18 +2163,31 @@
     const cards = scrapbookMiniFilmstrip.querySelectorAll('.mini-page-card');
     const isDesktop = isDesktopMode();
 
+    let primaryIdx = currentPageIndex;
+    if (isDesktop) {
+      if (isRewindMode) {
+        primaryIdx = currentSpreadIndex * 2;
+      } else {
+        primaryIdx = currentSpreadIndex === 0 ? 0 : 1 + (currentSpreadIndex - 1) * 2;
+      }
+    }
+
     cards.forEach((c, idx) => {
       let isActive = false;
       if (isDesktop) {
-        const leftPageIdx = currentSpreadIndex * 2;
-        const rightPageIdx = leftPageIdx + 1;
-        isActive = (idx === leftPageIdx || idx === rightPageIdx);
+        if (!isRewindMode && currentSpreadIndex === 0) {
+          isActive = (idx === 0);
+        } else {
+          const leftPageIdx = isRewindMode ? currentSpreadIndex * 2 : 1 + (currentSpreadIndex - 1) * 2;
+          const rightPageIdx = leftPageIdx + 1;
+          isActive = (idx === leftPageIdx || idx === rightPageIdx);
+        }
       } else {
         isActive = (idx === currentPageIndex);
       }
       c.classList.toggle('is-active', isActive);
 
-      if (isActive && (idx === (isDesktop ? currentSpreadIndex * 2 : currentPageIndex))) {
+      if (isActive && idx === primaryIdx) {
         c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
     });
@@ -1963,6 +2196,12 @@
   // --- 11. BOOK PRESENTATION, PRELOADING & SLIDESHOW ENGINE ---
   function isDesktopMode() {
     return window.innerWidth > 768;
+  }
+
+  function getDesktopTotalSpreads() {
+    if (isRewindMode) return Math.ceil(bookPagesList.length / 2);
+    if (bookPagesList.length <= 1) return 1;
+    return 1 + Math.ceil((bookPagesList.length - 1) / 2);
   }
 
   function applyRandomScrapbookPalette() {
@@ -1999,42 +2238,82 @@
     if (animateDirection) playPaperFlipSound();
 
     if (isDesktop) {
-      scrapbookBook.classList.remove('mobile-single');
-      pageLeft.style.display = 'block';
-      spiralBinding.classList.remove('spiral-left');
-
-      const totalSpreads = Math.ceil(bookPagesList.length / 2);
+      const totalSpreads = getDesktopTotalSpreads();
       currentSpreadIndex = Math.max(0, Math.min(currentSpreadIndex, totalSpreads - 1));
 
-      const leftPageIdx = currentSpreadIndex * 2;
-      const rightPageIdx = leftPageIdx + 1;
-
-      const leftData = bookPagesList[leftPageIdx];
-      const rightData = bookPagesList[rightPageIdx];
-
-      pageLeft.innerHTML = renderPageHTML(leftData, leftPageIdx + 1);
-      pageRight.innerHTML = renderPageHTML(rightData, rightPageIdx + 1);
-
-      if (animateDirection === 'next') {
-        pageRight.classList.remove('animate-flip-next', 'animate-flip-prev');
-        void pageRight.offsetWidth;
-        pageRight.classList.add('animate-flip-next');
-      } else if (animateDirection === 'prev') {
-        pageLeft.classList.remove('animate-flip-next', 'animate-flip-prev');
-        void pageLeft.offsetWidth;
-        pageLeft.classList.add('animate-flip-prev');
-      }
-
+      const isSingleCoverSpread = !isRewindMode && currentSpreadIndex === 0;
       const currentMemIdx = (!isRewindMode && currentMemory) ? sortedMemories.findIndex(m => m.date === currentMemory.date) : -1;
       const hasPrevBook = isRewindMode ? sortedMemories.length > 0 : currentMemIdx > 0;
       const hasNextBook = !isRewindMode; // Date books always lead either to next date or to Year Rewind!
 
-      btnBookPrev.disabled = (currentSpreadIndex === 0 && !hasPrevBook);
-      btnBookNext.disabled = (currentSpreadIndex === totalSpreads - 1 && !hasNextBook);
-      pageCounterBadge.textContent = `Spread ${currentSpreadIndex + 1} of ${totalSpreads} (Pages ${leftPageIdx + 1}-${Math.min(rightPageIdx + 1, bookPagesList.length)})`;
+      if (isSingleCoverSpread) {
+        scrapbookBook.classList.add('mobile-single', 'is-single-cover-view');
+        pageLeft.style.display = 'none';
+        spiralBinding.classList.add('spiral-left');
 
-      preloadUpcomingPages(rightPageIdx + 1);
+        pageRight.innerHTML = renderPageHTML(bookPagesList[0], 1);
+
+        if (animateDirection === 'next') {
+          pageRight.classList.remove('animate-flip-next', 'animate-flip-prev');
+          void pageRight.offsetWidth;
+          pageRight.classList.add('animate-flip-next');
+        } else if (animateDirection === 'prev') {
+          pageRight.classList.remove('animate-flip-next', 'animate-flip-prev');
+          void pageRight.offsetWidth;
+          pageRight.classList.add('animate-flip-prev');
+        }
+
+        btnBookPrev.disabled = (currentSpreadIndex === 0 && !hasPrevBook);
+        btnBookNext.disabled = (currentSpreadIndex === totalSpreads - 1 && !hasNextBook);
+        pageCounterBadge.textContent = `Cover • 1 of ${bookPagesList.length}`;
+
+        preloadUpcomingPages(1);
+
+        scrapbookBook.style.setProperty('--left-stack', '0px');
+        scrapbookBook.style.setProperty('--right-stack', '10px');
+      } else {
+        scrapbookBook.classList.remove('mobile-single', 'is-single-cover-view');
+        pageLeft.style.display = 'block';
+        spiralBinding.classList.remove('spiral-left');
+
+        const leftPageIdx = isRewindMode ? currentSpreadIndex * 2 : 1 + (currentSpreadIndex - 1) * 2;
+        const rightPageIdx = leftPageIdx + 1;
+
+        const leftData = bookPagesList[leftPageIdx];
+        const rightData = bookPagesList[rightPageIdx];
+
+        pageLeft.innerHTML = renderPageHTML(leftData, leftPageIdx + 1);
+        pageRight.innerHTML = renderPageHTML(rightData, rightPageIdx + 1);
+
+        if (animateDirection === 'next') {
+          pageRight.classList.remove('animate-flip-next', 'animate-flip-prev');
+          void pageRight.offsetWidth;
+          pageRight.classList.add('animate-flip-next');
+        } else if (animateDirection === 'prev') {
+          pageLeft.classList.remove('animate-flip-next', 'animate-flip-prev');
+          void pageLeft.offsetWidth;
+          pageLeft.classList.add('animate-flip-prev');
+        }
+
+        btnBookPrev.disabled = (currentSpreadIndex === 0 && !hasPrevBook);
+        btnBookNext.disabled = (currentSpreadIndex === totalSpreads - 1 && !hasNextBook);
+        if (rightData) {
+          pageCounterBadge.textContent = `Pages ${leftPageIdx + 1}-${rightPageIdx + 1} of ${bookPagesList.length}`;
+        } else {
+          pageCounterBadge.textContent = `Page ${leftPageIdx + 1} of ${bookPagesList.length}`;
+        }
+
+        preloadUpcomingPages(rightPageIdx + 1);
+
+        // Update 3D Stacked Paper Thickness on Left & Right Outer Edges
+        const leftRatio = totalSpreads > 1 ? currentSpreadIndex / (totalSpreads - 1) : 0.2;
+        const leftPx = Math.round(2 + leftRatio * 10);
+        const rightPx = Math.round(2 + (1 - leftRatio) * 10);
+        scrapbookBook.style.setProperty('--left-stack', `${leftPx}px`);
+        scrapbookBook.style.setProperty('--right-stack', `${rightPx}px`);
+      }
     } else {
+      scrapbookBook.classList.remove('is-single-cover-view');
       scrapbookBook.classList.add('mobile-single');
       pageLeft.style.display = 'none';
       spiralBinding.classList.add('spiral-left');
@@ -2043,6 +2322,13 @@
       const pageData = bookPagesList[currentPageIndex];
 
       pageRight.innerHTML = renderPageHTML(pageData, currentPageIndex + 1);
+
+      // Update 3D Right Paper Stack Thickness on Mobile (thins as you reach the end!)
+      const remRatio = bookPagesList.length > 1
+        ? (bookPagesList.length - 1 - currentPageIndex) / (bookPagesList.length - 1)
+        : 0;
+      const rightMobilePx = Math.round(2 + remRatio * 8);
+      scrapbookBook.style.setProperty('--right-stack', `${rightMobilePx}px`);
 
       if (animateDirection === 'next') {
         pageRight.classList.remove('animate-flip-next', 'animate-flip-prev');
@@ -2080,7 +2366,7 @@
 
   function turnNext() {
     if (isDesktopMode()) {
-      const totalSpreads = Math.ceil(bookPagesList.length / 2);
+      const totalSpreads = getDesktopTotalSpreads();
       if (currentSpreadIndex < totalSpreads - 1) {
         currentSpreadIndex++;
         renderBookView('next');
@@ -2502,7 +2788,7 @@
     bookPagesList = buildBookPagesList(memory);
 
     // Land on start or end depending on cross-book swipe direction!
-    const totalSpreads = Math.ceil(bookPagesList.length / 2);
+    const totalSpreads = getDesktopTotalSpreads();
     if (pendingEntryEdge === 'end') {
       currentSpreadIndex = Math.max(0, totalSpreads - 1);
       currentPageIndex = Math.max(0, bookPagesList.length - 1);
