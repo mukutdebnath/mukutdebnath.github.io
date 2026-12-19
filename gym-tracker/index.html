@@ -26,9 +26,9 @@
         </div>
 
         <nav class="top-nav desktop-nav" aria-label="Main navigation">
-          <button class="nav-pill active" data-view="dashboard">Dashboard</button>
-          <button class="nav-pill" data-view="log">Log</button>
+          <button class="nav-pill active" data-view="dashboard">Workouts</button>
           <button class="nav-pill" data-view="body">Body</button>
+          <button class="nav-pill" data-view="log">Log</button>
           <button class="nav-pill" data-view="history">History</button>
           <button class="nav-pill" data-view="settings">Settings</button>
         </nav>
@@ -44,9 +44,9 @@
       </div>
 
       <nav class="top-nav mobile-subnav" aria-label="Mobile navigation">
-        <button class="nav-pill active" data-view="dashboard">Dashboard</button>
-        <button class="nav-pill" data-view="log">Log</button>
+        <button class="nav-pill active" data-view="dashboard">Workouts</button>
         <button class="nav-pill" data-view="body">Body</button>
+        <button class="nav-pill" data-view="log">Log</button>
         <button class="nav-pill" data-view="history">History</button>
         <button class="nav-pill" data-view="settings">Settings</button>
       </nav>
@@ -58,31 +58,32 @@
         <!-- Compact 1x4 KPI Strip -->
         <div class="kpi-grid">
           <div class="card kpi-card">
-            <span class="kpi-label">This Week</span>
+            <span class="kpi-label">Days</span>
             <strong class="kpi-value" id="kpiWeekSessions">0 / 5</strong>
           </div>
           <div class="card kpi-card">
             <span class="kpi-label">Volume</span>
-            <strong class="kpi-value accent-emerald" id="kpiWeekVolume">0 kg</strong>
+            <strong class="kpi-value" id="kpiWeekVolume" style="color:var(--chart-color);">0 kg</strong>
             <span class="kpi-sub" id="kpiVolumeSub"></span>
           </div>
           <div class="card kpi-card">
             <span class="kpi-label">Sets</span>
-            <strong class="kpi-value accent-violet" id="kpiWeekSets">0</strong>
+            <strong class="kpi-value" id="kpiWeekSets" style="color:var(--chart-color);">0</strong>
+            <span class="kpi-sub" id="kpiSetsSub"></span>
           </div>
           <div class="card kpi-card">
             <span class="kpi-label">Cardio</span>
-            <strong class="kpi-value accent-cyan" id="kpiWeekKcal">0 kcal</strong>
+            <strong class="kpi-value" id="kpiWeekKcal" style="color:var(--chart-color);">0 kcal</strong>
+            <span class="kpi-sub" id="kpiKcalSub"></span>
           </div>
         </div>
 
-        <!-- 2-Tab (Muscle / Warmup) 3×2 Comparison Grid -->
+        <!-- 2-Tab (Muscle / Warmup & Core) 3×2 Comparison Grid -->
         <div class="card card-compact">
-          <div class="card-head" style="margin-bottom:12px;">
-            <h2>This Week vs. Last Week</h2>
+          <div class="card-head" style="margin-bottom:12px;justify-content:flex-end;">
             <div class="unit-switch" id="dashTabSwitch">
               <button type="button" class="unit-btn active" data-dtab="muscle">Muscle</button>
-              <button type="button" class="unit-btn" data-dtab="warmup">Warmup</button>
+              <button type="button" class="unit-btn" data-dtab="warmup">Warmup &amp; Core</button>
             </div>
           </div>
           <div class="muscle-grid" id="muscleCardsGrid"></div>
@@ -210,7 +211,7 @@
 
         <div class="card card-compact" id="bodyShapeCard">
           <div class="card-head" style="margin-bottom:10px;">
-            <h2>Status Shape (C / I / D)</h2>
+            <h2>Muscle–Fat Balance</h2>
             <span class="delta-badge delta-flat" id="bodyShapeBadge">—</span>
           </div>
           <div id="bodyShapeArea"></div>

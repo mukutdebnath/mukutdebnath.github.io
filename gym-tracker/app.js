@@ -344,15 +344,21 @@
     const weekVolKg = thisWeekSess.reduce((s, x) => s + C.calcSessionVolumeKg(x), 0);
     const prevVolKg = lastWeekSess.reduce((s, x) => s + C.calcSessionVolumeKg(x), 0);
     const weekSets = thisWeekSess.reduce((s, x) => s + C.calcSessionSets(x), 0);
+    const prevSets = lastWeekSess.reduce((s, x) => s + C.calcSessionSets(x), 0);
     const weekKcal = thisWeekSess.reduce((s, x) => s + C.calcSessionCardioKcal(x), 0);
+    const prevKcal = lastWeekSess.reduce((s, x) => s + C.calcSessionCardioKcal(x), 0);
 
     const volDisp = C.kgToDisplay(weekVolKg, unit);
     document.getElementById('kpiWeekVolume').textContent =
       volDisp >= 1000 ? `${(volDisp / 1000).toFixed(1)}k ${unit}` : `${volDisp} ${unit}`;
     document.getElementById('kpiVolumeSub').textContent =
-      prevVolKg > 0 ? `${Math.round(((weekVolKg - prevVolKg) / prevVolKg) * 100) >= 0 ? '+' : ''}${Math.round(((weekVolKg - prevVolKg) / prevVolKg) * 100)}%` : '';
+      prevVolKg > 0 ? `${Math.round(((weekVolKg - prevVolKg) / prevVolKg) * 100) >= 0 ? '+' : ''}${Math.round(((weekVolKg - prevVolKg) / prevVolKg) * 100)}% vs last wk` : '';
     document.getElementById('kpiWeekSets').textContent = `${weekSets}`;
+    document.getElementById('kpiSetsSub').textContent =
+      prevSets > 0 ? `${weekSets - prevSets >= 0 ? '+' : ''}${weekSets - prevSets} vs last wk` : '';
     document.getElementById('kpiWeekKcal').textContent = `${weekKcal} kcal`;
+    document.getElementById('kpiKcalSub').textContent =
+      prevKcal > 0 ? `${weekKcal - prevKcal >= 0 ? '+' : ''}${weekKcal - prevKcal} vs last wk` : '';
 
     // 2-Tab (Muscle / Warmup) 3×2 Comparison Grid
     document.querySelectorAll('#dashTabSwitch .unit-btn').forEach((b) => {
@@ -1177,9 +1183,13 @@
               badgeHtml = `<span class="delta-badge ${diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat'}">${diff >= 0 ? '+' : ''}${diff} reps</span>`;
             }
           }
+          const prHtml =
+            item.bestSet && item.kind === 'weighted'
+              ? `<span class="pr-badge">PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps}</span>`
+              : '';
           return `
             <div class="detail-ex-card">
-              <div><strong>${escapeHtml(item.name)}</strong><div class="ex-tile-last">${l.date} • [${setsTxt}]</div></div>
+              <div><strong>${escapeHtml(item.name)}${prHtml}</strong><div class="ex-tile-last">${l.date} • [${setsTxt}]</div></div>
               ${badgeHtml}
             </div>`;
         })
@@ -1223,9 +1233,27 @@
               return `<div class="hist-set-line">Set ${i + 1}: ${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}</div>`;
             })
             .join('');
+          let exMetric = '';
+          if (ex.kind === 'weighted') {
+            const vKg = C.calcExerciseVolumeKg(ex);
+            exMetric = vKg > 0 ? C.formatWeight(vKg, unit) : '';
+          } else if (ex.kind === 'assisted') {
+            const fallbackBw = Number(state.settings.bodyWeightKg) || 0;
+            const latestBw = (state.bodyLogs || []).filter((b) => Number(b.weightKg) > 0).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0]?.weightKg || fallbackBw;
+            const effKg = (ex.sets || []).reduce((sum, s) => {
+              const bw = Number(s.bodyWeightKg) || Number(ex.bodyWeightKg) || Number(latestBw) || 0;
+              return sum + (Number(s.reps) || 0) * Math.max(0, bw - (Number(s.weightKg) || 0));
+            }, 0);
+            exMetric = effKg > 0 ? C.formatWeight(effKg, unit) : `${C.calcExerciseReps(ex)} reps`;
+          } else if (ex.name === 'Plank') {
+            exMetric = `${C.calcExerciseReps(ex)}s`;
+          } else {
+            exMetric = `${C.calcExerciseReps(ex)} reps`;
+          }
+
           blocks.push(`
             <div class="hist-ex-block">
-              <div class="hist-ex-title">${escapeHtml(ex.name)}${escapeHtml(vTxt)}</div>
+              <div class="hist-ex-title"><span>${escapeHtml(ex.name)}${escapeHtml(vTxt)}</span>${exMetric ? `<span class="hist-ex-vol">${exMetric}</span>` : ''}</div>
               ${setLines}
             </div>`);
         });
@@ -1241,7 +1269,7 @@
           if (c.resistance !== '' && c.resistance !== undefined) p.push(`Res ${c.resistance}`);
           blocks.push(`
             <div class="hist-ex-block">
-              <div class="hist-ex-title">${escapeHtml(c.name)}</div>
+              <div class="hist-ex-title"><span>${escapeHtml(c.name)}</span>${c.calories ? `<span class="hist-ex-vol">${c.calories} kcal</span>` : ''}</div>
               <div class="hist-set-line">${p.join(' • ')}</div>
             </div>`);
         });
@@ -1405,10 +1433,30 @@
         tip: `${C.kgToDisplay(b.muscleMassKg, unit)} ${unit}`,
       }));
 
-    C.renderLineChart(document.getElementById('bodyChartWeight'), weightPts, '#059669');
-    C.renderLineChart(document.getElementById('bodyChartBmi'), bmiPts, '#0284c7');
-    C.renderLineChart(document.getElementById('bodyChartFatPct'), fatPts, '#0891b2');
-    C.renderLineChart(document.getElementById('bodyChartMuscle'), musclePts, '#7c3aed');
+    const hm = heightCm > 0 ? heightCm / 100 : 0;
+    const stdWtKg = hm > 0 ? 22 * hm * hm : null;
+    const stdMuscleKg = stdWtKg !== null ? stdWtKg * 0.44 : null;
+
+    C.renderLineChart(document.getElementById('bodyChartWeight'), weightPts, 'var(--chart-color, #1e3a5f)', 'No weigh-ins yet.', {
+      tightScale: true,
+      targetVal: stdWtKg !== null ? C.kgToDisplay(stdWtKg, unit) : null,
+      targetLabel: stdWtKg !== null ? `Target ${C.kgToDisplay(stdWtKg, unit)} ${unit}` : '',
+    });
+    C.renderLineChart(document.getElementById('bodyChartBmi'), bmiPts, 'var(--chart-color, #1e3a5f)', 'Set height in Settings.', {
+      tightScale: true,
+      targetVal: 22.0,
+      targetLabel: 'Ideal 22.0',
+    });
+    C.renderLineChart(document.getElementById('bodyChartFatPct'), fatPts, 'var(--chart-color, #1e3a5f)', 'Log Fat Mass to track.', {
+      tightScale: true,
+      targetVal: 15,
+      targetLabel: 'Target 15%',
+    });
+    C.renderLineChart(document.getElementById('bodyChartMuscle'), musclePts, 'var(--chart-color, #1e3a5f)', 'Log Muscle Mass to track.', {
+      tightScale: true,
+      targetVal: stdMuscleKg !== null ? C.kgToDisplay(stdMuscleKg, unit) : null,
+      targetLabel: stdMuscleKg !== null ? `Std ${C.kgToDisplay(stdMuscleKg, unit)} ${unit}` : '',
+    });
 
     const histEl = document.getElementById('bodyHistoryList');
     if (!sorted.length) {

@@ -390,9 +390,58 @@ window.GymCharts = (() => {
 
       const raw = computeCardBucketValue(wkSess, card, bodyWeightKg, bodyLogs);
 
+      // Build exact per-week exercise breakdown string for tap/hover inspection
+      const exTotals = {};
+      if (card.mode === 'cardio_kcal') {
+        wkSess.forEach((sess) => {
+          (sess.cardio || []).forEach((c) => {
+            if (c.id === card.machineId) {
+              exTotals[c.name] = (exTotals[c.name] || 0) + (Number(c.calories) || 0);
+            }
+          });
+        });
+      } else {
+        wkSess.forEach((sess) => {
+          const fallbackBw = getBodyWeightForDate(sess.date, bodyLogs, bodyWeightKg);
+          (sess.exercises || []).forEach((ex) => {
+            let match = false;
+            if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
+            else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
+            else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
+            else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+              match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();
+            }
+            if (!match) return;
+            const key = ex.variation ? `${ex.name} (${ex.variation})` : ex.name;
+            if (card.mode === 'muscle_vol' || card.mode === 'total_vol') {
+              exTotals[key] = (exTotals[key] || 0) + calcExerciseVolumeKg(ex);
+            } else if (card.mode === 'ex_pullup_vol') {
+              const v = (ex.sets || []).reduce((sum, s) => {
+                const bw = Number(s.bodyWeightKg) || Number(ex.bodyWeightKg) || fallbackBw;
+                return sum + (Number(s.reps) || 0) * Math.max(0, bw - (Number(s.weightKg) || 0));
+              }, 0);
+              exTotals[key] = (exTotals[key] || 0) + v;
+            } else if (card.mode === 'muscle_sets') {
+              exTotals[key] = (exTotals[key] || 0) + (ex.sets?.length || 0);
+            } else if (card.mode === 'ex_reps') {
+              exTotals[key] = (exTotals[key] || 0) + calcExerciseReps(ex);
+            }
+          });
+        });
+      }
+      const detailParts = Object.entries(exTotals).map(([k, v]) => {
+        if (card.mode === 'muscle_vol' || card.mode === 'total_vol' || card.mode === 'ex_pullup_vol') {
+          return `${k} ${kgToDisplay(v, unit)}`;
+        }
+        if (card.mode === 'muscle_sets') return `${k} ${v}s`;
+        if (card.mode === 'cardio_kcal') return `${k} ${Math.round(v)}`;
+        return `${k} ${v}`;
+      });
+      const detail = detailParts.join(' • ');
+
       if (card.mode === 'muscle_vol' || card.mode === 'total_vol') {
         const val = kgToDisplay(raw, unit);
-        points.push({ date: label, value: val, tip: `${val} ${unit}` });
+        points.push({ date: label, value: val, tip: `${val} ${unit}`, detail });
       } else if (card.mode === 'ex_pullup_vol') {
         const val = raw === null ? 0 : kgToDisplay(raw, unit);
         points.push({
@@ -400,11 +449,12 @@ window.GymCharts = (() => {
           value: val,
           isEmpty: raw === null,
           tip: raw === null ? 'Set body weight in Settings' : `${val} ${unit}`,
+          detail,
         });
       } else if (card.mode === 'ex_reps') {
-        points.push({ date: label, value: raw, tip: `${raw} reps` });
+        points.push({ date: label, value: raw, tip: `${raw} reps`, detail });
       } else if (card.mode === 'muscle_sets') {
-        points.push({ date: label, value: raw, tip: `${raw} sets` });
+        points.push({ date: label, value: raw, tip: `${raw} sets`, detail });
       } else if (card.mode === 'ex_min_assist') {
         const val = raw === null ? 0 : kgToDisplay(raw, unit);
         points.push({
@@ -412,9 +462,10 @@ window.GymCharts = (() => {
           value: val,
           isEmpty: raw === null,
           tip: raw === null ? 'Not logged' : `${val} ${unit} min assist`,
+          detail,
         });
       } else if (card.mode === 'cardio_kcal') {
-        points.push({ date: label, value: raw, tip: `${raw} kcal` });
+        points.push({ date: label, value: raw, tip: `${raw} kcal`, detail });
       }
     }
 
@@ -486,16 +537,31 @@ window.GymCharts = (() => {
       });
     });
 
-    return Object.entries(map).map(([name, history]) => ({
-      name,
-      kind: history[0].kind,
-      latest: history[0],
-      previous: history[1] || null,
-    }));
+    return Object.entries(map).map(([name, history]) => {
+      let bestSet = null;
+      history.forEach((h) => {
+        if (h.kind === 'weighted') {
+          (h.sets || []).forEach((s) => {
+            const w = Number(s.weightKg) || 0;
+            const r = Number(s.reps) || 0;
+            if (!bestSet || w > bestSet.weightKg || (w === bestSet.weightKg && r > bestSet.reps)) {
+              bestSet = { weightKg: w, reps: r, date: h.date };
+            }
+          });
+        }
+      });
+      return {
+        name,
+        kind: history[0].kind,
+        latest: history[0],
+        previous: history[1] || null,
+        bestSet,
+      };
+    });
   }
 
   // ---- SVG CHARTS ----
-  function renderLineChart(container, points, color = '#10b981', emptyText = 'No data yet.') {
+  function renderLineChart(container, points, color = 'var(--chart-color, #1e3a5f)', emptyText = 'No data yet.', opts = {}) {
     const hasNonZero = points.some((p) => p.value > 0);
     if (!points.length || !hasNonZero) {
       container.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
@@ -512,48 +578,79 @@ window.GymCharts = (() => {
     const ch = H - padT - padB;
 
     const vals = points.map((p) => p.value);
-    const maxV = Math.max(...vals, 1) * 1.12;
-    const minV = 0;
+    const tVal = opts?.targetVal !== undefined && opts?.targetVal !== null ? Number(opts.targetVal) : null;
+    const allVals = tVal !== null && Number.isFinite(tVal) ? [...vals, tVal] : vals;
+    const minData = Math.min(...allVals);
+    const maxData = Math.max(...allVals);
+    const isBodyScale = opts?.tightScale && minData > 0;
+    const minV = isBodyScale ? Math.floor((minData - Math.max(0.5, (maxData - minData) * 0.25)) * 10) / 10 : 0;
+    const maxV = isBodyScale
+      ? Math.ceil((maxData + Math.max(0.5, (maxData - minData) * 0.25)) * 10) / 10
+      : Math.max(...allVals, 1) * 1.12;
+    const span = Math.max(0.01, maxV - minV);
 
     const coords = points.map((p, i) => ({
       ...p,
       x: points.length === 1 ? padL + cw / 2 : padL + (i / (points.length - 1)) * cw,
-      y: padT + ch - ((p.value - minV) / (maxV - minV)) * ch,
+      y: padT + ch - ((p.value - minV) / span) * ch,
     }));
 
-    const gradId = 'grad-' + Math.random().toString(36).slice(2, 7);
+    const lineColor = 'var(--chart-color, #1e3a5f)';
     const linePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-    const areaPath =
-      coords.length > 1
-        ? `M ${coords[0].x},${padT + ch} L ${coords.map((c) => `${c.x},${c.y}`).join(' L ')} L ${coords[coords.length - 1].x},${padT + ch} Z`
-        : '';
 
-    let svg = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}">
-      <defs>
-        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${color}" stop-opacity="0.30"/>
-          <stop offset="100%" stop-color="${color}" stop-opacity="0.01"/>
-        </linearGradient>
-      </defs>`;
+    let svg = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}">`;
 
     for (let g = 0; g <= 3; g++) {
       const y = padT + (ch / 3) * g;
-      const v = Math.round(maxV * (1 - g / 3));
-      const lbl = v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${v}`;
+      const vRaw = maxV - (span / 3) * g;
+      const lbl = isBodyScale
+        ? vRaw.toFixed(1)
+        : Math.round(vRaw) >= 1000
+          ? `${(Math.round(vRaw) / 1000).toFixed(1)}k`
+          : `${Math.round(vRaw)}`;
       svg += `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" />`;
       svg += `<text class="axis-txt" x="${padL - 8}" y="${y + 4}" text-anchor="end">${lbl}</text>`;
     }
 
-    if (areaPath) svg += `<path d="${areaPath}" fill="url(#${gradId})" />`;
-    if (coords.length > 1) svg += `<polyline class="chart-line" style="stroke:${color}" points="${linePts}" />`;
+    if (tVal !== null && Number.isFinite(tVal)) {
+      const ty = padT + ch - ((tVal - minV) / span) * ch;
+      svg += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="${lineColor}" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.55" />`;
+      if (opts?.targetLabel) {
+        svg += `<text class="axis-txt" x="${W - padR}" y="${ty - 4}" text-anchor="end" style="fill:var(--muted);font-size:9px;">${opts.targetLabel}</text>`;
+      }
+    }
 
-    coords.forEach((c) => {
-      svg += `<circle class="chart-dot" style="stroke:${color}" cx="${c.x}" cy="${c.y}" r="4.5"><title>Week ${c.date}: ${c.tip}</title></circle>`;
+    if (coords.length > 1) {
+      svg += `<polyline class="chart-line" style="stroke:${lineColor};fill:none;" points="${linePts}" />`;
+    }
+
+    coords.forEach((c, idx) => {
+      svg += `<circle class="chart-dot" style="stroke:${lineColor};fill:var(--surface);" cx="${c.x}" cy="${c.y}" r="4.2"></circle>`;
+      svg += `<circle class="chart-hit" data-pt-idx="${idx}" cx="${c.x}" cy="${c.y}" r="14" fill="transparent"></circle>`;
       svg += `<text class="axis-txt" x="${c.x}" y="${H - 8}" text-anchor="middle">${c.date}</text>`;
     });
 
     svg += '</svg>';
-    container.innerHTML = svg;
+
+    const latestPt = coords[coords.length - 1];
+    const barId = 'cib-' + Math.random().toString(36).slice(2, 7);
+    const fmtReadout = (pt) =>
+      pt.detail
+        ? `<strong>${pt.date}: ${pt.tip}</strong> <span>• ${pt.detail}</span>`
+        : `<strong>${pt.date}: ${pt.tip}</strong>`;
+
+    container.innerHTML = `${svg}<div class="chart-inspect-bar" id="${barId}">${fmtReadout(latestPt)}</div>`;
+    const bar = container.querySelector(`#${barId}`);
+    if (bar) {
+      container.querySelectorAll('.chart-hit').forEach((hit) => {
+        const show = () => {
+          const pt = coords[Number(hit.dataset.ptIdx)];
+          if (pt) bar.innerHTML = fmtReadout(pt);
+        };
+        hit.addEventListener('click', show);
+        hit.addEventListener('mouseenter', show);
+      });
+    }
   }
 
   function renderHeatmap(container, sessions) {
@@ -622,22 +719,14 @@ window.GymCharts = (() => {
     });
 
     const poly = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-    const area = `M ${coords[0].x},${padTop + ch} L ${coords.map((c) => `${c.x},${c.y}`).join(' L ')} L ${coords[coords.length - 1].x},${padTop + ch} Z`;
-    const gid = 'mg-' + Math.random().toString(36).slice(2, 7);
+    const lineColor = 'var(--chart-color, #1e3a5f)';
 
     let svg = `<svg class="mini-svg" viewBox="0 0 ${W} ${H}">
-      <defs>
-        <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${color}" stop-opacity="0.24"/>
-          <stop offset="100%" stop-color="${color}" stop-opacity="0.02"/>
-        </linearGradient>
-      </defs>
       <line x1="${padX}" y1="${padTop + ch}" x2="${W - padX}" y2="${padTop + ch}" stroke="var(--border)" stroke-width="1"/>
-      <path d="${area}" fill="url(#${gid})"/>
-      <polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      <polyline points="${poly}" fill="none" stroke="${lineColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
     coords.forEach((c) => {
-      svg += `<circle cx="${c.x}" cy="${c.y}" r="3" fill="var(--surface)" stroke="${color}" stroke-width="2"><title>${c.date}: ${c.tip}</title></circle>`;
+      svg += `<circle cx="${c.x}" cy="${c.y}" r="3" fill="var(--surface)" stroke="${lineColor}" stroke-width="2"></circle>`;
       svg += `<text x="${c.x}" y="${Math.max(10, c.y - 6)}" text-anchor="middle" class="mini-val-txt">${c.shortVal}</text>`;
       svg += `<text x="${c.x}" y="${H - 3}" text-anchor="middle" class="mini-wk-txt">${c.date}</text>`;
     });
@@ -664,89 +753,6 @@ window.GymCharts = (() => {
       out[m] = Math.max(0, Math.floor((today - lastDate[m]) / 86400000));
     });
     return out;
-  }
-
-  function computeBodyWeightRolling(bodyLogs, unit = 'kg') {
-    const sorted = [...(bodyLogs || [])]
-      .filter((b) => b.date && Number(b.weightKg) > 0)
-      .sort((a, b) => a.date.localeCompare(b.date));
-
-    return sorted.map((b) => {
-      const dCur = parseISO(b.date);
-      const win = sorted.filter((x) => {
-        const dx = parseISO(x.date);
-        const diff = (dCur - dx) / 86400000;
-        return diff >= 0 && diff < 7;
-      });
-      const avgKg = win.reduce((s, x) => s + Number(x.weightKg), 0) / win.length;
-      return {
-        date: b.date,
-        raw: kgToDisplay(b.weightKg, unit),
-        avg: kgToDisplay(avgKg, unit),
-      };
-    });
-  }
-
-  function renderBodyWeightChart(container, points, unit = 'kg') {
-    if (!points.length) {
-      container.innerHTML = '<div class="empty-msg">Log your weight in Log → Body to see your 7-day rolling trend.</div>';
-      return;
-    }
-
-    const recent = points.slice(-20);
-    const W = 540;
-    const H = 175;
-    const padL = 46;
-    const padR = 16;
-    const padT = 16;
-    const padB = 26;
-    const cw = W - padL - padR;
-    const ch = H - padT - padB;
-
-    const allVals = recent.flatMap((p) => [p.raw, p.avg]);
-    let minV = Math.min(...allVals);
-    let maxV = Math.max(...allVals);
-    if (minV === maxV) {
-      minV -= 1;
-      maxV += 1;
-    } else {
-      const pad = (maxV - minV) * 0.2;
-      minV -= pad;
-      maxV += pad;
-    }
-
-    const coords = recent.map((p, i) => ({
-      ...p,
-      x: recent.length === 1 ? padL + cw / 2 : padL + (i / (recent.length - 1)) * cw,
-      yRaw: padT + ch - ((p.raw - minV) / (maxV - minV)) * ch,
-      yAvg: padT + ch - ((p.avg - minV) / (maxV - minV)) * ch,
-    }));
-
-    const avgPoly = coords.map((c) => `${c.x.toFixed(1)},${c.yAvg.toFixed(1)}`).join(' ');
-
-    let svg = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}">`;
-    for (let g = 0; g <= 3; g++) {
-      const y = padT + (ch / 3) * g;
-      const v = (maxV - ((maxV - minV) / 3) * g).toFixed(1);
-      svg += `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"/>`;
-      svg += `<text class="axis-txt" x="${padL - 8}" y="${y + 4}" text-anchor="end">${v}</text>`;
-    }
-
-    if (coords.length > 1) {
-      svg += `<polyline points="${avgPoly}" fill="none" stroke="var(--cyan)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-
-    const step = Math.max(1, Math.ceil(coords.length / 6));
-    coords.forEach((c, i) => {
-      svg += `<circle cx="${c.x}" cy="${c.yRaw}" r="3.5" fill="var(--muted)" opacity="0.55"><title>${c.date}: ${c.raw} ${unit} (7d avg: ${c.avg} ${unit})</title></circle>`;
-      svg += `<circle cx="${c.x}" cy="${c.yAvg}" r="3.8" fill="var(--surface)" stroke="var(--cyan)" stroke-width="2"><title>${c.date}: 7d avg ${c.avg} ${unit}</title></circle>`;
-      if (i % step === 0 || i === coords.length - 1) {
-        svg += `<text class="axis-txt" x="${c.x}" y="${H - 6}" text-anchor="middle">${c.date.slice(5)}</text>`;
-      }
-    });
-
-    svg += '</svg>';
-    container.innerHTML = svg;
   }
 
   function computeBodyShape(entry, heightCm) {
@@ -804,10 +810,17 @@ window.GymCharts = (() => {
     const stdLeft = Math.round((100 / maxScale) * 100);
 
     const rows = [
-      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#475569' },
-      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#7c3aed' },
-      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#0891b2' },
+      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#1e3a5f' },
+      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#3b6496' },
+      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#7fa1c7' },
     ];
+
+    const wtCtrl = Math.round((res.stdWeight - Number(entry.weightKg)) * 10) / 10;
+    const fatCtrl = Math.round((res.stdFat - Number(entry.fatMassKg)) * 10) / 10;
+    const curLbm = Number(entry.weightKg) - Number(entry.fatMassKg);
+    const stdLbm = res.stdWeight - res.stdFat;
+    const leanCtrl = Math.round((stdLbm - curLbm) * 10) / 10;
+    const fmtDelta = (kg) => `${kg >= 0 ? '+' : ''}${kgToDisplay(kg, unit)} ${unit}`;
 
     container.innerHTML = `
       <div style="position:relative;display:flex;flex-direction:column;gap:12px;padding:4px 0 18px;">
@@ -826,6 +839,11 @@ window.GymCharts = (() => {
           })
           .join('')}
         <div style="position:absolute;bottom:0;left:calc(72px + 10px + (100% - 72px - 96px - 20px) * ${stdLeft / 100});transform:translateX(-50%);font-size:0.68rem;color:var(--muted);font-family:'JetBrains Mono',monospace;">100% std</div>
+      </div>
+      <div class="control-pills">
+        <span class="control-pill">Target Wt: <strong>${kgToDisplay(res.stdWeight, unit)} ${unit}</strong> (${fmtDelta(wtCtrl)})</span>
+        <span class="control-pill">Fat Control: <strong>${fmtDelta(fatCtrl)}</strong></span>
+        <span class="control-pill">Lean Control: <strong>${fmtDelta(leanCtrl)}</strong></span>
       </div>`;
   }
 
@@ -857,10 +875,8 @@ window.GymCharts = (() => {
     getCardWeeklyTrend,
     getCardExerciseBreakdown,
     getMuscleDaysSinceLast,
-    computeBodyWeightRolling,
     renderLineChart,
     renderMiniSparkChart,
-    renderBodyWeightChart,
     renderHeatmap,
     MUSCLE_COLORS,
   };
