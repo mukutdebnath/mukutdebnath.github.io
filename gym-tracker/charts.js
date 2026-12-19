@@ -749,6 +749,86 @@ window.GymCharts = (() => {
     container.innerHTML = svg;
   }
 
+  function computeBodyShape(entry, heightCm) {
+    const w = Number(entry?.weightKg) || 0;
+    const m = Number(entry?.muscleMassKg) || 0;
+    const f = Number(entry?.fatMassKg) || 0;
+    const h = Number(heightCm) || 0;
+    if (w <= 0 || m <= 0 || f <= 0) return null;
+
+    // Reference standards based on height (BMI 22 ideal weight; male baseline SMM ~44%, Fat ~15%)
+    const hm = h > 0 ? h / 100 : 1.7;
+    const stdWeight = h > 0 ? 22 * hm * hm : w;
+    const stdMuscle = stdWeight * 0.44;
+    const stdFat = stdWeight * 0.15;
+
+    const wPct = Math.round((w / stdWeight) * 100);
+    const mPct = Math.round((m / stdMuscle) * 100);
+    const fPct = Math.round((f / stdFat) * 100);
+
+    // Classic InBody C / I / D classification
+    let shape = 'I';
+    let label = 'I-Shape • Balanced';
+    let color = '#0284c7';
+    if (mPct >= wPct + 5 && mPct >= fPct) {
+      shape = 'D';
+      label = 'D-Shape • Athletic';
+      color = '#059669';
+    } else if (mPct < wPct - 5 || fPct > mPct + 15) {
+      shape = 'C';
+      label = 'C-Shape • Build Muscle & Trim Fat';
+      color = '#d97706';
+    }
+
+    return { shape, label, color, wPct, mPct, fPct, stdWeight, stdMuscle, stdFat };
+  }
+
+  function renderBodyShapeCard(container, badgeEl, entry, heightCm, unit = 'kg') {
+    if (!container) return;
+    const res = computeBodyShape(entry, heightCm);
+    if (!res) {
+      if (badgeEl) {
+        badgeEl.textContent = '—';
+        badgeEl.className = 'delta-badge delta-flat';
+      }
+      container.innerHTML = '<div class="empty-msg">Log Weight, Muscle Mass, and Fat Mass in <strong>Log → Body</strong> to see your C / I / D shape.</div>';
+      return;
+    }
+
+    if (badgeEl) {
+      badgeEl.textContent = res.label;
+      badgeEl.className = `delta-badge ${res.shape === 'D' ? 'delta-up' : res.shape === 'C' ? 'delta-down' : 'delta-flat'}`;
+    }
+
+    const maxScale = Math.max(160, res.wPct, res.mPct, res.fPct) * 1.08;
+    const stdLeft = Math.round((100 / maxScale) * 100);
+
+    const rows = [
+      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#475569' },
+      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#7c3aed' },
+      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#0891b2' },
+    ];
+
+    container.innerHTML = `
+      <div style="position:relative;display:flex;flex-direction:column;gap:12px;padding:4px 0 18px;">
+        ${rows
+          .map((r) => {
+            const barW = Math.min(100, Math.round((r.pct / maxScale) * 100));
+            return `
+              <div style="display:grid;grid-template-columns:72px 1fr 96px;align-items:center;gap:10px;font-size:0.86rem;">
+                <span style="font-weight:600;color:var(--text-2);">${r.name}</span>
+                <div style="position:relative;height:14px;background:var(--surface-2);border-radius:999px;overflow:visible;">
+                  <div style="height:100%;width:${barW}%;background:${r.color};border-radius:999px;transition:width 0.3s ease;"></div>
+                  <div style="position:absolute;top:-3px;bottom:-3px;left:${stdLeft}%;width:1.5px;background:var(--muted);opacity:0.55;" title="100% reference"></div>
+                </div>
+                <span style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text);">${r.val} <span style="color:var(--muted);">(${r.pct}%)</span></span>
+              </div>`;
+          })
+          .join('')}
+        <div style="position:absolute;bottom:0;left:calc(72px + 10px + (100% - 72px - 96px - 20px) * ${stdLeft / 100});transform:translateX(-50%);font-size:0.68rem;color:var(--muted);font-family:'JetBrains Mono',monospace;">100% std</div>
+      </div>`;
+  }
+
   return {
     kgToDisplay,
     displayToKg,
@@ -770,6 +850,8 @@ window.GymCharts = (() => {
     calcBmi,
     bmiCategory,
     calcBodyFatPct,
+    computeBodyShape,
+    renderBodyShapeCard,
     computeStreak,
     computeDashboardCards,
     getCardWeeklyTrend,

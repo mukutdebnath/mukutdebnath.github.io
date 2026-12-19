@@ -1370,6 +1370,15 @@
       }
     }
 
+    const latestFull = [...sorted].reverse().find((x) => Number(x.muscleMassKg) > 0 && Number(x.fatMassKg) > 0) || latest;
+    C.renderBodyShapeCard(
+      document.getElementById('bodyShapeArea'),
+      document.getElementById('bodyShapeBadge'),
+      latestFull,
+      heightCm,
+      unit
+    );
+
     const fmtDate = (d) => {
       const p = String(d).split('-');
       return p.length === 3 ? `${Number(p[2])}/${Number(p[1])}` : d;
