@@ -42,6 +42,8 @@ window.GymConfig = (() => {
     { name: 'Pulldown', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Wide Grip', 'Close Grip'] },
     { name: 'Rear Delt Fly', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Machine', 'Dumbbell', 'Cable'] },
     { name: 'Biceps Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 7.5, variations: ['Dumbbell', 'Cable', 'Machine'] },
+    { name: 'Hammer Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'] },
+    { name: 'Preacher Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['EZ Bar', 'Machine', 'Dumbbell'] },
 
     // Legs & Shoulders
     { name: 'Dumbbell Squats', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, singleWeight: true },
