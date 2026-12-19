@@ -129,7 +129,7 @@ window.GymCharts = (() => {
   }
 
   // Helper: compute single weekly value for any of the 12 DASHBOARD_CARDS
-  function computeCardBucketValue(sessionsInRange, card) {
+  function computeCardBucketValue(sessionsInRange, card, bodyWeightKg = 0) {
     if (card.mode === 'muscle_vol') {
       let volKg = 0;
       sessionsInRange.forEach((sess) => {
@@ -156,6 +156,24 @@ window.GymCharts = (() => {
         });
       });
       return reps;
+    }
+
+    if (card.mode === 'ex_pullup_vol') {
+      const bw = Number(bodyWeightKg) || 0;
+      if (bw <= 0) return null;
+      let volKg = 0;
+      sessionsInRange.forEach((sess) => {
+        (sess.exercises || []).forEach((ex) => {
+          if (ex.name.toLowerCase() === card.exerciseName.toLowerCase()) {
+            (ex.sets || []).forEach((s) => {
+              const assist = Number(s.weightKg) || 0;
+              const reps = Number(s.reps) || 0;
+              volKg += reps * Math.max(0, bw - assist);
+            });
+          }
+        });
+      });
+      return Math.round(volKg * 10) / 10;
     }
 
     if (card.mode === 'ex_min_assist') {
@@ -199,7 +217,7 @@ window.GymCharts = (() => {
   }
 
   // ---- 12-CARD DASHBOARD COMPARISON (THIS WEEK VS LAST WEEK) ----
-  function computeDashboardCards(sessions, unit = 'kg') {
+  function computeDashboardCards(sessions, unit = 'kg', bodyWeightKg = 0) {
     const today = new Date();
     const thisWeekStart = startOfWeek(today);
     const thisWeekEnd = new Date(thisWeekStart);
@@ -218,8 +236,8 @@ window.GymCharts = (() => {
     });
 
     return DASHBOARD_CARDS.map((card) => {
-      const curRaw = computeCardBucketValue(thisWkSess, card);
-      const prevRaw = computeCardBucketValue(lastWkSess, card);
+      const curRaw = computeCardBucketValue(thisWkSess, card, bodyWeightKg);
+      const prevRaw = computeCardBucketValue(lastWkSess, card, bodyWeightKg);
 
       let mainText = '0';
       let lastText = 'vs 0';
@@ -250,6 +268,25 @@ window.GymCharts = (() => {
           const pct = Math.round(((curRaw - prevRaw) / prevRaw) * 100);
           deltaClass = pct > 0 ? 'delta-up' : pct < 0 ? 'delta-down' : 'delta-flat';
           deltaLabel = pct > 0 ? `+${pct}%` : `${pct}%`;
+        }
+      } else if (card.mode === 'ex_pullup_vol') {
+        if (curRaw === null) {
+          mainText = 'Set BW';
+          lastText = 'Settings → Prefs';
+          deltaLabel = '—';
+        } else {
+          const curDisp = kgToDisplay(curRaw, unit);
+          const prevDisp = kgToDisplay(prevRaw || 0, unit);
+          mainText = curDisp >= 1000 ? `${(curDisp / 1000).toFixed(1)}k ${unit}` : `${curDisp} ${unit}`;
+          lastText = `vs ${prevDisp >= 1000 ? (prevDisp / 1000).toFixed(1) + 'k' : prevDisp}`;
+          if (curRaw > 0 && (!prevRaw || prevRaw === 0)) {
+            deltaClass = 'delta-up';
+            deltaLabel = 'New';
+          } else if (prevRaw > 0) {
+            const pct = Math.round(((curRaw - prevRaw) / prevRaw) * 100);
+            deltaClass = pct > 0 ? 'delta-up' : pct < 0 ? 'delta-down' : 'delta-flat';
+            deltaLabel = pct > 0 ? `+${pct}%` : `${pct}%`;
+          }
         }
       } else if (card.mode === 'ex_min_assist') {
         // Lower assist weight = STRONGER (green!)
@@ -288,7 +325,7 @@ window.GymCharts = (() => {
   }
 
   // ---- WEEKLY TREND FOR ANY OF THE 12 CARDS (LAST 8 WEEKS) ----
-  function getCardWeeklyTrend(sessions, cardId, unit = 'kg') {
+  function getCardWeeklyTrend(sessions, cardId, unit = 'kg', bodyWeightKg = 0) {
     const card = DASHBOARD_CARDS.find((c) => c.id === cardId) || DASHBOARD_CARDS[0];
     const today = new Date();
     const thisMon = startOfWeek(today);
@@ -307,11 +344,19 @@ window.GymCharts = (() => {
         return !Number.isNaN(d.getTime()) && d >= start && d <= end;
       });
 
-      const raw = computeCardBucketValue(wkSess, card);
+      const raw = computeCardBucketValue(wkSess, card, bodyWeightKg);
 
       if (card.mode === 'muscle_vol' || card.mode === 'total_vol') {
         const val = kgToDisplay(raw, unit);
         points.push({ date: label, value: val, tip: `${val} ${unit}` });
+      } else if (card.mode === 'ex_pullup_vol') {
+        const val = raw === null ? 0 : kgToDisplay(raw, unit);
+        points.push({
+          date: label,
+          value: val,
+          isEmpty: raw === null,
+          tip: raw === null ? 'Set body weight in Settings' : `${val} ${unit}`,
+        });
       } else if (card.mode === 'ex_reps') {
         points.push({ date: label, value: raw, tip: `${raw} reps` });
       } else if (card.mode === 'muscle_sets') {
@@ -336,7 +381,9 @@ window.GymCharts = (() => {
           ? 'Total Reps'
           : card.mode === 'muscle_sets'
             ? 'Total Sets'
-            : card.mode === 'ex_min_assist'
+            : card.mode === 'ex_pullup_vol'
+              ? `Effective Volume (${unit} — BW − assist)`
+              : card.mode === 'ex_min_assist'
             ? `Lowest Assist (${unit} — lower is stronger)`
             : 'Calories (kcal)';
 
@@ -373,7 +420,7 @@ window.GymCharts = (() => {
         if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
         else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
         else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
-        else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist') {
+        else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
           match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();
         }
         if (!match) return;

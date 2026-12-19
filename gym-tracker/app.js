@@ -328,11 +328,12 @@
       b.classList.toggle('active', b.dataset.dtab === dashTab);
     });
 
-    const cards = C.computeDashboardCards(sessions, unit).filter((c) => c.tab === dashTab);
+    const bwKg = Number(state.settings.bodyWeightKg) || 0;
+    const cards = C.computeDashboardCards(sessions, unit, bwKg).filter((c) => c.tab === dashTab);
     const grid = document.getElementById('muscleCardsGrid');
     grid.innerHTML = cards
       .map((m) => {
-        const trend4 = C.getCardWeeklyTrend(sessions, m.id, unit).points.slice(-4);
+        const trend4 = C.getCardWeeklyTrend(sessions, m.id, unit, bwKg).points.slice(-4);
         const sparkHtml = C.renderMiniSparkChart(trend4, m.color);
         return `
           <button type="button" class="muscle-card" style="border-top-color:${m.color}" data-open-muscle="${m.id}">
@@ -1025,7 +1026,8 @@
     const color = MUSCLE_COLORS[cardId] || '#059669';
 
     document.getElementById('muscleDetailTitle').textContent = cardId;
-    const trend = C.getCardWeeklyTrend(state.sessions, cardId, unit);
+    const bwKg = Number(state.settings.bodyWeightKg) || 0;
+    const trend = C.getCardWeeklyTrend(state.sessions, cardId, unit, bwKg);
     document.getElementById('muscleChartMetricLabel').textContent = `Weekly ${trend.metricName}`;
     C.renderLineChart(document.getElementById('muscleDetailChart'), trend.points, color, 'No logs in last 8 weeks.');
 
@@ -1197,6 +1199,7 @@
   // ---- SETTINGS & DEFAULTS ----
   function renderSettings() {
     document.getElementById('goalSettingVal').textContent = state.settings.weeklyGoal;
+    document.getElementById('bodyWeightPrefInput').value = state.settings.bodyWeightKg || '';
     document.getElementById('userNameInput').value = state.settings.userName || '';
     document.getElementById('gsUrlInput').value = state.settings.gsUrl || DEFAULT_GS_URL;
     document.getElementById('gsPinInput').value = state.settings.gsPin || '';
@@ -1437,6 +1440,13 @@
       state.settings.weeklyGoal = Math.min(7, state.settings.weeklyGoal + 1);
       saveState();
       render();
+    });
+    document.getElementById('bodyWeightPrefInput').addEventListener('change', (e) => {
+      const val = Number(e.target.value);
+      state.settings.bodyWeightKg = val > 0 ? val : '';
+      saveState();
+      renderDashboard();
+      if (val > 0) showToast(`Body weight set to ${val} kg`);
     });
     document.getElementById('userNameInput').addEventListener('input', (e) => {
       state.settings.userName = e.target.value.trim();

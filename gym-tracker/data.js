@@ -13,7 +13,7 @@ window.GymConfig = (() => {
     { id: 'Treadmill', label: 'Treadmill', tab: 'warmup', color: '#0d9488', mode: 'cardio_kcal', machineId: 'treadmill' },
     { id: 'Cross Trainer', label: 'X-Trainer', tab: 'warmup', color: '#0891b2', mode: 'cardio_kcal', machineId: 'cross_trainer' },
     { id: 'Push-ups', label: 'Push-ups', tab: 'warmup', color: '#10b981', mode: 'ex_reps', exerciseName: 'Push-ups' },
-    { id: 'Pull-ups', label: 'Pull-ups', tab: 'warmup', color: '#0284c7', mode: 'ex_min_assist', exerciseName: 'Pull-ups' },
+    { id: 'Pull-ups', label: 'Pull-ups', tab: 'warmup', color: '#0284c7', mode: 'ex_pullup_vol', exerciseName: 'Pull-ups' },
     { id: 'Squats', label: 'Squats', tab: 'warmup', color: '#8b5cf6', mode: 'ex_reps', exerciseName: 'Squats' },
     { id: 'Core', label: 'Core', tab: 'warmup', color: '#e11d48', mode: 'muscle_sets' },
   ];
