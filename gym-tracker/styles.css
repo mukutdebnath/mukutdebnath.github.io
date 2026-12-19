@@ -404,13 +404,13 @@ input[type="date"],
 }
 
 /* Charts */
-.chart-area { min-height: 200px; display: flex; align-items: center; justify-content: center; }
+.chart-area { min-height: 200px; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; }
 .empty-msg { color: var(--muted); font-size: 0.88rem; text-align: center; padding: 24px 12px; }
 .svg-chart { width: 100%; height: auto; display: block; overflow: visible; }
 .grid-line { stroke: var(--border); stroke-dasharray: 3 3; }
 .axis-txt { fill: var(--muted); font-size: 11px; }
-.chart-line { fill: none; stroke: var(--emerald); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.chart-dot { fill: var(--surface); stroke: var(--emerald); stroke-width: 2.5; cursor: pointer; }
+.chart-line { fill: none; stroke: var(--chart-color); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.chart-dot { fill: var(--surface); stroke: var(--chart-color); stroke-width: 2.5; cursor: pointer; }
 
 /* Heatmap */
 .heatmap-grid {
