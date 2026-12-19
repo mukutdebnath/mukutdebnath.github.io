@@ -175,6 +175,16 @@ window.GymCharts = (() => {
       return minKg; // null if not logged that week
     }
 
+    if (card.mode === 'muscle_sets') {
+      let sets = 0;
+      sessionsInRange.forEach((sess) => {
+        (sess.exercises || []).forEach((ex) => {
+          if (ex.muscle === card.id) sets += (ex.sets || []).length;
+        });
+      });
+      return sets;
+    }
+
     if (card.mode === 'cardio_kcal') {
       let kcal = 0;
       sessionsInRange.forEach((sess) => {
@@ -229,8 +239,9 @@ window.GymCharts = (() => {
           deltaClass = pct > 0 ? 'delta-up' : pct < 0 ? 'delta-down' : 'delta-flat';
           deltaLabel = pct > 0 ? `+${pct}%` : `${pct}%`;
         }
-      } else if (card.mode === 'ex_reps') {
-        mainText = `${curRaw} reps`;
+      } else if (card.mode === 'ex_reps' || card.mode === 'muscle_sets') {
+        const unitLabel = card.mode === 'muscle_sets' ? 'sets' : 'reps';
+        mainText = `${curRaw} ${unitLabel}`;
         lastText = `vs ${prevRaw}`;
         if (curRaw > 0 && prevRaw === 0) {
           deltaClass = 'delta-up';
@@ -303,6 +314,8 @@ window.GymCharts = (() => {
         points.push({ date: label, value: val, tip: `${val} ${unit}` });
       } else if (card.mode === 'ex_reps') {
         points.push({ date: label, value: raw, tip: `${raw} reps` });
+      } else if (card.mode === 'muscle_sets') {
+        points.push({ date: label, value: raw, tip: `${raw} sets` });
       } else if (card.mode === 'ex_min_assist') {
         const val = raw === null ? 0 : kgToDisplay(raw, unit);
         points.push({
@@ -321,7 +334,9 @@ window.GymCharts = (() => {
         ? `Volume (${unit})`
         : card.mode === 'ex_reps'
           ? 'Total Reps'
-          : card.mode === 'ex_min_assist'
+          : card.mode === 'muscle_sets'
+            ? 'Total Sets'
+            : card.mode === 'ex_min_assist'
             ? `Lowest Assist (${unit} — lower is stronger)`
             : 'Calories (kcal)';
 
@@ -356,6 +371,7 @@ window.GymCharts = (() => {
       (sess.exercises || []).forEach((ex) => {
         let match = false;
         if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
+        else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
         else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
         else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist') {
           match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();

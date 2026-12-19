@@ -6,6 +6,7 @@
     MUSCLE_COLORS,
     WARMUP_EXERCISES,
     WEIGHT_EXERCISES,
+    CORE_EXERCISES,
     ALL_STRENGTH,
     CARDIO_MACHINES,
   } = window.GymConfig;
@@ -412,9 +413,11 @@
       const list =
         logCategory === 'warmup'
           ? WARMUP_EXERCISES
-          : [...WEIGHT_EXERCISES, ...state.customExercises].filter(
-              (e) => weightMuscleFilter === 'all' || e.muscle === weightMuscleFilter
-            );
+          : logCategory === 'core'
+            ? CORE_EXERCISES
+            : [...WEIGHT_EXERCISES, ...state.customExercises].filter(
+                (e) => weightMuscleFilter === 'all' || e.muscle === weightMuscleFilter
+              );
 
       grid.innerHTML = list
         .map((e) => {
@@ -424,7 +427,7 @@
             const u = e.kind === 'assisted' ? 'lbs' : unit;
             hint =
               e.kind === 'bodyweight'
-                ? last.sets.map((s) => s.reps).join(', ')
+                ? last.sets.map((s) => (e.isTimed ? `${s.reps}s` : s.reps)).join(', ')
                 : last.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, u)}${u}`).join(', ');
           }
           return `
@@ -468,7 +471,7 @@
         const ph = ex.perHand ? ' (×2)' : '';
         const setsTxt =
           ex.kind === 'bodyweight'
-            ? ex.sets.map((s) => s.reps).join(', ')
+            ? ex.sets.map((s) => (ex.name === 'Plank' ? `${s.reps}s` : s.reps)).join(', ')
             : ex.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, unit)}${unit}${ph}`).join(', ');
         const varTxt = ex.variation ? ` (${ex.variation})` : '';
         rows.push(`
@@ -1116,7 +1119,7 @@
           const setLines = (ex.sets || [])
             .map((s, i) => {
               if (ex.kind === 'bodyweight') {
-                return `<div class="hist-set-line">Set ${i + 1}: ×${s.reps}</div>`;
+                return `<div class="hist-set-line">Set ${i + 1}: ${ex.name === 'Plank' ? `${s.reps}s` : `×${s.reps}`}</div>`;
               }
               return `<div class="hist-set-line">Set ${i + 1}: ${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}</div>`;
             })

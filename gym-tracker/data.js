@@ -9,12 +9,13 @@ window.GymConfig = (() => {
     { id: 'Legs', label: 'Legs', tab: 'muscle', color: '#7c3aed', mode: 'muscle_vol' },
     { id: 'Back', label: 'Back', tab: 'muscle', color: '#0891b2', mode: 'muscle_vol' },
     { id: 'Shoulders', label: 'Shoulders', tab: 'muscle', color: '#d97706', mode: 'muscle_vol' },
-    // Tab 2: Warmup (exact order: Treadmill & X-Trainer, Push-ups & Pull-ups, Squats)
+    // Tab 2: Warmup & Core (exact order: Treadmill & X-Trainer, Push-ups & Pull-ups, Squats & Core)
     { id: 'Treadmill', label: 'Treadmill', tab: 'warmup', color: '#0d9488', mode: 'cardio_kcal', machineId: 'treadmill' },
     { id: 'Cross Trainer', label: 'X-Trainer', tab: 'warmup', color: '#0891b2', mode: 'cardio_kcal', machineId: 'cross_trainer' },
     { id: 'Push-ups', label: 'Push-ups', tab: 'warmup', color: '#10b981', mode: 'ex_reps', exerciseName: 'Push-ups' },
     { id: 'Pull-ups', label: 'Pull-ups', tab: 'warmup', color: '#0284c7', mode: 'ex_min_assist', exerciseName: 'Pull-ups' },
     { id: 'Squats', label: 'Squats', tab: 'warmup', color: '#8b5cf6', mode: 'ex_reps', exerciseName: 'Squats' },
+    { id: 'Core', label: 'Core', tab: 'warmup', color: '#e11d48', mode: 'muscle_sets' },
   ];
 
   const MUSCLE_GROUPS = DASHBOARD_CARDS.filter((c) => c.tab === 'muscle');
@@ -52,7 +53,15 @@ window.GymConfig = (() => {
     { name: 'Shrugs', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 15, defaultWeightKg: 15, variations: ['Dumbbell', 'Barbell'] },
   ];
 
-  // 3. CARDIO
+  // 3. CORE (Saturday home routine — zero equipment)
+  const CORE_EXERCISES = [
+    { name: 'Crunches', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8 },
+    { name: 'Leg Raises', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 6 },
+    { name: 'Plank', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 45, isTimed: true },
+    { name: 'Glute Bridge', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8 },
+  ];
+
+  // 4. CARDIO
   const CARDIO_MACHINES = [
     {
       id: 'treadmill',
@@ -70,7 +79,7 @@ window.GymConfig = (() => {
     },
   ];
 
-  const ALL_STRENGTH = [...WARMUP_EXERCISES, ...WEIGHT_EXERCISES];
+  const ALL_STRENGTH = [...WARMUP_EXERCISES, ...WEIGHT_EXERCISES, ...CORE_EXERCISES];
 
   return {
     DASHBOARD_CARDS,
@@ -78,6 +87,7 @@ window.GymConfig = (() => {
     MUSCLE_COLORS,
     WARMUP_EXERCISES,
     WEIGHT_EXERCISES,
+    CORE_EXERCISES,
     ALL_STRENGTH,
     CARDIO_MACHINES,
   };
