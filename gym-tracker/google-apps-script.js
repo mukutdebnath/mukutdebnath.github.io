@@ -16,7 +16,7 @@ const DEFAULTS_SHEET_NAME = 'Defaults';
 const BODY_SHEET_NAME = 'Body';
 const META_SHEET_NAME = '_AppSync';
 
-const BODY_HEADERS = ['Date', 'Weight_kg', 'Rolling7dAvg_kg'];
+const BODY_HEADERS = ['Date', 'Weight_kg', 'MuscleMass_kg', 'FatMass_kg', 'BodyFat_pct', 'BMI'];
 
 const LOGS_HEADERS = [
   'SessionID',
@@ -427,13 +427,23 @@ function readBodySheet() {
   const data = sh.getDataRange().getValues();
   if (data.length <= 1) return [];
   const tz = ss.getSpreadsheetTimeZone();
+  const header = data[0].map((h) => String(h || '').trim());
+  const isNewSchema = header.indexOf('MuscleMass_kg') !== -1;
   const list = [];
   for (let r = 1; r < data.length; r++) {
     const rawDate = data[r][0];
     const wt = Number(data[r][1]);
     if (!rawDate || !wt) continue;
     const dStr = rawDate instanceof Date ? Utilities.formatDate(rawDate, tz, 'yyyy-MM-dd') : String(rawDate).slice(0, 10);
-    list.push({ date: dStr, weightKg: wt });
+    if (isNewSchema) {
+      const mm = data[r][2] !== '' && data[r][2] !== null ? Number(data[r][2]) : null;
+      const fm = data[r][3] !== '' && data[r][3] !== null ? Number(data[r][3]) : null;
+      const bf = data[r][4] !== '' && data[r][4] !== null ? Number(data[r][4]) : null;
+      const bmi = data[r][5] !== '' && data[r][5] !== null ? Number(data[r][5]) : null;
+      list.push({ date: dStr, weightKg: wt, muscleMassKg: mm, fatMassKg: fm, bodyFatPct: bf, bmi: bmi });
+    } else {
+      list.push({ date: dStr, weightKg: wt, muscleMassKg: null, fatMassKg: null, bodyFatPct: null, bmi: null });
+    }
   }
   return list.sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -442,15 +452,15 @@ function writeBodySheet(bodyLogs) {
   const sh = getOrCreateSheet(BODY_SHEET_NAME, BODY_HEADERS);
   const sorted = bodyLogs.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const rows = [BODY_HEADERS];
-  sorted.forEach((b, i) => {
-    const dCur = new Date(b.date + 'T00:00:00');
-    const win = sorted.filter((x) => {
-      const dx = new Date(x.date + 'T00:00:00');
-      const diff = (dCur - dx) / 86400000;
-      return diff >= 0 && diff < 7;
-    });
-    const avg = win.length ? Math.round((win.reduce((s, x) => s + Number(x.weightKg), 0) / win.length) * 100) / 100 : b.weightKg;
-    rows.push([b.date, b.weightKg, avg]);
+  sorted.forEach((b) => {
+    rows.push([
+      b.date,
+      b.weightKg !== null && b.weightKg !== undefined ? Number(b.weightKg) : '',
+      b.muscleMassKg !== null && b.muscleMassKg !== undefined ? Number(b.muscleMassKg) : '',
+      b.fatMassKg !== null && b.fatMassKg !== undefined ? Number(b.fatMassKg) : '',
+      b.bodyFatPct !== null && b.bodyFatPct !== undefined ? Number(b.bodyFatPct) : '',
+      b.bmi !== null && b.bmi !== undefined ? Number(b.bmi) : '',
+    ]);
   });
   sh.clearContents();
   sh.getRange(1, 1, rows.length, BODY_HEADERS.length).setValues(rows);

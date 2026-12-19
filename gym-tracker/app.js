@@ -18,6 +18,32 @@
   let logCategory = 'warmup';
   let weightMuscleFilter = 'all';
   let selectedLogDate = C.toISO(new Date());
+  let bodyLogUnit = 'kg';
+
+  function getLatestKnownBodyWeightKg() {
+    const bwEntries = (state.bodyLogs || [])
+      .filter((b) => b && b.date && Number(b.weightKg) > 0)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (bwEntries.length) return Number(bwEntries[0].weightKg);
+
+    const pullupEntries = [];
+    (state.sessions || []).forEach((s) => {
+      (s.exercises || []).forEach((ex) => {
+        if (ex.kind === 'assisted') {
+          (ex.sets || []).forEach((st) => {
+            if (Number(st.bodyWeightKg) > 0) {
+              pullupEntries.push({ date: s.date, bw: Number(st.bodyWeightKg) });
+            }
+          });
+        }
+      });
+    });
+    if (pullupEntries.length) {
+      pullupEntries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      return pullupEntries[0].bw;
+    }
+    return Number(state.settings.bodyWeightKg) || 0;
+  }
 
   // Quick-log modal draft (single exercise or cardio entry)
   let quickDraft = null;
@@ -281,6 +307,7 @@
     applyChrome();
     if (currentView === 'dashboard') renderDashboard();
     else if (currentView === 'log') renderLogView();
+    else if (currentView === 'body') renderBodyView();
     else if (currentView === 'history') renderHistory();
     else if (currentView === 'settings') renderSettings();
   }
@@ -329,11 +356,12 @@
     });
 
     const bwKg = Number(state.settings.bodyWeightKg) || 0;
-    const cards = C.computeDashboardCards(sessions, unit, bwKg).filter((c) => c.tab === dashTab);
+    const bwLogs = state.bodyLogs || [];
+    const cards = C.computeDashboardCards(sessions, unit, bwKg, bwLogs).filter((c) => c.tab === dashTab);
     const grid = document.getElementById('muscleCardsGrid');
     grid.innerHTML = cards
       .map((m) => {
-        const trend4 = C.getCardWeeklyTrend(sessions, m.id, unit, bwKg).points.slice(-4);
+        const trend4 = C.getCardWeeklyTrend(sessions, m.id, unit, bwKg, bwLogs).points.slice(-4);
         const sparkHtml = C.renderMiniSparkChart(trend4, m.color);
         return `
           <button type="button" class="muscle-card" style="border-top-color:${m.color}" data-open-muscle="${m.id}">
@@ -380,14 +408,28 @@
 
     const grid = document.getElementById('exerciseTileGrid');
     const notePanel = document.getElementById('dailyNotePanel');
+    const bodyPanel = document.getElementById('bodyLogPanel');
     const unit = state.settings.displayUnit || 'kg';
 
-    grid.classList.toggle('hidden', logCategory === 'note');
+    grid.classList.toggle('hidden', logCategory === 'note' || logCategory === 'body');
     notePanel.classList.toggle('hidden', logCategory !== 'note');
+    bodyPanel.classList.toggle('hidden', logCategory !== 'body');
 
     if (logCategory === 'note') {
       document.getElementById('dailyNoteDateLabel').textContent =
         selectedLogDate === C.toISO(new Date()) ? 'Today' : selectedLogDate;
+    } else if (logCategory === 'body') {
+      document.getElementById('bodyLogDateLabel').textContent =
+        selectedLogDate === C.toISO(new Date()) ? 'Body Check-in (Today)' : `Body Check-in (${selectedLogDate})`;
+      document.querySelectorAll('.bw-u-lbl').forEach((el) => (el.textContent = bodyLogUnit));
+      document.querySelectorAll('#bodyLogUnitSwitch .unit-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.bu === bodyLogUnit);
+      });
+      const existing = (state.bodyLogs || []).find((b) => b.date === selectedLogDate);
+      document.getElementById('bodyWeightInput').value = existing?.weightKg ? C.kgToDisplay(existing.weightKg, bodyLogUnit) : '';
+      document.getElementById('bodyMuscleInput').value = existing?.muscleMassKg ? C.kgToDisplay(existing.muscleMassKg, bodyLogUnit) : '';
+      document.getElementById('bodyFatMassInput').value = existing?.fatMassKg ? C.kgToDisplay(existing.fatMassKg, bodyLogUnit) : '';
+      updateBodyDerivedPreview();
     } else if (logCategory === 'cardio') {
       grid.innerHTML = CARDIO_MACHINES.map((m) => {
         const last = getLastCardioLog(m.id);
@@ -464,6 +506,27 @@
     const listEl = document.getElementById('loggedTodayList');
 
     const rows = [];
+    const existingBw = (state.bodyLogs || []).find((b) => b.date === selectedLogDate);
+    if (existingBw && existingBw.weightKg) {
+      const parts = [`Weight: ${C.kgToDisplay(existingBw.weightKg, unit)} ${unit}`];
+      const bmi = C.calcBmi(existingBw.weightKg, state.settings.heightCm);
+      if (bmi !== null) parts.push(`BMI ${bmi}`);
+      const bf = C.calcBodyFatPct(existingBw.fatMassKg, existingBw.weightKg);
+      if (bf !== null) parts.push(`Fat ${bf}%`);
+      if (existingBw.muscleMassKg) parts.push(`Muscle ${C.kgToDisplay(existingBw.muscleMassKg, unit)} ${unit}`);
+      rows.push(`
+        <div class="detail-ex-card">
+          <div>
+            <strong>⚖️ Body Check-in</strong>
+            <div class="ex-tile-last" style="margin-top:3px;">${parts.join(' • ')}</div>
+          </div>
+          <div>
+            <button class="btn btn-ghost btn-sm" data-edit-bw="${selectedLogDate}">Edit</button>
+            <button class="btn btn-ghost btn-sm" data-del-bw="${selectedLogDate}">🗑</button>
+          </div>
+        </div>`);
+    }
+
     if (existingNote) {
       rows.push(`<div class="detail-ex-card"><div><strong>📝 Daily Note</strong><div class="muted" style="margin-top:2px;">${escapeHtml(existingNote)}</div></div></div>`);
     }
@@ -524,6 +587,22 @@
     }
 
     listEl.innerHTML = rows.join('');
+
+    listEl.querySelectorAll('[data-edit-bw]').forEach((b) =>
+      b.addEventListener('click', () => {
+        logCategory = 'body';
+        renderLogView();
+      })
+    );
+    listEl.querySelectorAll('[data-del-bw]').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.bodyLogs = (state.bodyLogs || []).filter((x) => x.date !== b.dataset.delBw);
+        saveState();
+        render();
+        showToast('Deleted body check-in');
+        if (isSyncConfigured()) pushToGoogleSheets(true);
+      })
+    );
 
     listEl.querySelectorAll('[data-edit-str]').forEach((b) =>
       b.addEventListener('click', () => {
@@ -618,6 +697,10 @@
           kind === 'weighted' &&
           (variation.toLowerCase() === 'dumbbell' || exDef.name.toLowerCase().includes('dumbbell'));
 
+    const existingBwKg =
+      editOpts?.existing?.sets?.find((s) => Number(s.bodyWeightKg) > 0)?.bodyWeightKg ||
+      getLatestKnownBodyWeightKg();
+
     quickDraft = {
       type: 'strength',
       date: selectedLogDate,
@@ -628,6 +711,7 @@
       kind,
       singleWeight: Boolean(exDef.singleWeight),
       perHand: defaultPerHand,
+      bodyWeightKg: kind === 'assisted' ? existingBwKg : 0,
       unit,
       variation,
       variations: exDef.variations || [],
@@ -689,11 +773,13 @@
         : '';
 
       const unitHtml = hasWt
-        ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+        ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
             ${
               d.kind === 'weighted'
                 ? `<button type="button" class="var-pill ${d.perHand ? 'active' : ''}" id="qlPerHandBtn" title="Multiply weight by 2 for both hands">×2 each hand</button>`
-                : '<span></span>'
+                : d.kind === 'assisted'
+                  ? `<div class="mini-field"><span>BW (kg)</span><input type="number" min="0" step="0.5" value="${d.bodyWeightKg || ''}" placeholder="e.g. 72" id="qlBodyWeightInput" style="width:74px;" title="Your body weight for this pull-up log" /></div>`
+                  : '<span></span>'
             }
             <div class="unit-switch unit-switch-xs">
               <button type="button" class="unit-btn ${d.unit === 'kg' ? 'active' : ''}" data-ql-u="kg">kg</button>
@@ -752,6 +838,10 @@
       document.getElementById('qlPerHandBtn')?.addEventListener('click', () => {
         d.perHand = !d.perHand;
         renderQuickLogBody();
+      });
+
+      document.getElementById('qlBodyWeightInput')?.addEventListener('input', (e) => {
+        d.bodyWeightKg = Number(e.target.value) || 0;
       });
 
       body.querySelectorAll('[data-ql-u]').forEach((b) =>
@@ -914,11 +1004,14 @@
     if (quickDraft.type === 'strength') {
       const cleanSets = quickDraft.sets
         .filter((s) => (Number(s.reps) || 0) > 0)
-        .map((s) =>
-          quickDraft.kind === 'bodyweight'
-            ? { reps: Number(s.reps) }
-            : { reps: Number(s.reps), weightKg: C.displayToKg(Number(s.weightDisplay) || 0, quickDraft.unit) }
-        );
+        .map((s) => {
+          if (quickDraft.kind === 'bodyweight') return { reps: Number(s.reps) };
+          const obj = { reps: Number(s.reps), weightKg: C.displayToKg(Number(s.weightDisplay) || 0, quickDraft.unit) };
+          if (quickDraft.kind === 'assisted' && Number(quickDraft.bodyWeightKg) > 0) {
+            obj.bodyWeightKg = Number(quickDraft.bodyWeightKg);
+          }
+          return obj;
+        });
       if (!cleanSets.length) {
         showToast('Add at least 1 set with reps > 0');
         return;
@@ -1027,7 +1120,7 @@
 
     document.getElementById('muscleDetailTitle').textContent = cardId;
     const bwKg = Number(state.settings.bodyWeightKg) || 0;
-    const trend = C.getCardWeeklyTrend(state.sessions, cardId, unit, bwKg);
+    const trend = C.getCardWeeklyTrend(state.sessions, cardId, unit, bwKg, state.bodyLogs || []);
     document.getElementById('muscleChartMetricLabel').textContent = `Weekly ${trend.metricName}`;
     C.renderLineChart(document.getElementById('muscleDetailChart'), trend.points, color, 'No logs in last 8 weeks.');
 
@@ -1196,10 +1289,165 @@
     );
   }
 
+  // ---- BODY COMPOSITION DASHBOARD ----
+  function updateBodyDerivedPreview() {
+    const prev = document.getElementById('bodyDerivedPreview');
+    if (!prev) return;
+    const rawW = Number(document.getElementById('bodyWeightInput').value);
+    const rawF = Number(document.getElementById('bodyFatMassInput').value);
+    if (!rawW || rawW <= 0) {
+      prev.textContent = '';
+      return;
+    }
+    const wKg = C.displayToKg(rawW, bodyLogUnit);
+    const parts = [];
+    const bmi = C.calcBmi(wKg, state.settings.heightCm);
+    if (bmi !== null) parts.push(`BMI: ${bmi} (${C.bmiCategory(bmi)})`);
+    else parts.push('Set Height (cm) in Settings for BMI');
+    if (rawF > 0) {
+      const fKg = C.displayToKg(rawF, bodyLogUnit);
+      const bf = C.calcBodyFatPct(fKg, wKg);
+      if (bf !== null) parts.push(`Fat: ${bf}%`);
+    }
+    prev.textContent = parts.join(' • ');
+  }
+
+  function renderBodyView() {
+    const unit = state.settings.displayUnit || 'kg';
+    const heightCm = Number(state.settings.heightCm) || 0;
+    const sorted = [...(state.bodyLogs || [])]
+      .filter((b) => b && b.date && Number(b.weightKg) > 0)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+    const latest = sorted.length ? sorted[sorted.length - 1] : null;
+    const prev = sorted.length > 1 ? sorted[sorted.length - 2] : null;
+
+    document.getElementById('bodyChartWeightUnit').textContent = unit;
+    document.getElementById('bodyChartMuscleUnit').textContent = unit;
+
+    if (!latest) {
+      document.getElementById('bodyKpiWeight').textContent = '—';
+      document.getElementById('bodyKpiWeightSub').textContent = '';
+      document.getElementById('bodyKpiBmi').textContent = '—';
+      document.getElementById('bodyKpiBmiSub').textContent = heightCm ? '' : 'Set height in Settings';
+      document.getElementById('bodyKpiFatPct').textContent = '—';
+      document.getElementById('bodyKpiFatMassSub').textContent = '';
+      document.getElementById('bodyKpiMuscle').textContent = '—';
+      document.getElementById('bodyKpiMuscleSub').textContent = '';
+    } else {
+      const wDisp = C.kgToDisplay(latest.weightKg, unit);
+      document.getElementById('bodyKpiWeight').textContent = `${wDisp} ${unit}`;
+      document.getElementById('bodyKpiWeightSub').textContent = prev
+        ? `${wDisp - C.kgToDisplay(prev.weightKg, unit) >= 0 ? '+' : ''}${Math.round((wDisp - C.kgToDisplay(prev.weightKg, unit)) * 10) / 10} ${unit}`
+        : latest.date;
+
+      const bmi = C.calcBmi(latest.weightKg, heightCm);
+      document.getElementById('bodyKpiBmi').textContent = bmi !== null ? String(bmi) : '—';
+      document.getElementById('bodyKpiBmiSub').textContent = bmi !== null ? C.bmiCategory(bmi) : 'Set height in Settings';
+
+      const latestFatEntry = [...sorted].reverse().find((x) => Number(x.fatMassKg) > 0);
+      if (latestFatEntry) {
+        const bf = C.calcBodyFatPct(latestFatEntry.fatMassKg, latestFatEntry.weightKg);
+        document.getElementById('bodyKpiFatPct').textContent = bf !== null ? `${bf}%` : '—';
+        document.getElementById('bodyKpiFatMassSub').textContent = `${C.kgToDisplay(latestFatEntry.fatMassKg, unit)} ${unit}`;
+      } else {
+        document.getElementById('bodyKpiFatPct').textContent = '—';
+        document.getElementById('bodyKpiFatMassSub').textContent = 'Optional';
+      }
+
+      const latestMuscleEntry = [...sorted].reverse().find((x) => Number(x.muscleMassKg) > 0);
+      if (latestMuscleEntry) {
+        document.getElementById('bodyKpiMuscle').textContent = `${C.kgToDisplay(latestMuscleEntry.muscleMassKg, unit)} ${unit}`;
+        const mPct = Math.round((latestMuscleEntry.muscleMassKg / latestMuscleEntry.weightKg) * 1000) / 10;
+        document.getElementById('bodyKpiMuscleSub').textContent = `${mPct}%`;
+      } else {
+        document.getElementById('bodyKpiMuscle').textContent = '—';
+        document.getElementById('bodyKpiMuscleSub').textContent = 'Optional';
+      }
+    }
+
+    const fmtDate = (d) => {
+      const p = String(d).split('-');
+      return p.length === 3 ? `${Number(p[2])}/${Number(p[1])}` : d;
+    };
+
+    const weightPts = sorted.map((b) => ({
+      date: fmtDate(b.date),
+      value: C.kgToDisplay(b.weightKg, unit),
+      tip: `${C.kgToDisplay(b.weightKg, unit)} ${unit}`,
+    }));
+    const bmiPts = sorted
+      .map((b) => ({ date: fmtDate(b.date), value: C.calcBmi(b.weightKg, heightCm) }))
+      .filter((p) => p.value !== null)
+      .map((p) => ({ ...p, tip: `${p.value}` }));
+    const fatPts = sorted
+      .map((b) => ({ date: fmtDate(b.date), value: C.calcBodyFatPct(b.fatMassKg, b.weightKg) }))
+      .filter((p) => p.value !== null)
+      .map((p) => ({ ...p, tip: `${p.value}%` }));
+    const musclePts = sorted
+      .filter((b) => Number(b.muscleMassKg) > 0)
+      .map((b) => ({
+        date: fmtDate(b.date),
+        value: C.kgToDisplay(b.muscleMassKg, unit),
+        tip: `${C.kgToDisplay(b.muscleMassKg, unit)} ${unit}`,
+      }));
+
+    C.renderLineChart(document.getElementById('bodyChartWeight'), weightPts, '#059669');
+    C.renderLineChart(document.getElementById('bodyChartBmi'), bmiPts, '#0284c7');
+    C.renderLineChart(document.getElementById('bodyChartFatPct'), fatPts, '#0891b2');
+    C.renderLineChart(document.getElementById('bodyChartMuscle'), musclePts, '#7c3aed');
+
+    const histEl = document.getElementById('bodyHistoryList');
+    if (!sorted.length) {
+      histEl.innerHTML = '<div class="empty-msg">No body check-ins yet. Tap <strong>+ Log Body</strong> to add your first one.</div>';
+      return;
+    }
+
+    histEl.innerHTML = [...sorted]
+      .reverse()
+      .map((b) => {
+        const parts = [`<strong>${C.kgToDisplay(b.weightKg, unit)} ${unit}</strong>`];
+        const bmi = C.calcBmi(b.weightKg, heightCm);
+        if (bmi !== null) parts.push(`BMI ${bmi}`);
+        const bf = C.calcBodyFatPct(b.fatMassKg, b.weightKg);
+        if (bf !== null) parts.push(`Fat ${bf}% (${C.kgToDisplay(b.fatMassKg, unit)} ${unit})`);
+        if (Number(b.muscleMassKg) > 0) parts.push(`Muscle ${C.kgToDisplay(b.muscleMassKg, unit)} ${unit}`);
+        return `
+          <div class="detail-ex-card">
+            <div>
+              <div style="font-size:0.82rem;color:var(--muted);">${b.date}</div>
+              <div style="margin-top:2px;">${parts.join(' • ')}</div>
+            </div>
+            <div>
+              <button class="btn btn-ghost btn-sm" data-bh-edit="${b.date}">Edit</button>
+              <button class="btn btn-ghost btn-sm" data-bh-del="${b.date}">🗑</button>
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    histEl.querySelectorAll('[data-bh-edit]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        selectedLogDate = btn.dataset.bhEdit;
+        logCategory = 'body';
+        switchView('log');
+      })
+    );
+    histEl.querySelectorAll('[data-bh-del]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        if (!confirm(`Delete check-in for ${btn.dataset.bhDel}?`)) return;
+        state.bodyLogs = (state.bodyLogs || []).filter((x) => x.date !== btn.dataset.bhDel);
+        saveState();
+        render();
+        if (isSyncConfigured()) pushToGoogleSheets(true);
+      })
+    );
+  }
+
   // ---- SETTINGS & DEFAULTS ----
   function renderSettings() {
     document.getElementById('goalSettingVal').textContent = state.settings.weeklyGoal;
-    document.getElementById('bodyWeightPrefInput').value = state.settings.bodyWeightKg || '';
+    document.getElementById('heightCmInput').value = state.settings.heightCm || '';
     document.getElementById('userNameInput').value = state.settings.userName || '';
     document.getElementById('gsUrlInput').value = state.settings.gsUrl || DEFAULT_GS_URL;
     document.getElementById('gsPinInput').value = state.settings.gsPin || '';
@@ -1441,12 +1689,64 @@
       saveState();
       render();
     });
-    document.getElementById('bodyWeightPrefInput').addEventListener('change', (e) => {
+    document.getElementById('heightCmInput').addEventListener('change', (e) => {
       const val = Number(e.target.value);
-      state.settings.bodyWeightKg = val > 0 ? val : '';
+      state.settings.heightCm = val > 0 ? val : '';
       saveState();
-      renderDashboard();
-      if (val > 0) showToast(`Body weight set to ${val} kg`);
+      render();
+      if (val > 0) showToast(`Height set to ${val} cm`);
+    });
+
+    // Body Log tab & quick add controls
+    document.getElementById('quickAddBodyBtn').addEventListener('click', () => {
+      selectedLogDate = C.toISO(new Date());
+      logCategory = 'body';
+      switchView('log');
+    });
+
+    document.querySelectorAll('#bodyLogUnitSwitch .unit-btn').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const nu = btn.dataset.bu;
+        if (nu === bodyLogUnit) return;
+        ['bodyWeightInput', 'bodyMuscleInput', 'bodyFatMassInput'].forEach((id) => {
+          const inp = document.getElementById(id);
+          if (inp.value) inp.value = C.kgToDisplay(C.displayToKg(Number(inp.value), bodyLogUnit), nu);
+        });
+        bodyLogUnit = nu;
+        document.querySelectorAll('.bw-u-lbl').forEach((el) => (el.textContent = bodyLogUnit));
+        document.querySelectorAll('#bodyLogUnitSwitch .unit-btn').forEach((b) => b.classList.toggle('active', b.dataset.bu === bodyLogUnit));
+        updateBodyDerivedPreview();
+      })
+    );
+
+    ['bodyWeightInput', 'bodyFatMassInput'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateBodyDerivedPreview);
+    });
+
+    document.getElementById('saveBodyLogBtn').addEventListener('click', () => {
+      const rawW = Number(document.getElementById('bodyWeightInput').value);
+      if (!rawW || rawW <= 0) {
+        showToast('Enter weight > 0');
+        return;
+      }
+      const rawM = document.getElementById('bodyMuscleInput').value;
+      const rawF = document.getElementById('bodyFatMassInput').value;
+      const weightKg = C.displayToKg(rawW, bodyLogUnit);
+      const muscleMassKg = rawM !== '' && Number(rawM) > 0 ? C.displayToKg(Number(rawM), bodyLogUnit) : null;
+      const fatMassKg = rawF !== '' && Number(rawF) > 0 ? C.displayToKg(Number(rawF), bodyLogUnit) : null;
+      const bodyFatPct = C.calcBodyFatPct(fatMassKg, weightKg);
+      const bmi = C.calcBmi(weightKg, state.settings.heightCm);
+
+      if (!Array.isArray(state.bodyLogs)) state.bodyLogs = [];
+      const entry = { date: selectedLogDate, weightKg, muscleMassKg, fatMassKg, bodyFatPct, bmi };
+      const idx = state.bodyLogs.findIndex((b) => b.date === selectedLogDate);
+      if (idx >= 0) state.bodyLogs[idx] = entry;
+      else state.bodyLogs.push(entry);
+
+      saveState();
+      render();
+      showToast(`Saved ${rawW} ${bodyLogUnit}`);
+      if (isSyncConfigured()) pushToGoogleSheets(true);
     });
     document.getElementById('userNameInput').addEventListener('input', (e) => {
       state.settings.userName = e.target.value.trim();

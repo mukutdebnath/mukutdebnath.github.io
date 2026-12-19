@@ -128,8 +128,46 @@ window.GymCharts = (() => {
     return streak;
   }
 
+  function calcBmi(weightKg, heightCm) {
+    const w = Number(weightKg) || 0;
+    const h = Number(heightCm) || 0;
+    if (w <= 0 || h <= 0) return null;
+    const hm = h / 100;
+    return Math.round((w / (hm * hm)) * 10) / 10;
+  }
+
+  function bmiCategory(bmi) {
+    if (bmi === null || !Number.isFinite(bmi)) return '';
+    if (bmi < 18.5) return 'Underweight';
+    if (bmi < 25) return 'Normal';
+    if (bmi < 30) return 'Overweight';
+    return 'Obese';
+  }
+
+  function calcBodyFatPct(fatMassKg, weightKg) {
+    const f = Number(fatMassKg);
+    const w = Number(weightKg) || 0;
+    if (!Number.isFinite(f) || f <= 0 || w <= 0) return null;
+    return Math.round((f / w) * 1000) / 10;
+  }
+
+  // Resolve historical body weight as of a given session date (latest entry <= date, else earliest entry, else fallback)
+  function getBodyWeightForDate(dateStr, bodyLogs, fallbackKg = 0) {
+    const valid = (Array.isArray(bodyLogs) ? bodyLogs : [])
+      .filter((b) => b && b.date && Number(b.weightKg) > 0)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    if (!valid.length) return Number(fallbackKg) || 0;
+    const target = normalizeDateStr(dateStr);
+    let chosen = null;
+    for (const entry of valid) {
+      if (normalizeDateStr(entry.date) <= target) chosen = entry;
+      else break;
+    }
+    return Number((chosen || valid[0]).weightKg) || Number(fallbackKg) || 0;
+  }
+
   // Helper: compute single weekly value for any of the 12 DASHBOARD_CARDS
-  function computeCardBucketValue(sessionsInRange, card, bodyWeightKg = 0) {
+  function computeCardBucketValue(sessionsInRange, card, bodyWeightKg = 0, bodyLogs = []) {
     if (card.mode === 'muscle_vol') {
       let volKg = 0;
       sessionsInRange.forEach((sess) => {
@@ -159,20 +197,26 @@ window.GymCharts = (() => {
     }
 
     if (card.mode === 'ex_pullup_vol') {
-      const bw = Number(bodyWeightKg) || 0;
-      if (bw <= 0) return null;
+      const hasFallbackBw =
+        (Number(bodyWeightKg) || 0) > 0 ||
+        (Array.isArray(bodyLogs) && bodyLogs.some((b) => b && Number(b.weightKg) > 0));
+      let hasSetBw = false;
       let volKg = 0;
       sessionsInRange.forEach((sess) => {
+        const fallbackBw = getBodyWeightForDate(sess.date, bodyLogs, bodyWeightKg);
         (sess.exercises || []).forEach((ex) => {
           if (ex.name.toLowerCase() === card.exerciseName.toLowerCase()) {
             (ex.sets || []).forEach((s) => {
+              const setBw = Number(s.bodyWeightKg) || Number(ex.bodyWeightKg) || fallbackBw;
+              if (setBw > 0) hasSetBw = true;
               const assist = Number(s.weightKg) || 0;
               const reps = Number(s.reps) || 0;
-              volKg += reps * Math.max(0, bw - assist);
+              volKg += reps * Math.max(0, setBw - assist);
             });
           }
         });
       });
+      if (!hasFallbackBw && !hasSetBw) return null;
       return Math.round(volKg * 10) / 10;
     }
 
@@ -217,7 +261,7 @@ window.GymCharts = (() => {
   }
 
   // ---- 12-CARD DASHBOARD COMPARISON (THIS WEEK VS LAST WEEK) ----
-  function computeDashboardCards(sessions, unit = 'kg', bodyWeightKg = 0) {
+  function computeDashboardCards(sessions, unit = 'kg', bodyWeightKg = 0, bodyLogs = []) {
     const today = new Date();
     const thisWeekStart = startOfWeek(today);
     const thisWeekEnd = new Date(thisWeekStart);
@@ -236,8 +280,8 @@ window.GymCharts = (() => {
     });
 
     return DASHBOARD_CARDS.map((card) => {
-      const curRaw = computeCardBucketValue(thisWkSess, card, bodyWeightKg);
-      const prevRaw = computeCardBucketValue(lastWkSess, card, bodyWeightKg);
+      const curRaw = computeCardBucketValue(thisWkSess, card, bodyWeightKg, bodyLogs);
+      const prevRaw = computeCardBucketValue(lastWkSess, card, bodyWeightKg, bodyLogs);
 
       let mainText = '0';
       let lastText = 'vs 0';
@@ -325,7 +369,7 @@ window.GymCharts = (() => {
   }
 
   // ---- WEEKLY TREND FOR ANY OF THE 12 CARDS (LAST 8 WEEKS) ----
-  function getCardWeeklyTrend(sessions, cardId, unit = 'kg', bodyWeightKg = 0) {
+  function getCardWeeklyTrend(sessions, cardId, unit = 'kg', bodyWeightKg = 0, bodyLogs = []) {
     const card = DASHBOARD_CARDS.find((c) => c.id === cardId) || DASHBOARD_CARDS[0];
     const today = new Date();
     const thisMon = startOfWeek(today);
@@ -344,7 +388,7 @@ window.GymCharts = (() => {
         return !Number.isNaN(d.getTime()) && d >= start && d <= end;
       });
 
-      const raw = computeCardBucketValue(wkSess, card, bodyWeightKg);
+      const raw = computeCardBucketValue(wkSess, card, bodyWeightKg, bodyLogs);
 
       if (card.mode === 'muscle_vol' || card.mode === 'total_vol') {
         const val = kgToDisplay(raw, unit);
@@ -723,6 +767,9 @@ window.GymCharts = (() => {
     stepsToKm,
     calcAvgSpeedKmh,
     calcPaceMinPerKm,
+    calcBmi,
+    bmiCategory,
+    calcBodyFatPct,
     computeStreak,
     computeDashboardCards,
     getCardWeeklyTrend,
