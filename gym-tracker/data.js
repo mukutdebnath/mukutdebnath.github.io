@@ -24,44 +24,44 @@ window.GymConfig = (() => {
 
   // 1. WARMUP
   const WARMUP_EXERCISES = [
-    { name: 'Push-ups', category: 'warmup', muscle: 'Chest', kind: 'bodyweight', defaultReps: 15 },
-    { name: 'Pull-ups', category: 'warmup', muscle: 'Back', kind: 'assisted', defaultReps: 8, defaultWeightKg: 24.9, defaultUnit: 'lbs' },
-    { name: 'Squats', category: 'warmup', muscle: 'Legs', kind: 'bodyweight', defaultReps: 20 },
+    { name: 'Push-ups', category: 'warmup', muscle: 'Chest', kind: 'bodyweight', defaultReps: 15, formNotes: ['Body straight like a plank (no sagging hips)', 'Elbows angled ~45° back, chest close to floor'] },
+    { name: 'Pull-ups', category: 'warmup', muscle: 'Back', kind: 'assisted', defaultReps: 8, defaultWeightKg: 24.9, defaultUnit: 'lbs', formNotes: ['Pull shoulders down away from ears first', 'Pull chest to bar, lower smoothly with control'] },
+    { name: 'Squats', category: 'warmup', muscle: 'Legs', kind: 'bodyweight', defaultReps: 20, formNotes: ['Chest tall, knees track over toes', 'Controlled depth, no bouncing at bottom'] },
   ];
 
   // 2. WEIGHT TRAINING (combined exercises + optional 1-tap variation pills)
   const WEIGHT_EXERCISES = [
     // Chest & Triceps
-    { name: 'Chest Press', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 10, defaultWeightKg: 20, variations: ['Machine', 'Dumbbell', 'Barbell'] },
-    { name: 'Incline Bench Press', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 10, defaultWeightKg: 20, variations: ['Barbell', 'Dumbbell', 'Machine'] },
-    { name: 'Pec Fly', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 12, defaultWeightKg: 20, variations: ['Machine', 'Cable', 'Dumbbell'] },
-    { name: 'Triceps Pushdown', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Cable', 'Rope', 'Bar'] },
-    { name: 'Triceps Overhead Extension', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 10, variations: ['Dumbbell', 'Cable'], singleWeight: true },
+    { name: 'Chest Press', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 10, defaultWeightKg: 20, variations: ['Machine', 'Dumbbell', 'Barbell'], formNotes: ['Shoulder blades pinched back into pad', 'Smooth press, stop just short of locking elbows'] },
+    { name: 'Incline Bench Press', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 10, defaultWeightKg: 20, variations: ['Barbell', 'Dumbbell', 'Machine'], formNotes: ['Bench ~30° (not too steep)', 'Lower to upper chest, elbows ~45° arrow shape'] },
+    { name: 'Pec Fly', category: 'weight', muscle: 'Chest', kind: 'weighted', defaultReps: 12, defaultWeightKg: 20, variations: ['Machine', 'Cable', 'Dumbbell'], formNotes: ['Slight fixed elbow bend — hug a big tree', 'Squeeze 1s in center, slow open back'] },
+    { name: 'Triceps Pushdown', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Cable', 'Rope', 'Bar'], formNotes: ['Elbows glued to sides (no drifting forward)', 'Push down & squeeze 1s, return to ~90°'] },
+    { name: 'Triceps Overhead Extension', category: 'weight', muscle: 'Triceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 10, variations: ['Dumbbell', 'Cable'], singleWeight: true, formNotes: ['Upper arms vertical next to ears, elbows in', 'Lower slowly behind head, move only forearms'] },
 
     // Back & Biceps
-    { name: 'Seated Row', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Cable', 'Machine'] },
-    { name: 'Pulldown', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Wide Grip', 'Close Grip'] },
-    { name: 'Rear Delt Fly', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Machine', 'Dumbbell', 'Cable'] },
-    { name: 'Biceps Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 7.5, variations: ['Dumbbell', 'Cable', 'Machine'] },
-    { name: 'Hammer Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'] },
-    { name: 'Preacher Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['EZ Bar', 'Machine', 'Dumbbell'] },
+    { name: 'Seated Row', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Cable', 'Machine'], formNotes: ['Chest tall, shoulders down (no shrugging)', 'Squeeze shoulder blades 1s, avoid rounding back'] },
+    { name: 'Pulldown', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Wide Grip', 'Close Grip'], formNotes: ['Pull elbows down toward ribs/hips', 'Lean back ~10–15°, touch upper chest, 2s up'] },
+    { name: 'Rear Delt Fly', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Machine', 'Dumbbell', 'Cable'], formNotes: ['Soft elbow bend, open arms like wings', 'Stop in line with back — zero swinging'] },
+    { name: 'Biceps Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 7.5, variations: ['Dumbbell', 'Cable', 'Machine'], formNotes: ['Palms UP (supinated) — peaks & length', 'Elbows pinned to sides, squeeze 1s, 2s down'] },
+    { name: 'Hammer Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'], formNotes: ['Palms face each other (neutral) — do not twist', 'Thumbs up; builds brachialis & arm thickness'] },
+    { name: 'Preacher Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['EZ Bar', 'Machine', 'Dumbbell'], formNotes: ['Armpits snug on pad, elbows stay planted', 'Lower to ~90% straight (never snap bottom)'] },
 
     // Legs & Shoulders
-    { name: 'Dumbbell Squats', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, singleWeight: true },
-    { name: 'Leg Curl', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25 },
-    { name: 'Leg Extension', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25 },
-    { name: 'Shoulder Press', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['Dumbbell', 'Machine', 'Barbell'] },
-    { name: 'Front Raise', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'] },
-    { name: 'Lateral Raise', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'] },
-    { name: 'Shrugs', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 15, defaultWeightKg: 15, variations: ['Dumbbell', 'Barbell'] },
+    { name: 'Dumbbell Squats', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, singleWeight: true, formNotes: ['Hold 1 DB tight to chest, toes out ~15–20°', 'Sit hips back & down, knees over toes'] },
+    { name: 'Leg Curl', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25, formNotes: ['Keep hips pressed flat into pad', 'Squeeze hamstrings 1s, 2–3s slow return'] },
+    { name: 'Leg Extension', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25, formNotes: ['Pad just above ankles, back flat on seat', 'Pause 1s at full extension, lower slowly'] },
+    { name: 'Shoulder Press', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['Dumbbell', 'Machine', 'Barbell'], formNotes: ['Ribs down (no lower-back arching)', 'Press smoothly, lower to ear/chin level'] },
+    { name: 'Front Raise', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'], formNotes: ['Stand tall — zero hip swing', 'Raise to eye height, lower 2–3s slowly'] },
+    { name: 'Lateral Raise', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'], formNotes: ['Slight forward lean, raise slightly in front', 'Lead with elbows to shoulder height'] },
+    { name: 'Shrugs', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 15, defaultWeightKg: 15, variations: ['Dumbbell', 'Barbell'], formNotes: ['Pull straight up to ears (no rolling circles)', 'Hold 1–2s at top, lower completely'] },
   ];
 
   // 3. CORE (Saturday home routine — zero equipment)
   const CORE_EXERCISES = [
-    { name: 'Crunches', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8 },
-    { name: 'Leg Raises', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 6 },
-    { name: 'Plank', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 45, isTimed: true },
-    { name: 'Glute Bridge', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8 },
+    { name: 'Crunches', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8, formNotes: ['Hands across chest, eyes fixed on ceiling', 'Lift blades 2–3 in, exhale 1s, 2–3s down'] },
+    { name: 'Leg Raises', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 6, formNotes: ['Lower back glued flat — use bent knees if arching', 'Exhale while lowering; stop before back lifts'] },
+    { name: 'Plank', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 45, isTimed: true, formNotes: ['Elbows under shoulders, tuck tailbone slightly', 'Stop right before hips/belly start sagging'] },
+    { name: 'Glute Bridge', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8, formNotes: ['Push through heels, knees in line with toes', 'Optional towel squeeze; hold glutes 1s at top'] },
   ];
 
   // 4. CARDIO

@@ -825,7 +825,16 @@
         )
         .join('');
 
+      const exMeta = allStrengthCatalog().find((x) => x.name === d.name);
+      const formNotesHtml = exMeta?.formNotes?.length
+        ? `<details class="form-notes-box">
+            <summary>ⓘ Form cues</summary>
+            <ul>${exMeta.formNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+          </details>`
+        : '';
+
       body.innerHTML = `
+        ${formNotesHtml}
         ${varHtml}
         ${unitHtml}
         <div class="sets-stack">

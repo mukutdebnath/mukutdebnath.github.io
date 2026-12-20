@@ -1087,3 +1087,27 @@ input[type="date"],
   color: var(--muted);
   vertical-align: middle;
 }
+
+/* Collapsible Form Cues inside Quick Log Modal */
+.form-notes-box {
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.form-notes-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  user-select: none;
+}
+.form-notes-box ul {
+  margin: 6px 0 2px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
