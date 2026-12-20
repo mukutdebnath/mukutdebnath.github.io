@@ -1276,6 +1276,145 @@ const MEMORIES = [
   },
 
   {
+    id: "2026-10-20",
+    date: "2026-10-20",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Navami Selfie 9880)
+    cover: {
+      title: "Navami",
+      subtitle: "",
+      stamp: "20 OCT 2026",
+      vibe: "🪔 Durga Puja",
+      tag: "Puja '26",
+      location: "",
+      heroPhoto: {
+        src: "images/2026-10-20/PXL_20261020_125249880.jpg",
+        focus: "center"
+      }
+    },
+
+    // INSIDE PAGES (9 Pages — All 16 Photos)
+    pages: [
+      {
+        layout: "2x2-grid",
+        pageHeader: "Navami • 20 Oct 2026",
+        items: [
+          { type: "photo", src: "images/2026-10-20/PXL_20261020_121722656.jpg" },
+          { type: "photo", src: "images/2026-10-20/PXL_20261020_122255666.jpg" },
+          { type: "photo", src: "images/2026-10-20/PXL_20261020_122320325.jpg" },
+          { type: "photo", src: "images/2026-10-20/PXL_20261020_122421409.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_121605807.PORTRAIT.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_123900823.PORTRAIT.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_124651198.PORTRAIT.ORIGINAL.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_124025056.PORTRAIT.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Navami • 20 Oct 2026",
+        photos: [
+          { src: "images/2026-10-20/PXL_20261020_125324176.jpg" },
+          { src: "images/2026-10-20/PXL_20261020_125347971.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_150357672.PORTRAIT.jpg"
+        }
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "Navami • 20 Oct 2026",
+        photos: [
+          { src: "images/2026-10-20/PXL_20261020_150335560.PORTRAIT.jpg" },
+          { src: "images/2026-10-20/PXL_20261020_150336515.PORTRAIT.jpg" }
+        ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Navami • 20 Oct 2026",
+        photos: [
+          { src: "images/2026-10-20/PXL_20261020_125238519.jpg" },
+          { src: "images/2026-10-20/PXL_20261020_154905425.jpg" }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "2026-10-23",
+    date: "2026-10-23",
+
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Latte Art & Tea 3:4)
+    cover: {
+      title: "Carnival Day Evening Coffee",
+      subtitle: "",
+      stamp: "23 OCT 2026",
+      vibe: "☕ Sippin' Stories",
+      tag: "Oct '26",
+      location: "Sippin' Stories",
+      heroPhoto: {
+        src: "images/2026-10-23/PXL_20261023_133038376.jpg",
+        focus: "bottom"
+      }
+    },
+
+    // INSIDE PAGES (1 Café Ticket-Stub Memory Page)
+    pages: [
+      {
+        layout: "ticket-stub",
+        pageHeader: "Sippin' Stories • 23 Oct 2026",
+        photo: {
+          src: "images/2026-10-23/PXL_20261023_134342454.jpg"
+        },
+        ticket: {
+          venue: "SIPPIN' STORIES • CARNIVAL EVENING",
+          date: "23 OCT 2026",
+          items: [
+            { name: "Latte & Warm Tea", price: "× 2" },
+            { name: "Cheesy Corn Pizza", price: "× 1" },
+            { name: "Couple Selfie", price: "Forgot 😅" }
+          ],
+          footer: "STORIES OVER COFFEE • ADMIT TWO ♥"
+        }
+      }
+    ]
+  },
+
+  {
     id: "2026-11-03",
     date: "2026-11-03",
 

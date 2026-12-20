@@ -473,6 +473,8 @@
         btnScrapbookLamp.textContent = isNight ? '☀️' : '🌙';
         btnScrapbookLamp.classList.toggle('is-active', isNight);
       }
+      const themeMeta = document.getElementById('meta-theme-color');
+      if (themeMeta) themeMeta.setAttribute('content', isNight ? '#1B1816' : '#F8F5F0');
       if (withSound) playChimeSound(isNight ? 440 : 660);
       try { localStorage.setItem('us_story_night_mode', isNight ? '1' : '0'); } catch (_) {}
     };
@@ -698,7 +700,7 @@
     // 2x4 Upright White Pinned Polaroids Wall (8 pinned photos + short title + pink pushpin!)
     const PINNED_POLAROID_PHOTOS = [
       { src: 'images/2026-02-07/PXL_20260207_140723772.jpg', caption: 'First Date' },
-      { src: 'images/2026-02-08/PXL_20260208_120158982.jpg', caption: 'First Mela' },
+      { src: 'images/2026-02-08/PXL_20260208_120538766.jpg', caption: 'First Mela' },
       { src: 'images/2026-02-11/PXL_20260211_101125843.jpg', caption: 'Promise Day' },
       { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', caption: 'First Lunch' },
       { src: 'images/2026-05-28/PXL_20260528_105758423.jpg', caption: 'Park Date' },
@@ -713,6 +715,7 @@
       { src: 'images/2026-10-15/PXL_20261015_110145113.jpg', caption: 'Puja Night' },
       { src: 'images/2026-10-17/PXL_20261017_153204372.jpg', caption: 'Shaptami' },
       { src: 'images/2026-10-19/PXL_20261019_181805501.jpg', caption: 'Ashtami' },
+      { src: 'images/2026-10-20/PXL_20261020_125249880.jpg', caption: 'Navami' },
       { src: 'images/2026-11-03/PXL_20261103_083047170.jpg', caption: 'Airport Tata' }
     ];
 
@@ -817,96 +820,239 @@
     return { num: mm, label: monthOnly, isRange: false };
   }
 
-  // Curated Couple-Selfie Hero Pools per Calendar Sheet (Hero slot is ALWAYS a selfie of both of you!)
-  const MONTH_HERO_SELFIES = {
+  // 15 Visually Proofed Fixed Collages (5 per calendar sheet — 1-way randomization on reload!)
+  // Every photo & crop has been visually verified: couple-only heroes, zero cut faces, zero scenery/food.
+  const CURATED_MONTH_COLLAGES = {
     '2026-02': [
-      'images/2026-02-07/PXL_20260207_140723772.jpg',
-      'images/2026-02-08/PXL_20260208_120158982.jpg',
-      'images/2026-02-11/PXL_20260211_101125843.jpg',
-      'images/2026-02-13/PXL_20260213_110125620.jpg',
-      'images/2026-02-13/PXL_20260213_105609347.jpg'
+      {
+        layout: 'hero-left-4',
+        hero: { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', focus: 'center' },
+        subs: [
+          'images/2026-02-07/PXL_20260207_140723772.jpg',
+          'images/2026-02-08/PXL_20260208_114652768.PORTRAIT.jpg',
+          'images/2026-02-08/PXL_20260208_153304993.PORTRAIT.jpg',
+          'images/2026-02-11/PXL_20260211_101125843.jpg'
+        ]
+      },
+      {
+        layout: 'hero-center-4',
+        hero: { src: 'images/2026-02-08/PXL_20260208_120538766.jpg', focus: 'center' },
+        subs: [
+          'images/2026-02-07/PXL_20260207_142637746.jpg',
+          'images/2026-02-13/PXL_20260213_105546092.jpg',
+          'images/2026-02-08/PXL_20260208_114943058.PORTRAIT.jpg',
+          'images/2026-02-07/PXL_20260207_141057455.jpg'
+        ]
+      },
+      {
+        layout: 'hero-right-4',
+        hero: 'images/2026-02-07/PXL_20260207_142637746.jpg',
+        subs: [
+          'images/2026-02-08/PXL_20260208_120538766.jpg',
+          'images/2026-02-08/PXL_20260208_115336799.PORTRAIT.jpg',
+          { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', focus: 'center' },
+          'images/2026-02-08/PXL_20260208_115443674.PORTRAIT.jpg'
+        ]
+      },
+      {
+        layout: 'hero-left-2',
+        hero: 'images/2026-02-07/PXL_20260207_142637746.jpg',
+        subs: [
+          { src: 'images/2026-02-11/PXL_20260211_101008627.jpg', focus: 'center' },
+          { src: 'images/2026-02-13/PXL_20260213_105609347.jpg', focus: 'center' }
+        ]
+      },
+      {
+        layout: 'hero-right-2',
+        hero: 'images/2026-02-11/PXL_20260211_101125843.jpg',
+        subs: [
+          { src: 'images/2026-02-13/1770988268402.jpg', focus: 'center' },
+          { src: 'images/2026-02-13/PXL_20260213_105609347.jpg', focus: 'center' }
+        ]
+      }
     ],
+
     '2026-05-06': [
-      'images/2026-05-28/PXL_20260528_105758423.jpg',
-      'images/2026-05-29/PXL_20260529_121128241.jpg',
-      'images/2026-06-01/PXL_20260601_142607026.jpg',
-      'images/2026-06-02/PXL_20260602_124000556.jpg',
-      'images/2026-06-03/PXL_20260603_121257959.jpg',
-      'images/2026-06-04/PXL_20260604_132735321.jpg',
-      'images/2026-06-06/PXL_20260606_143425464.jpg'
+      {
+        layout: 'hero-left-4',
+        hero: 'images/2026-05-28/PXL_20260528_105758423.jpg',
+        subs: [
+          'images/2026-05-29/PXL_20260529_121128241.jpg',
+          'images/2026-06-02/PXL_20260602_124000556.jpg',
+          'images/2026-06-04/PXL_20260604_132735321.jpg',
+          'images/2026-06-06/PXL_20260606_143425464.jpg'
+        ]
+      },
+      {
+        layout: 'hero-center-4',
+        hero: 'images/2026-06-02/PXL_20260602_124000556.jpg',
+        subs: [
+          'images/2026-06-01/PXL_20260601_142431747.jpg',
+          'images/2026-06-02/PXL_20260602_123019204.jpg',
+          'images/2026-06-04/PXL_20260604_134123923.jpg',
+          'images/2026-05-31/PXL_20260531_125805996.jpg'
+        ]
+      },
+      {
+        layout: 'hero-right-4',
+        hero: 'images/2026-06-06/PXL_20260606_143425464.jpg',
+        subs: [
+          'images/2026-05-28/PXL_20260528_110102997.jpg',
+          'images/2026-06-05/PXL_20260605_140355947.jpg',
+          'images/2026-06-02/PXL_20260602_102441256.jpg',
+          'images/2026-06-01/PXL_20260601_142513516.jpg'
+        ]
+      },
+      {
+        layout: 'hero-left-2',
+        hero: 'images/2026-05-29/PXL_20260529_121128241.jpg',
+        subs: [
+          { src: 'images/2026-06-03/PXL_20260603_121250105.jpg', focus: 'center' },
+          { src: 'images/2026-06-06/PXL_20260606_121557320.jpg', focus: 'center' }
+        ]
+      },
+      {
+        layout: 'hero-right-2',
+        hero: 'images/2026-06-04/PXL_20260604_132735321.jpg',
+        subs: [
+          { src: 'images/2026-06-02/PXL_20260602_095049512.jpg', focus: 'center' },
+          { src: 'images/2026-06-03/PXL_20260603_142951052.jpg', focus: 'center' }
+        ]
+      }
     ],
+
     '2026-10-11': [
-      'images/2026-10-14/PXL_20261014_124628342.jpg',
-      'images/2026-10-15/PXL_20261015_110145113.jpg',
-      'images/2026-10-15/PXL_20261015_141507944.jpg',
-      'images/2026-10-16/PXL_20261016_122538630.jpg',
-      'images/2026-10-17/PXL_20261017_153204372.jpg',
-      'images/2026-10-18/PXL_20261018_155210403.jpg',
-      'images/2026-10-19/PXL_20261019_181805501.jpg',
-      'images/2026-11-03/PXL_20261103_083047170.jpg'
+      {
+        layout: 'hero-left-4',
+        hero: 'images/2026-10-15/PXL_20261015_110145113.jpg',
+        subs: [
+          'images/2026-10-17/PXL_20261017_153204372.jpg',
+          'images/2026-10-18/PXL_20261018_155210403.jpg',
+          'images/2026-10-19/PXL_20261019_181805501.jpg',
+          'images/2026-11-03/PXL_20261103_083047170.jpg'
+        ]
+      },
+      {
+        layout: 'hero-center-4',
+        hero: { src: 'images/2026-10-20/PXL_20261020_125249880.jpg', focus: 'center' },
+        subs: [
+          { src: 'images/2026-10-16/PXL_20261016_155136688.jpg', focus: 'center' },
+          'images/2026-10-17/PXL_20261017_153218079.jpg',
+          'images/2026-10-18/PXL_20261018_165614325.jpg',
+          'images/2026-10-19/PXL_20261019_164100648.jpg'
+        ]
+      },
+      {
+        layout: 'hero-right-4',
+        hero: 'images/2026-11-03/PXL_20261103_083047170.jpg',
+        subs: [
+          'images/2026-10-14/PXL_20261014_124628342.jpg',
+          'images/2026-10-15/PXL_20261015_141507944.jpg',
+          'images/2026-10-17/PXL_20261017_142653898.jpg',
+          'images/2026-10-20/PXL_20261020_125324176.jpg'
+        ]
+      },
+      {
+        layout: 'hero-left-2',
+        hero: 'images/2026-10-19/PXL_20261019_181805501.jpg',
+        subs: [
+          { src: 'images/2026-10-20/PXL_20261020_125238519.jpg', focus: 'center' },
+          { src: 'images/2026-10-18/PXL_20261018_165648344.jpg', focus: 'center' }
+        ]
+      },
+      {
+        layout: 'hero-right-2',
+        hero: 'images/2026-10-18/PXL_20261018_155210403.jpg',
+        subs: [
+          { src: 'images/2026-10-19/PXL_20261019_181515425.jpg', focus: 'center' },
+          { src: 'images/2026-10-15/PXL_20261015_110239708.jpg', focus: 'center' }
+        ]
+      }
     ]
   };
 
-  // Cached once per page load so collage & layout randomize on refresh (not on tap!)
+  // Cached once per page load — pure 1-way randomization among the visually verified fixed layouts!
   const sessionMonthCollages = {};
+
+  function normalizeCollageItem(item) {
+    if (!item) return null;
+    if (typeof item === 'string') return { src: item, focus: '' };
+    return { src: item.src, focus: item.focus || '' };
+  }
 
   function getOrBuildMonthCollage(mItem) {
     const key = mItem.id || mItem.ym || 'month';
     if (sessionMonthCollages[key]) return sessionMonthCollages[key];
 
-    const shuffle = (arr) => {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    };
+    const curated = CURATED_MONTH_COLLAGES[key];
+    if (Array.isArray(curated) && curated.length) {
+      const pick = curated[Math.floor(Math.random() * curated.length)];
+      const result = {
+        layout: pick.layout,
+        hero: normalizeCollageItem(pick.hero),
+        subs: (pick.subs || []).map(normalizeCollageItem).filter(Boolean)
+      };
+      sessionMonthCollages[key] = result;
+      return result;
+    }
 
-    // 1. Pick Hero Couple Selfie
-    const heroPool = MONTH_HERO_SELFIES[key] || [];
-    let heroSrc = heroPool.length ? heroPool[Math.floor(Math.random() * heroPool.length)] : '';
-
-    // 2. Gather all other photos from this month's memories
-    const allMonthSrcs = [];
+    // Fallback for any future unconfigured month sheet
+    const all = [];
     const seen = new Set();
     (mItem.memories || []).forEach(mem => {
       collectMemoryPhotos(mem).forEach(ph => {
         if (ph.src && !seen.has(ph.src)) {
           seen.add(ph.src);
-          allMonthSrcs.push(ph.src);
+          all.push({ src: ph.src, focus: ph.focus || '' });
         }
       });
     });
-
-    if (!heroSrc && allMonthSrcs.length) heroSrc = allMonthSrcs[0];
-    const supportingPool = shuffle(allMonthSrcs.filter(src => src !== heroSrc));
-
-    // 3. Pick one of 4 crisp printed editorial layouts on page load!
-    const layouts = supportingPool.length >= 4
-      ? ['hero-left-2', 'hero-right-2', 'triptych-3', 'hero-left-4']
-      : ['hero-left-2', 'hero-right-2', 'triptych-3'];
-    const layout = layouts[Math.floor(Math.random() * layouts.length)];
-    const neededSubs = layout === 'hero-left-4' ? 4 : 2;
-    const subs = supportingPool.slice(0, neededSubs);
-
-    const result = { layout, heroSrc, subs };
+    const result = { layout: 'hero-left-2', hero: all[0] || null, subs: all.slice(1, 3) };
     sessionMonthCollages[key] = result;
     return result;
   }
 
   function renderEditorialCollageHTML(mItem) {
-    const { layout, heroSrc, subs } = getOrBuildMonthCollage(mItem);
-    const cell = (src, cls = '') => src
-      ? `<div class="collage-cell ${cls}"><img src="${escapeAttr(src)}" alt="" /></div>`
-      : '';
+    const { layout, hero, subs } = getOrBuildMonthCollage(mItem);
+    const cell = (item, cls = '') => {
+      if (!item || !item.src) return '';
+      const fCls = focusClass(item);
+      return `<div class="collage-cell ${cls}"><img src="${escapeAttr(item.src)}" class="${fCls}" alt="" /></div>`;
+    };
 
     if (layout === 'hero-left-4' && subs.length >= 4) {
       return `
         <div class="editorial-collage layout-hero-left-4">
-          ${cell(heroSrc, 'is-hero')}
+          ${cell(hero, 'is-hero')}
           <div class="collage-subgrid-2x2">
             ${subs.slice(0, 4).map(s => cell(s)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (layout === 'hero-right-4' && subs.length >= 4) {
+      return `
+        <div class="editorial-collage layout-hero-right-4">
+          <div class="collage-subgrid-2x2">
+            ${subs.slice(0, 4).map(s => cell(s)).join('')}
+          </div>
+          ${cell(hero, 'is-hero')}
+        </div>
+      `;
+    }
+
+    if (layout === 'hero-center-4' && subs.length >= 4) {
+      return `
+        <div class="editorial-collage layout-hero-center-4">
+          <div class="collage-stack-2">
+            ${cell(subs[0])}
+            ${cell(subs[1])}
+          </div>
+          ${cell(hero, 'is-hero')}
+          <div class="collage-stack-2">
+            ${cell(subs[2])}
+            ${cell(subs[3])}
           </div>
         </div>
       `;
@@ -915,32 +1061,22 @@
     if (layout === 'hero-right-2' && subs.length >= 2) {
       return `
         <div class="editorial-collage layout-hero-right-2">
-          <div class="collage-stack-2">
+          <div class="collage-stack-2 is-horiz-stack">
             ${cell(subs[0])}
             ${cell(subs[1])}
           </div>
-          ${cell(heroSrc, 'is-hero')}
+          ${cell(hero, 'is-hero')}
         </div>
       `;
     }
 
-    if (layout === 'triptych-3' && subs.length >= 2) {
-      return `
-        <div class="editorial-collage layout-triptych-3">
-          ${cell(subs[0])}
-          ${cell(heroSrc, 'is-hero')}
-          ${cell(subs[1])}
-        </div>
-      `;
-    }
-
-    // Default: hero-left-2 (3 photos)
+    // Default: hero-left-2 (3 photos: hero left + 2 stacked horizontal photos right)
     return `
       <div class="editorial-collage layout-hero-left-2">
-        ${cell(heroSrc, 'is-hero')}
-        <div class="collage-stack-2">
-          ${cell(subs[0] || heroSrc)}
-          ${cell(subs[1] || heroSrc)}
+        ${cell(hero, 'is-hero')}
+        <div class="collage-stack-2 is-horiz-stack">
+          ${cell(subs[0] || hero)}
+          ${cell(subs[1] || hero)}
         </div>
       </div>
     `;
@@ -2979,5 +3115,12 @@
   try { introSeen = sessionStorage.getItem('us_story_intro_seen') === '1'; } catch (_) {}
   if (!introSeen && !window.location.hash) {
     openIntroEnvelopeOverlay();
+  }
+
+  // Register lightweight offline Service Worker for Installable PWA mode
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
 })();
