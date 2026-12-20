@@ -999,22 +999,47 @@ input[type="date"],
 
 /* Interactive Chart Readout & History Per-Exercise Volume */
 .chart-inspect-bar {
-  margin-top: 8px;
-  min-height: 22px;
-  padding: 5px 10px;
-  border-radius: 8px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 0.76rem;
-  line-height: 1.35;
+  font-size: 0.78rem;
+  line-height: 1.4;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .chart-inspect-bar strong {
   color: var(--text);
   font-family: var(--font-mono);
+}
+.cib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.cib-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.cib-val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
 }
 .chart-hit {
   cursor: pointer;

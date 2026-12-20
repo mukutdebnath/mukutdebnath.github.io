@@ -437,7 +437,12 @@ window.GymCharts = (() => {
         if (card.mode === 'cardio_kcal') return `${k} ${Math.round(v)}`;
         return `${k} ${v}`;
       });
-      const detail = detailParts.join(' • ');
+      const detail = detailParts.length
+        ? detailParts.map((part) => {
+            const m = part.match(/^(.+?)\s+([^\s]+)$/);
+            return m ? { name: m[1], val: m[2] } : { name: part, val: '' };
+          })
+        : [];
 
       if (card.mode === 'muscle_vol' || card.mode === 'total_vol') {
         const val = kgToDisplay(raw, unit);
@@ -634,10 +639,19 @@ window.GymCharts = (() => {
 
     const latestPt = coords[coords.length - 1];
     const barId = 'cib-' + Math.random().toString(36).slice(2, 7);
-    const fmtReadout = (pt) =>
-      pt.detail
-        ? `<strong>${pt.date}: ${pt.tip}</strong> <span>• ${pt.detail}</span>`
-        : `<strong>${pt.date}: ${pt.tip}</strong>`;
+    const fmtReadout = (pt) => {
+      const head = `<div class="cib-head"><strong>${pt.date}</strong><strong>${pt.tip}</strong></div>`;
+      if (Array.isArray(pt.detail) && pt.detail.length) {
+        const rows = pt.detail
+          .map((item) => `<div class="cib-row"><span>${item.name}</span><span class="cib-val">${item.val}</span></div>`)
+          .join('');
+        return `${head}<div class="cib-list">${rows}</div>`;
+      }
+      if (typeof pt.detail === 'string' && pt.detail) {
+        return `${head}<div class="cib-list"><div class="cib-row"><span>${pt.detail}</span></div></div>`;
+      }
+      return head;
+    };
 
     container.innerHTML = `${svg}<div class="chart-inspect-bar" id="${barId}">${fmtReadout(latestPt)}</div>`;
     const bar = container.querySelector(`#${barId}`);
