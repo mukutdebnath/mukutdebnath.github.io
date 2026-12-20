@@ -1111,3 +1111,30 @@ input[type="date"],
   flex-direction: column;
   gap: 3px;
 }
+
+/* Compact Body Trend Charts Grid (1x4 desktop, 2x2 mobile) */
+.body-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.body-charts-grid .card-head {
+  margin-bottom: 6px;
+}
+.body-charts-grid .card-head h2 {
+  font-size: 0.92rem;
+}
+.body-charts-grid .chart-area {
+  min-height: 110px;
+}
+.body-charts-grid .chart-inspect-bar {
+  padding: 5px 8px;
+  font-size: 0.72rem;
+}
+@media (max-width: 900px) {
+  .body-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
