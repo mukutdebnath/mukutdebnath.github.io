@@ -1,7 +1,20 @@
 // GymLog — Muscle-Group Comparison, Volume Analytics & SVG Charts
 window.GymCharts = (() => {
-  const { DASHBOARD_CARDS, MUSCLE_COLORS } = window.GymConfig;
+  const { DASHBOARD_CARDS, MUSCLE_COLORS, ALL_STRENGTH } = window.GymConfig;
   const KG_PER_LB = 0.45359237;
+  const EXERCISE_ORDER = Object.fromEntries((ALL_STRENGTH || []).map((e, i) => [e.name.toLowerCase(), i]));
+
+  function getExerciseOrder(name) {
+    const base = String(name || '').replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(EXERCISE_ORDER, base) ? EXERCISE_ORDER[base] : 999;
+  }
+
+  function compareExerciseLabels(a, b) {
+    const oa = getExerciseOrder(a);
+    const ob = getExerciseOrder(b);
+    if (oa !== ob) return oa - ob;
+    return String(a || '').localeCompare(String(b || ''));
+  }
 
   function kgToDisplay(kg, unit = 'kg') {
     const n = Number(kg);
@@ -429,7 +442,9 @@ window.GymCharts = (() => {
           });
         });
       }
-      const detailParts = Object.entries(exTotals).map(([k, v]) => {
+      const detailParts = Object.entries(exTotals)
+        .sort(([a], [b]) => compareExerciseLabels(a, b))
+        .map(([k, v]) => {
         if (card.mode === 'muscle_vol' || card.mode === 'total_vol' || card.mode === 'ex_pullup_vol') {
           return `${k} ${kgToDisplay(v, unit)}`;
         }
@@ -542,7 +557,9 @@ window.GymCharts = (() => {
       });
     });
 
-    return Object.entries(map).map(([name, history]) => {
+    return Object.entries(map)
+      .sort(([a], [b]) => compareExerciseLabels(a, b))
+      .map(([name, history]) => {
       let bestSet = null;
       history.forEach((h) => {
         if (h.kind === 'weighted') {
@@ -893,5 +910,6 @@ window.GymCharts = (() => {
     renderMiniSparkChart,
     renderHeatmap,
     MUSCLE_COLORS,
+    compareExerciseLabels,
   };
 })();

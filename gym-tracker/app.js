@@ -1222,7 +1222,9 @@
       .map((sess) => {
         const blocks = [];
 
-        (sess.exercises || []).forEach((ex) => {
+        [...(sess.exercises || [])]
+          .sort((a, b) => C.compareExerciseLabels(`${a.name} (${a.variation || ''})`, `${b.name} (${b.variation || ''})`))
+          .forEach((ex) => {
           const vTxt = ex.variation ? ` (${ex.variation})` : '';
           const ph = ex.perHand ? ' (×2)' : '';
           const setLines = (ex.sets || [])
