@@ -841,9 +841,9 @@ window.GymCharts = (() => {
     const stdLeft = Math.round((100 / maxScale) * 100);
 
     const rows = [
-      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#1e3a5f' },
-      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#3b6496' },
-      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#7fa1c7' },
+      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#2b5ea7' },
+      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#5b8fd9' },
+      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#9cbbe8' },
     ];
 
     const wtCtrl = Math.round((res.stdWeight - Number(entry.weightKg)) * 10) / 10;

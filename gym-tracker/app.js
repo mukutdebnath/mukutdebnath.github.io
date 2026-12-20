@@ -311,13 +311,24 @@
     applyChrome();
     if (currentView === 'dashboard') renderDashboard();
     else if (currentView === 'log') renderLogView();
-    else if (currentView === 'body') renderBodyView();
     else if (currentView === 'history') renderHistory();
     else if (currentView === 'settings') renderSettings();
   }
 
   // ---- DASHBOARD ----
   function renderDashboard() {
+    document.querySelectorAll('#dashTabSwitch .unit-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.dtab === dashTab);
+    });
+    const isBody = dashTab === 'body';
+    document.getElementById('dashWorkoutsPanel')?.classList.toggle('hidden', isBody);
+    document.getElementById('dashBodyPanel')?.classList.toggle('hidden', !isBody);
+    document.getElementById('quickAddBodyBtn')?.classList.toggle('hidden', !isBody);
+    if (isBody) {
+      renderBodyView();
+      return;
+    }
+
     const sessions = state.sessions;
     const goal = state.settings.weeklyGoal || 5;
     const unit = state.settings.displayUnit || 'kg';

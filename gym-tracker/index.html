@@ -26,8 +26,7 @@
         </div>
 
         <nav class="top-nav desktop-nav" aria-label="Main navigation">
-          <button class="nav-pill active" data-view="dashboard">Workouts</button>
-          <button class="nav-pill" data-view="body">Body</button>
+          <button class="nav-pill active" data-view="dashboard">Dashboard</button>
           <button class="nav-pill" data-view="log">Log</button>
           <button class="nav-pill" data-view="history">History</button>
           <button class="nav-pill" data-view="settings">Settings</button>
@@ -44,8 +43,7 @@
       </div>
 
       <nav class="top-nav mobile-subnav" aria-label="Mobile navigation">
-        <button class="nav-pill active" data-view="dashboard">Workouts</button>
-        <button class="nav-pill" data-view="body">Body</button>
+        <button class="nav-pill active" data-view="dashboard">Dashboard</button>
         <button class="nav-pill" data-view="log">Log</button>
         <button class="nav-pill" data-view="history">History</button>
         <button class="nav-pill" data-view="settings">Settings</button>
@@ -53,48 +51,123 @@
     </header>
 
     <main class="main-wrap">
-      <!-- VIEW 1: DASHBOARD -->
+      <!-- VIEW 1: DASHBOARD (Muscle | Warmup & Core | Body) -->
       <section class="view active" id="view-dashboard">
-        <!-- Compact 1x4 KPI Strip -->
-        <div class="kpi-grid">
-          <div class="card kpi-card">
-            <span class="kpi-label">Days</span>
-            <strong class="kpi-value" id="kpiWeekSessions">0 / 5</strong>
+        <div class="card-head" style="margin-bottom:10px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div class="unit-switch" id="dashTabSwitch">
+            <button type="button" class="unit-btn active" data-dtab="muscle">Muscle</button>
+            <button type="button" class="unit-btn" data-dtab="warmup">Warmup &amp; Core</button>
+            <button type="button" class="unit-btn" data-dtab="body">Body</button>
           </div>
-          <div class="card kpi-card">
-            <span class="kpi-label">Volume</span>
-            <strong class="kpi-value" id="kpiWeekVolume" style="color:var(--chart-color);">0 kg</strong>
-            <span class="kpi-sub" id="kpiVolumeSub"></span>
-          </div>
-          <div class="card kpi-card">
-            <span class="kpi-label">Sets</span>
-            <strong class="kpi-value" id="kpiWeekSets" style="color:var(--chart-color);">0</strong>
-            <span class="kpi-sub" id="kpiSetsSub"></span>
-          </div>
-          <div class="card kpi-card">
-            <span class="kpi-label">Cardio</span>
-            <strong class="kpi-value" id="kpiWeekKcal" style="color:var(--chart-color);">0 kcal</strong>
-            <span class="kpi-sub" id="kpiKcalSub"></span>
-          </div>
+          <button type="button" class="btn btn-primary btn-sm hidden" id="quickAddBodyBtn">+ Log Body</button>
         </div>
 
-        <!-- 2-Tab (Muscle / Warmup & Core) 3×2 Comparison Grid -->
-        <div class="card card-compact">
-          <div class="card-head" style="margin-bottom:12px;justify-content:flex-end;">
-            <div class="unit-switch" id="dashTabSwitch">
-              <button type="button" class="unit-btn active" data-dtab="muscle">Muscle</button>
-              <button type="button" class="unit-btn" data-dtab="warmup">Warmup &amp; Core</button>
+        <!-- Workouts Panel (Muscle / Warmup & Core) -->
+        <div id="dashWorkoutsPanel">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Days</span>
+              <strong class="kpi-value" id="kpiWeekSessions">0 / 5</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Volume</span>
+              <strong class="kpi-value" id="kpiWeekVolume" style="color:var(--chart-color);">0 kg</strong>
+              <span class="kpi-sub" id="kpiVolumeSub"></span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Sets</span>
+              <strong class="kpi-value" id="kpiWeekSets" style="color:var(--chart-color);">0</strong>
+              <span class="kpi-sub" id="kpiSetsSub"></span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Cardio</span>
+              <strong class="kpi-value" id="kpiWeekKcal" style="color:var(--chart-color);">0 kcal</strong>
+              <span class="kpi-sub" id="kpiKcalSub"></span>
             </div>
           </div>
-          <div class="muscle-grid" id="muscleCardsGrid"></div>
+
+          <div class="card card-compact">
+            <div class="muscle-grid" id="muscleCardsGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>12-Week Consistency</h2>
+            </div>
+            <div id="heatmapArea"></div>
+          </div>
         </div>
 
-        <!-- 12-Week Consistency -->
-        <div class="card">
-          <div class="card-head">
-            <h2>12-Week Consistency</h2>
+        <!-- Body Composition Panel -->
+        <div id="dashBodyPanel" class="hidden">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Weight</span>
+              <strong class="kpi-value" id="bodyKpiWeight" style="color:var(--chart-color);">—</strong>
+              <span class="kpi-sub" id="bodyKpiWeightSub"></span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">BMI</span>
+              <strong class="kpi-value" id="bodyKpiBmi" style="color:var(--chart-color);">—</strong>
+              <span class="kpi-sub" id="bodyKpiBmiSub"></span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Body Fat</span>
+              <strong class="kpi-value" id="bodyKpiFatPct" style="color:var(--chart-color);">—</strong>
+              <span class="kpi-sub" id="bodyKpiFatMassSub"></span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Muscle</span>
+              <strong class="kpi-value" id="bodyKpiMuscle" style="color:var(--chart-color);">—</strong>
+              <span class="kpi-sub" id="bodyKpiMuscleSub"></span>
+            </div>
           </div>
-          <div id="heatmapArea"></div>
+
+          <div class="card card-compact" id="bodyShapeCard">
+            <div class="card-head" style="margin-bottom:10px;">
+              <h2>Muscle–Fat Balance</h2>
+              <span class="delta-badge delta-flat" id="bodyShapeBadge">—</span>
+            </div>
+            <div id="bodyShapeArea"></div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h2>Weight Trend</h2>
+                <span class="muted" id="bodyChartWeightUnit"></span>
+              </div>
+              <div class="chart-area" id="bodyChartWeight"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>BMI Trend</h2>
+                <span class="muted">kg/m²</span>
+              </div>
+              <div class="chart-area" id="bodyChartBmi"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Body Fat %</h2>
+                <span class="muted">%</span>
+              </div>
+              <div class="chart-area" id="bodyChartFatPct"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Muscle Mass</h2>
+                <span class="muted" id="bodyChartMuscleUnit"></span>
+              </div>
+              <div class="chart-area" id="bodyChartMuscle"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Check-in History</h2>
+            </div>
+            <div class="logs-list" id="bodyHistoryList"></div>
+          </div>
         </div>
       </section>
 
@@ -176,83 +249,6 @@
             <h2 id="loggedDateHeading">Logged Today</h2>
           </div>
           <div class="logs-list" id="loggedTodayList"></div>
-        </div>
-      </section>
-
-      <!-- VIEW: BODY COMPOSITION DASHBOARD -->
-      <section class="view" id="view-body">
-        <div class="hero-row">
-          <h1>Body</h1>
-          <button type="button" class="btn btn-primary btn-sm" id="quickAddBodyBtn">+ Log Body</button>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="card kpi-card">
-            <span class="kpi-label">Weight</span>
-            <strong class="kpi-value" id="bodyKpiWeight">—</strong>
-            <span class="kpi-sub" id="bodyKpiWeightSub"></span>
-          </div>
-          <div class="card kpi-card">
-            <span class="kpi-label">BMI</span>
-            <strong class="kpi-value accent-emerald" id="bodyKpiBmi">—</strong>
-            <span class="kpi-sub" id="bodyKpiBmiSub"></span>
-          </div>
-          <div class="card kpi-card">
-            <span class="kpi-label">Body Fat</span>
-            <strong class="kpi-value accent-cyan" id="bodyKpiFatPct">—</strong>
-            <span class="kpi-sub" id="bodyKpiFatMassSub"></span>
-          </div>
-          <div class="card kpi-card">
-            <span class="kpi-label">Muscle</span>
-            <strong class="kpi-value accent-violet" id="bodyKpiMuscle">—</strong>
-            <span class="kpi-sub" id="bodyKpiMuscleSub"></span>
-          </div>
-        </div>
-
-        <div class="card card-compact" id="bodyShapeCard">
-          <div class="card-head" style="margin-bottom:10px;">
-            <h2>Muscle–Fat Balance</h2>
-            <span class="delta-badge delta-flat" id="bodyShapeBadge">—</span>
-          </div>
-          <div id="bodyShapeArea"></div>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <div class="card-head">
-              <h2>Weight Trend</h2>
-              <span class="muted" id="bodyChartWeightUnit"></span>
-            </div>
-            <div class="chart-area" id="bodyChartWeight"></div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h2>BMI Trend</h2>
-              <span class="muted">kg/m²</span>
-            </div>
-            <div class="chart-area" id="bodyChartBmi"></div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h2>Body Fat %</h2>
-              <span class="muted">%</span>
-            </div>
-            <div class="chart-area" id="bodyChartFatPct"></div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h2>Muscle Mass</h2>
-              <span class="muted" id="bodyChartMuscleUnit"></span>
-            </div>
-            <div class="chart-area" id="bodyChartMuscle"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>Check-in History</h2>
-          </div>
-          <div class="logs-list" id="bodyHistoryList"></div>
         </div>
       </section>
 
