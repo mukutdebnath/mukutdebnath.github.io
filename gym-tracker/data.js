@@ -47,9 +47,11 @@ window.GymConfig = (() => {
     { name: 'Preacher Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['EZ Bar', 'Machine', 'Dumbbell'], formNotes: ['Armpits snug on pad, elbows stay planted', 'Lower to ~90% straight (never snap bottom)'] },
 
     // Legs & Shoulders
+    { name: 'Leg Press', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 10, defaultWeightKg: 32, formNotes: ['Feet shoulder-width, flat on sled', 'Lower with control; never lock knees at top'] },
     { name: 'Dumbbell Squats', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, singleWeight: true, formNotes: ['Hold 1 DB tight to chest, toes out ~15–20°', 'Sit hips back & down, knees over toes'] },
     { name: 'Leg Curl', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25, formNotes: ['Keep hips pressed flat into pad', 'Squeeze hamstrings 1s, 2–3s slow return'] },
     { name: 'Leg Extension', category: 'weight', muscle: 'Legs', kind: 'weighted', defaultReps: 12, defaultWeightKg: 25, formNotes: ['Pad just above ankles, back flat on seat', 'Pause 1s at full extension, lower slowly'] },
+    { name: 'Calf Raise', category: 'weight', muscle: 'Legs', kind: 'bodyweight', defaultReps: 12, variations: ['Standing', 'Machine', 'Dumbbell'], formNotes: ['Full stretch down, press high onto big toes', 'Pause 1s at top, slow controlled lower'] },
     { name: 'Shoulder Press', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, variations: ['Dumbbell', 'Machine', 'Barbell'], formNotes: ['Ribs down (no lower-back arching)', 'Press smoothly, lower to ear/chin level'] },
     { name: 'Front Raise', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'], formNotes: ['Stand tall — zero hip swing', 'Raise to eye height, lower 2–3s slowly'] },
     { name: 'Lateral Raise', category: 'weight', muscle: 'Shoulders', kind: 'weighted', defaultReps: 12, defaultWeightKg: 5, variations: ['Dumbbell', 'Cable'], formNotes: ['Slight forward lean, raise slightly in front', 'Lead with elbows to shoulder height'] },
