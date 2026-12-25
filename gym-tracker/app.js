@@ -1247,7 +1247,7 @@
                 if (c.calories) p.push(`${c.calories} kcal`);
                 if (c.minutes) p.push(`${c.minutes}m`);
                 if (c.distance) p.push(`${c.distance}km`);
-                return `<div class="detail-set-row">${c.date}: ${p.join(' • ')}</div>`;
+                return `<div class="detail-date-col detail-cardio-row"><span class="detail-col-date">${c.date.slice(5)}</span><span class="detail-set-row">${p.join(' • ')}</span></div>`;
               })
               .join('');
             return `
@@ -1257,7 +1257,7 @@
                   ${badgeHtml}
                 </div>
                 <div class="detail-pr-line">${Math.round(item.totalKcal)} kcal this wk</div>
-                <div class="detail-set-list">${rows}</div>
+                <div class="detail-dates-grid detail-dates-cardio">${rows}</div>
               </div>`;
           }
 
@@ -1293,14 +1293,14 @@
             subLine = `${item.totalReps} ${u} this wk`;
           }
 
-          const sessRows = item.sessions
+          const sessCols = item.sessions
             .map((sess) => {
               const ph = sess.perHand ? ' (×2)' : '';
-              const txt =
+              const setItems =
                 item.kind === 'bodyweight'
-                  ? sess.sets.map((s) => (item.baseName === 'Plank' ? `${s.reps}s` : `×${s.reps}`)).join(', ')
-                  : sess.sets.map((s) => `${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}`).join(', ');
-              return `<div class="detail-set-row">${sess.date.slice(5)}: ${txt}</div>`;
+                  ? sess.sets.map((s) => `<div class="detail-set-row">${item.baseName === 'Plank' ? `${s.reps}s` : `×${s.reps}`}</div>`).join('')
+                  : sess.sets.map((s) => `<div class="detail-set-row">${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}</div>`).join('');
+              return `<div class="detail-date-col"><div class="detail-col-date">${sess.date.slice(5)}</div>${setItems}</div>`;
             })
             .join('');
 
@@ -1311,7 +1311,7 @@
                 ${badgeHtml}
               </div>
               <div class="detail-pr-line">${subLine}</div>
-              <div class="detail-set-list">${sessRows}</div>
+              <div class="detail-dates-grid">${sessCols}</div>
             </div>`;
         })
         .join('');
