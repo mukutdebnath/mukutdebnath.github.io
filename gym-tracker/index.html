@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
   <div class="app-shell">
@@ -71,24 +71,22 @@
             </div>
             <div class="card kpi-card">
               <span class="kpi-label">Volume</span>
-              <strong class="kpi-value" id="kpiWeekVolume" style="color:var(--chart-color);">0 kg</strong>
+              <strong class="kpi-value" id="kpiWeekVolume">0 kg</strong>
               <span class="kpi-sub" id="kpiVolumeSub"></span>
             </div>
             <div class="card kpi-card">
               <span class="kpi-label">Sets</span>
-              <strong class="kpi-value" id="kpiWeekSets" style="color:var(--chart-color);">0</strong>
+              <strong class="kpi-value" id="kpiWeekSets">0</strong>
               <span class="kpi-sub" id="kpiSetsSub"></span>
             </div>
             <div class="card kpi-card">
               <span class="kpi-label">Cardio</span>
-              <strong class="kpi-value" id="kpiWeekKcal" style="color:var(--chart-color);">0 kcal</strong>
+              <strong class="kpi-value" id="kpiWeekKcal">0 kcal</strong>
               <span class="kpi-sub" id="kpiKcalSub"></span>
             </div>
           </div>
 
-          <div class="card card-compact">
-            <div class="muscle-grid" id="muscleCardsGrid"></div>
-          </div>
+          <div class="muscle-grid muscle-grid-bare" id="muscleCardsGrid"></div>
 
           <div class="card">
             <div class="card-head">
@@ -103,22 +101,22 @@
           <div class="kpi-grid">
             <div class="card kpi-card">
               <span class="kpi-label">Weight</span>
-              <strong class="kpi-value" id="bodyKpiWeight" style="color:var(--chart-color);">—</strong>
+              <strong class="kpi-value" id="bodyKpiWeight">—</strong>
               <span class="kpi-sub" id="bodyKpiWeightSub"></span>
             </div>
             <div class="card kpi-card">
               <span class="kpi-label">BMI</span>
-              <strong class="kpi-value" id="bodyKpiBmi" style="color:var(--chart-color);">—</strong>
+              <strong class="kpi-value" id="bodyKpiBmi">—</strong>
               <span class="kpi-sub" id="bodyKpiBmiSub"></span>
             </div>
             <div class="card kpi-card">
               <span class="kpi-label">Body Fat</span>
-              <strong class="kpi-value" id="bodyKpiFatPct" style="color:var(--chart-color);">—</strong>
+              <strong class="kpi-value" id="bodyKpiFatPct">—</strong>
               <span class="kpi-sub" id="bodyKpiFatMassSub"></span>
             </div>
             <div class="card kpi-card">
               <span class="kpi-label">Muscle</span>
-              <strong class="kpi-value" id="bodyKpiMuscle" style="color:var(--chart-color);">—</strong>
+              <strong class="kpi-value" id="bodyKpiMuscle">—</strong>
               <span class="kpi-sub" id="bodyKpiMuscleSub"></span>
             </div>
           </div>
@@ -435,8 +433,8 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <script defer src="data.js?v=31"></script>
-  <script defer src="charts.js?v=31"></script>
-  <script defer src="app.js?v=30"></script>
+  <script defer src="data.js?v=32"></script>
+  <script defer src="charts.js?v=32"></script>
+  <script defer src="app.js?v=32"></script>
 </body>
 </html>

@@ -445,7 +445,7 @@
         const trend4 = C.getCardWeeklyTrend(sessions, m.id, unit, bwKg, bwLogs).points.slice(-4);
         const sparkHtml = C.renderMiniSparkChart(trend4, m.color);
         return `
-          <button type="button" class="muscle-card" style="border-top-color:${m.color}" data-open-muscle="${m.id}">
+          <button type="button" class="muscle-card" data-open-muscle="${m.id}">
             <div class="muscle-card-top">
               <span class="muscle-name">${m.label}</span>
               <span class="delta-badge ${m.deltaClass}">${m.deltaLabel}</span>
@@ -1262,8 +1262,11 @@
               : '';
           return `
             <div class="detail-ex-card">
-              <div><strong>${escapeHtml(item.name)}${prHtml}</strong><div class="ex-tile-last">${l.date} • [${setsTxt}]</div></div>
-              ${badgeHtml}
+              <div class="detail-ex-head">
+                <strong>${escapeHtml(item.name)}${prHtml}</strong>
+                ${badgeHtml}
+              </div>
+              <div class="ex-tile-last">${l.date} • [${setsTxt}]</div>
             </div>`;
         })
         .join('');

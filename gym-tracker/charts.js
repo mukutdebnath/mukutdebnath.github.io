@@ -679,8 +679,16 @@ window.GymCharts = (() => {
     }
 
     coords.forEach((c, idx) => {
-      svg += `<circle class="chart-dot" style="stroke:${lineColor};fill:var(--surface);" cx="${c.x}" cy="${c.y}" r="4.2"></circle>`;
-      svg += `<circle class="chart-hit" data-pt-idx="${idx}" cx="${c.x}" cy="${c.y}" r="14" fill="transparent"></circle>`;
+      svg += `<circle class="chart-dot" style="stroke:${lineColor};fill:var(--surface);" cx="${c.x}" cy="${c.y}" r="4.5"></circle>`;
+      if (c.value > 0) {
+        const shortLbl = isBodyScale
+          ? String(Math.round(c.value * 10) / 10)
+          : c.value >= 1000
+            ? `${(c.value / 1000).toFixed(1)}k`
+            : `${Math.round(c.value)}`;
+        svg += `<text class="chart-pt-lbl" x="${c.x}" y="${Math.max(12, c.y - 9)}" text-anchor="middle">${shortLbl}</text>`;
+      }
+      svg += `<circle class="chart-hit" data-pt-idx="${idx}" cx="${c.x}" cy="${c.y}" r="16" fill="transparent"></circle>`;
       svg += `<text class="axis-txt" x="${c.x}" y="${H - 8}" text-anchor="middle">${c.date}</text>`;
     });
 
@@ -763,10 +771,10 @@ window.GymCharts = (() => {
   function renderMiniSparkChart(points, color = '#059669') {
     // Expects last 4 weekly points: [{ date, value, tip }]
     const W = 200;
-    const H = 64;
-    const padX = 18;
-    const padTop = 18;
-    const padBot = 16;
+    const H = 76;
+    const padX = 20;
+    const padTop = 22;
+    const padBot = 19;
     const cw = W - padX * 2;
     const ch = H - padTop - padBot;
 
@@ -777,7 +785,7 @@ window.GymCharts = (() => {
       const v = Number(p.value) || 0;
       const x = points.length === 1 ? W / 2 : padX + (i / (points.length - 1)) * cw;
       const y = v === 0 ? padTop + ch : padTop + ch - (v / maxV) * ch;
-      const shortVal = v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${v}`;
+      const shortVal = v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v)}`;
       return { ...p, v, x, y, shortVal };
     });
 
@@ -873,9 +881,9 @@ window.GymCharts = (() => {
     const stdLeft = Math.round((100 / maxScale) * 100);
 
     const rows = [
-      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#2b5ea7' },
-      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#5b8fd9' },
-      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#9cbbe8' },
+      { name: 'Weight', val: `${kgToDisplay(entry.weightKg, unit)} ${unit}`, pct: res.wPct, color: '#475569' },
+      { name: 'Muscle', val: `${kgToDisplay(entry.muscleMassKg, unit)} ${unit}`, pct: res.mPct, color: '#64748b' },
+      { name: 'Fat Mass', val: `${kgToDisplay(entry.fatMassKg, unit)} ${unit}`, pct: res.fPct, color: '#94a3b8' },
     ];
 
     const wtCtrl = Math.round((res.stdWeight - Number(entry.weightKg)) * 10) / 10;

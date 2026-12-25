@@ -17,9 +17,9 @@
   --violet-soft: rgba(124, 58, 237, 0.12);
   --amber: #d97706;
   --amber-soft: rgba(217, 119, 6, 0.13);
-  --rose: #e11d48;
-  --rose-soft: rgba(225, 29, 72, 0.12);
-  --chart-color: #2b5ea7;
+  --rose: #b84a5b;
+  --rose-soft: rgba(184, 74, 91, 0.10);
+  --chart-color: #334155;
 
   --radius: 14px;
   --radius-sm: 10px;
@@ -44,7 +44,9 @@
   --cyan-soft: rgba(6, 182, 212, 0.14);
   --violet: #8b5cf6;
   --violet-soft: rgba(139, 92, 246, 0.15);
-  --chart-color: #6fa8f5;
+  --rose: #c98a94;
+  --rose-soft: rgba(201, 138, 148, 0.12);
+  --chart-color: #94a3b8;
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.15);
   --rose: #f43f5e;
@@ -314,12 +316,12 @@ h2 { font-size: 1.02rem; font-weight: 700; }
 }
 
 .muscle-card {
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--emerald);
-  border-radius: var(--radius-sm);
-  padding: 12px 13px 9px;
+  border-radius: var(--radius);
+  padding: 13px 14px 10px;
   cursor: pointer;
+  box-shadow: var(--card-shadow);
   transition: transform 0.14s, border-color 0.14s;
   display: flex;
   flex-direction: column;
@@ -366,13 +368,13 @@ h2 { font-size: 1.02rem; font-weight: 700; }
 .mini-val-txt {
   fill: var(--text);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 .mini-wk-txt {
   fill: var(--dim);
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 11px;
 }
 
 .kpi-value,
@@ -408,23 +410,23 @@ input[type="date"],
 .empty-msg { color: var(--muted); font-size: 0.88rem; text-align: center; padding: 24px 12px; }
 .svg-chart { width: 100%; height: auto; display: block; overflow: visible; }
 .grid-line { stroke: var(--border); stroke-dasharray: 3 3; }
-.axis-txt { fill: var(--muted); font-size: 11px; }
+.axis-txt { fill: var(--muted); font-size: 13px; }
+.chart-pt-lbl { fill: var(--text); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; }
 .chart-line { fill: none; stroke: var(--chart-color); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .chart-dot { fill: var(--surface); stroke: var(--chart-color); stroke-width: 2.5; cursor: pointer; }
 
 /* Heatmap */
 .heatmap-grid {
   display: grid;
-  grid-template-columns: 26px repeat(12, 1fr);
-  gap: 4px;
+  grid-template-columns: 22px repeat(12, minmax(0, 34px));
+  gap: 5px;
   align-items: center;
 }
-.heat-lbl { font-size: 0.68rem; color: var(--dim); text-align: right; padding-right: 4px; }
+.heat-lbl { font-size: 0.7rem; color: var(--dim); text-align: right; padding-right: 4px; }
 .heat-cell {
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 22px;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface-2);
   border: 1px solid var(--border);
 }
@@ -1188,4 +1190,46 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
   background: var(--chart-color);
   border-color: var(--chart-color);
   color: #fff;
+}
+
+/* Clean flat list inside Muscle Detail Modal (no nested boxes) */
+#muscleDetailExercises {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2px 14px;
+  gap: 0;
+}
+#muscleDetailExercises .detail-ex-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+#muscleDetailExercises .detail-ex-card:last-child {
+  border-bottom: none;
+}
+.detail-ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.detail-ex-head strong {
+  min-width: 0;
+}
+.muscle-grid-bare {
+  margin-bottom: 14px;
+}
+/* Mobile heatmap stretches evenly */
+@media (max-width: 640px) {
+  .heatmap-grid {
+    grid-template-columns: 18px repeat(12, 1fr);
+    gap: 3px;
+  }
 }
