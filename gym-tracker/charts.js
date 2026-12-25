@@ -624,11 +624,12 @@ window.GymCharts = (() => {
 
     const W = 540;
     const H = 195;
-    const padL = 48;
-    const padR = 18;
-    const padT = 18;
-    const padB = 28;
-    const cw = W - padL - padR;
+    const padL = 50;
+    const padR = 22;
+    const innerPad = 18;
+    const padT = 22;
+    const padB = 30;
+    const cw = W - padL - padR - innerPad * 2;
     const ch = H - padT - padB;
 
     const vals = points.map((p) => p.value);
@@ -645,7 +646,7 @@ window.GymCharts = (() => {
 
     const coords = points.map((p, i) => ({
       ...p,
-      x: points.length === 1 ? padL + cw / 2 : padL + (i / (points.length - 1)) * cw,
+      x: points.length === 1 ? padL + innerPad + cw / 2 : padL + innerPad + (i / (points.length - 1)) * cw,
       y: padT + ch - ((p.value - minV) / span) * ch,
     }));
 
@@ -911,10 +912,10 @@ window.GymCharts = (() => {
           .join('')}
         <div style="position:absolute;bottom:0;left:calc(72px + 10px + (100% - 72px - 96px - 20px) * ${stdLeft / 100});transform:translateX(-50%);font-size:0.68rem;color:var(--muted);font-family:'JetBrains Mono',monospace;">100% std</div>
       </div>
-      <div class="control-pills">
-        <span class="control-pill">Target Wt: <strong>${kgToDisplay(res.stdWeight, unit)} ${unit}</strong> (${fmtDelta(wtCtrl)})</span>
-        <span class="control-pill">Fat Control: <strong>${fmtDelta(fatCtrl)}</strong></span>
-        <span class="control-pill">Lean Control: <strong>${fmtDelta(leanCtrl)}</strong></span>
+      <div class="control-list">
+        <div class="control-row"><span>Target Weight</span><strong>${kgToDisplay(res.stdWeight, unit)} ${unit} <span style="color:var(--muted);font-weight:500;">(${fmtDelta(wtCtrl)})</span></strong></div>
+        <div class="control-row"><span>Fat Control</span><strong>${fmtDelta(fatCtrl)}</strong></div>
+        <div class="control-row"><span>Lean Control</span><strong>${fmtDelta(leanCtrl)}</strong></div>
       </div>`;
   }
 
@@ -928,10 +929,11 @@ window.GymCharts = (() => {
     const W = 540;
     const H = 215;
     const padL = 48;
-    const padR = 20;
-    const padT = 22;
+    const padR = 22;
+    const innerPad = 24;
+    const padT = 24;
     const padB = 30;
-    const cw = W - padL - padR;
+    const cw = W - padL - padR - innerPad * 2;
     const ch = H - padT - padB;
 
     let minV = Math.min(...validVals);
@@ -941,7 +943,7 @@ window.GymCharts = (() => {
     maxV = Math.ceil(maxV + pad);
     const span = Math.max(1, maxV - minV);
 
-    const xAt = (i) => (dates.length === 1 ? padL + cw / 2 : padL + (i / (dates.length - 1)) * cw);
+    const xAt = (i) => (dates.length === 1 ? padL + innerPad + cw / 2 : padL + innerPad + (i / (dates.length - 1)) * cw);
     const yAt = (v) => padT + ch - ((v - minV) / span) * ch;
 
     let svg = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}">`;

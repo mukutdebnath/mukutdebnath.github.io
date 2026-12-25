@@ -1239,10 +1239,10 @@
 
           const l = item.latest;
           const p = item.previous;
-          const setsTxt =
+          const setListHtml =
             item.kind === 'bodyweight'
-              ? l.sets.map((s) => s.reps).join(', ')
-              : l.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, unit)}${unit}`).join(', ');
+              ? l.sets.map((s, i) => `<div class="detail-set-row">Set ${i + 1}: ${item.name === 'Plank' ? `${s.reps}s` : `×${s.reps}`}</div>`).join('')
+              : l.sets.map((s, i) => `<div class="detail-set-row">Set ${i + 1}: ${C.kgToDisplay(s.weightKg, unit)}${unit} ×${s.reps}</div>`).join('');
           let badgeHtml = '';
           if (p) {
             if (item.kind === 'assisted' && l.minAssistKg !== null && p.minAssistKg !== null) {
@@ -1257,17 +1257,18 @@
               badgeHtml = `<span class="delta-badge ${diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat'}">${diff >= 0 ? '+' : ''}${diff} reps</span>`;
             }
           }
-          const prHtml =
+          const prLineHtml =
             item.bestSet && item.kind === 'weighted'
-              ? `<span class="pr-badge">PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps}</span>`
-              : '';
+              ? `<div class="detail-pr-line">PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps} • ${l.date}</div>`
+              : `<div class="detail-pr-line">${l.date}</div>`;
           return `
             <div class="detail-ex-card">
               <div class="detail-ex-head">
-                <strong>${escapeHtml(item.name)}${prHtml}</strong>
+                <strong>${escapeHtml(item.name)}</strong>
                 ${badgeHtml}
               </div>
-              <div class="ex-tile-last">${l.date} • [${setsTxt}]</div>
+              ${prLineHtml}
+              <div class="detail-set-list">${setListHtml}</div>
             </div>`;
         })
         .join('');
@@ -1510,16 +1511,26 @@
         'No check-ins yet.'
       );
     } else if (bodyChartMode === 'fat') {
-      if (titleEl) titleEl.textContent = 'Body Fat %';
-      const fatPts = sorted
-        .map((b) => ({ date: fmtDate(b.date), value: C.calcBodyFatPct(b.fatMassKg, b.weightKg) }))
-        .filter((p) => p.value !== null)
-        .map((p) => ({ ...p, tip: `${p.value}%` }));
-      C.renderLineChart(chartEl, fatPts, 'var(--chart-color)', 'Log Fat Mass to track.', {
-        tightScale: true,
-        targetVal: 15,
-        targetLabel: 'Target 15%',
-      });
+      if (titleEl) titleEl.textContent = 'Muscle & Fat %';
+      C.renderMultiLineChart(
+        chartEl,
+        [
+          {
+            name: 'Muscle',
+            color: '#059669',
+            values: sorted.map((b) => (Number(b.muscleMassKg) > 0 ? Math.round((Number(b.muscleMassKg) / Number(b.weightKg)) * 1000) / 10 : null)),
+          },
+          {
+            name: 'Body Fat',
+            color: 'var(--chart-color)',
+            dashed: true,
+            values: sorted.map((b) => C.calcBodyFatPct(b.fatMassKg, b.weightKg)),
+          },
+        ],
+        dates,
+        '%',
+        'Log Muscle & Fat Mass to track.'
+      );
     } else {
       if (titleEl) titleEl.textContent = 'BMI';
       const bmiPts = sorted
