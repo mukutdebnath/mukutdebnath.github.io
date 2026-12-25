@@ -411,7 +411,7 @@ input[type="date"],
 .svg-chart { width: 100%; height: auto; display: block; overflow: visible; }
 .grid-line { stroke: var(--border); stroke-dasharray: 3 3; }
 .axis-txt { fill: var(--muted); font-size: 13px; }
-.chart-pt-lbl { fill: var(--text); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; }
+.chart-pt-lbl { fill: var(--text); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
 .chart-line { fill: none; stroke: var(--chart-color); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .chart-dot { fill: var(--surface); stroke: var(--chart-color); stroke-width: 2.5; cursor: pointer; }
 
@@ -1426,4 +1426,16 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
   .detail-dates-grid.detail-dates-cardio {
     grid-template-columns: 1fr;
   }
+}
+
+/* Aligned 4-col Cardio table inside Muscle Detail modal (zero awkward middle gap) */
+.detail-cardio-tbl {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px 64px;
+  align-items: baseline;
+  gap: 8px;
+}
+.detail-c-num {
+  text-align: right;
+  color: var(--muted);
 }

@@ -1243,11 +1243,10 @@
             const rows = item.entries
               .sort((a, b) => b.date.localeCompare(a.date))
               .map((c) => {
-                const p = [];
-                if (c.calories) p.push(`${c.calories} kcal`);
-                if (c.minutes) p.push(`${c.minutes}m`);
-                if (c.distance) p.push(`${c.distance}km`);
-                return `<div class="detail-date-col detail-cardio-row"><span class="detail-col-date">${c.date.slice(5)}</span><span class="detail-set-row">${p.join(' • ')}</span></div>`;
+                const kcalTxt = c.calories ? `${c.calories} kcal` : '—';
+                const minTxt = c.minutes ? `${c.minutes}m` : '—';
+                const distTxt = c.distance ? `${c.distance}km` : '—';
+                return `<div class="detail-cardio-tbl"><span class="detail-col-date">${c.date.slice(5)}</span><span class="detail-set-row">${kcalTxt}</span><span class="detail-set-row detail-c-num">${minTxt}</span><span class="detail-set-row detail-c-num">${distTxt}</span></div>`;
               })
               .join('');
             return `

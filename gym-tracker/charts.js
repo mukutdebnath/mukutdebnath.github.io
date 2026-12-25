@@ -690,6 +690,7 @@ window.GymCharts = (() => {
         ? opts.selectedIdx
         : coords.length - 1;
 
+    const colW = coords.length > 1 ? cw / (coords.length - 1) : cw;
     coords.forEach((c, idx) => {
       const isActive = idx === activeIdx;
       svg += `<circle class="chart-dot" data-dot-idx="${idx}" style="stroke:${lineColor};fill:${isActive ? lineColor : 'var(--surface)'};" cx="${c.x}" cy="${c.y}" r="${isActive ? 5.6 : 4.2}"></circle>`;
@@ -701,8 +702,8 @@ window.GymCharts = (() => {
             : `${Math.round(c.value)}`;
         svg += `<text class="chart-pt-lbl" x="${c.x}" y="${Math.max(12, c.y - 10)}" text-anchor="middle">${shortLbl}</text>`;
       }
-      svg += `<circle class="chart-hit" data-pt-idx="${idx}" cx="${c.x}" cy="${c.y}" r="16" fill="transparent"></circle>`;
       svg += `<text class="axis-txt" x="${c.x}" y="${H - 8}" text-anchor="middle" style="${isActive ? 'fill:var(--text);font-weight:700;' : ''}">${c.date}</text>`;
+      svg += `<rect class="chart-hit" data-pt-idx="${idx}" x="${c.x - colW / 2}" y="0" width="${colW}" height="${H}" fill="transparent"></rect>`;
     });
 
     svg += '</svg>';
@@ -728,17 +729,16 @@ window.GymCharts = (() => {
     if (bar) {
       container.querySelectorAll('.chart-hit').forEach((hit) => {
         const idx = Number(hit.dataset.ptIdx);
-        const show = () => {
+        const activate = () => {
           const pt = coords[idx];
-          if (pt) bar.innerHTML = fmtReadout(pt);
-        };
-        hit.addEventListener('mouseenter', show);
-        hit.addEventListener('click', () => {
-          show();
+          if (!pt) return;
           if (typeof opts?.onSelectPoint === 'function') {
-            opts.onSelectPoint(coords[idx], idx);
+            opts.onSelectPoint(pt, idx);
+          } else {
+            bar.innerHTML = fmtReadout(pt);
           }
-        });
+        };
+        hit.addEventListener('click', activate);
       });
     }
   }
