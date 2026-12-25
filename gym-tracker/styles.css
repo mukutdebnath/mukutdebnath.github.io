@@ -1233,3 +1233,111 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
     gap: 3px;
   }
 }
+
+/* Hairline Unified Grids (replaces 11 floating rounded rectangles with 2 clean surfaces) */
+.kpi-grid {
+  gap: 0 !important;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 14px;
+}
+.kpi-grid .kpi-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--border) !important;
+}
+.kpi-grid .kpi-card:last-child {
+  border-right: none !important;
+}
+
+.muscle-grid-bare {
+  gap: 0 !important;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 14px;
+}
+.muscle-grid-bare .muscle-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.muscle-grid-bare .muscle-card:hover {
+  transform: none;
+  background: var(--surface-2) !important;
+}
+/* 3 cols desktop: remove right border on 3,6 and bottom border on 4,5,6 */
+@media (min-width: 641px) {
+  .muscle-grid-bare .muscle-card:nth-child(3n) { border-right: none !important; }
+  .muscle-grid-bare .muscle-card:nth-child(n+4) { border-bottom: none !important; }
+}
+/* 2 cols mobile: remove right border on even and bottom border on last 2 */
+@media (max-width: 640px) {
+  .muscle-grid-bare .muscle-card:nth-child(2n) { border-right: none !important; }
+  .muscle-grid-bare .muscle-card:nth-child(n+5) { border-bottom: none !important; }
+}
+
+/* Compact flat Body Check-in History list */
+#bodyHistoryList {
+  gap: 0;
+}
+#bodyHistoryList .detail-ex-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+#bodyHistoryList .detail-ex-card:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+.body-hist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.body-hist-date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.body-hist-vals {
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+.body-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.body-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}

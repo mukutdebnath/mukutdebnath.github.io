@@ -918,6 +918,65 @@ window.GymCharts = (() => {
       </div>`;
   }
 
+  function renderMultiLineChart(container, seriesList, dates, unitLabel = '', emptyText = 'No data yet.') {
+    const validVals = seriesList.flatMap((s) => s.values.filter((v) => v !== null && Number.isFinite(v)));
+    if (!dates.length || !validVals.length) {
+      container.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
+      return;
+    }
+
+    const W = 540;
+    const H = 215;
+    const padL = 48;
+    const padR = 20;
+    const padT = 22;
+    const padB = 30;
+    const cw = W - padL - padR;
+    const ch = H - padT - padB;
+
+    let minV = Math.min(...validVals);
+    let maxV = Math.max(...validVals);
+    const pad = Math.max(2, (maxV - minV) * 0.14);
+    minV = Math.max(0, Math.floor(minV - pad));
+    maxV = Math.ceil(maxV + pad);
+    const span = Math.max(1, maxV - minV);
+
+    const xAt = (i) => (dates.length === 1 ? padL + cw / 2 : padL + (i / (dates.length - 1)) * cw);
+    const yAt = (v) => padT + ch - ((v - minV) / span) * ch;
+
+    let svg = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}">`;
+    for (let g = 0; g <= 3; g++) {
+      const y = padT + (ch / 3) * g;
+      const vRaw = Math.round(maxV - (span / 3) * g);
+      svg += `<line class="grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" />`;
+      svg += `<text class="axis-txt" x="${padL - 8}" y="${y + 4}" text-anchor="end">${vRaw}</text>`;
+    }
+
+    seriesList.forEach((s) => {
+      const pts = [];
+      s.values.forEach((v, i) => {
+        if (v !== null && Number.isFinite(v)) pts.push({ x: xAt(i), y: yAt(v), v, date: dates[i] });
+      });
+      if (pts.length > 1) {
+        svg += `<polyline points="${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ${s.dashed ? 'stroke-dasharray="5 4"' : ''} />`;
+      }
+      pts.forEach((p) => {
+        svg += `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="var(--surface)" stroke="${s.color}" stroke-width="2.3"></circle>`;
+        svg += `<text class="chart-pt-lbl" x="${p.x}" y="${Math.max(13, p.y - 9)}" text-anchor="middle">${Math.round(p.v * 10) / 10}</text>`;
+      });
+    });
+
+    dates.forEach((d, i) => {
+      svg += `<text class="axis-txt" x="${xAt(i)}" y="${H - 8}" text-anchor="middle">${d}</text>`;
+    });
+    svg += '</svg>';
+
+    const legend = `<div class="body-legend">${seriesList
+      .map((s) => `<span><i class="legend-dot" style="background:${s.color};"></i>${s.name} (${unitLabel})</span>`)
+      .join('')}</div>`;
+    container.innerHTML = svg + legend;
+  }
+
   return {
     kgToDisplay,
     displayToKg,
@@ -947,6 +1006,7 @@ window.GymCharts = (() => {
     getCardExerciseBreakdown,
     getMuscleDaysSinceLast,
     renderLineChart,
+    renderMultiLineChart,
     renderMiniSparkChart,
     renderHeatmap,
     MUSCLE_COLORS,

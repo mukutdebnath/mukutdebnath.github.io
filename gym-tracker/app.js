@@ -20,6 +20,7 @@
   let selectedLogDate = C.toISO(new Date());
   let activeLogChips = new Set();
   let logSpecialMode = ''; // '' | 'body' | 'note'
+  let bodyChartMode = 'comp'; // 'comp' | 'fat' | 'bmi'
   let bodyLogUnit = 'kg';
 
   function getScheduleForDate(dateStr) {
@@ -1432,8 +1433,9 @@
     const latest = sorted.length ? sorted[sorted.length - 1] : null;
     const prev = sorted.length > 1 ? sorted[sorted.length - 2] : null;
 
-    document.getElementById('bodyChartWeightUnit').textContent = unit;
-    document.getElementById('bodyChartMuscleUnit').textContent = unit;
+    document.querySelectorAll('#bodyChartSwitch .unit-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.bc === bodyChartMode);
+    });
 
     if (!latest) {
       document.getElementById('bodyKpiWeight').textContent = '—';
@@ -1490,51 +1492,46 @@
       return p.length === 3 ? `${Number(p[2])}/${Number(p[1])}` : d;
     };
 
-    const weightPts = sorted.map((b) => ({
-      date: fmtDate(b.date),
-      value: C.kgToDisplay(b.weightKg, unit),
-      tip: `${C.kgToDisplay(b.weightKg, unit)} ${unit}`,
-    }));
-    const bmiPts = sorted
-      .map((b) => ({ date: fmtDate(b.date), value: C.calcBmi(b.weightKg, heightCm) }))
-      .filter((p) => p.value !== null)
-      .map((p) => ({ ...p, tip: `${p.value}` }));
-    const fatPts = sorted
-      .map((b) => ({ date: fmtDate(b.date), value: C.calcBodyFatPct(b.fatMassKg, b.weightKg) }))
-      .filter((p) => p.value !== null)
-      .map((p) => ({ ...p, tip: `${p.value}%` }));
-    const musclePts = sorted
-      .filter((b) => Number(b.muscleMassKg) > 0)
-      .map((b) => ({
-        date: fmtDate(b.date),
-        value: C.kgToDisplay(b.muscleMassKg, unit),
-        tip: `${C.kgToDisplay(b.muscleMassKg, unit)} ${unit}`,
-      }));
+    const dates = sorted.map((b) => fmtDate(b.date));
+    const chartEl = document.getElementById('bodyCombinedChart');
+    const titleEl = document.getElementById('bodyCombinedTitle');
 
-    const hm = heightCm > 0 ? heightCm / 100 : 0;
-    const stdWtKg = hm > 0 ? 22 * hm * hm : null;
-    const stdMuscleKg = stdWtKg !== null ? stdWtKg * 0.44 : null;
-
-    C.renderLineChart(document.getElementById('bodyChartWeight'), weightPts, 'var(--chart-color, #1e3a5f)', 'No weigh-ins yet.', {
-      tightScale: true,
-      targetVal: stdWtKg !== null ? C.kgToDisplay(stdWtKg, unit) : null,
-      targetLabel: stdWtKg !== null ? `Target ${C.kgToDisplay(stdWtKg, unit)} ${unit}` : '',
-    });
-    C.renderLineChart(document.getElementById('bodyChartBmi'), bmiPts, 'var(--chart-color, #1e3a5f)', 'Set height in Settings.', {
-      tightScale: true,
-      targetVal: 22.0,
-      targetLabel: 'Ideal 22.0',
-    });
-    C.renderLineChart(document.getElementById('bodyChartFatPct'), fatPts, 'var(--chart-color, #1e3a5f)', 'Log Fat Mass to track.', {
-      tightScale: true,
-      targetVal: 15,
-      targetLabel: 'Target 15%',
-    });
-    C.renderLineChart(document.getElementById('bodyChartMuscle'), musclePts, 'var(--chart-color, #1e3a5f)', 'Log Muscle Mass to track.', {
-      tightScale: true,
-      targetVal: stdMuscleKg !== null ? C.kgToDisplay(stdMuscleKg, unit) : null,
-      targetLabel: stdMuscleKg !== null ? `Std ${C.kgToDisplay(stdMuscleKg, unit)} ${unit}` : '',
-    });
+    if (bodyChartMode === 'comp') {
+      if (titleEl) titleEl.textContent = `Composition (${unit})`;
+      C.renderMultiLineChart(
+        chartEl,
+        [
+          { name: 'Weight', color: 'var(--chart-color)', values: sorted.map((b) => C.kgToDisplay(b.weightKg, unit)) },
+          { name: 'Muscle', color: '#059669', values: sorted.map((b) => (Number(b.muscleMassKg) > 0 ? C.kgToDisplay(b.muscleMassKg, unit) : null)) },
+          { name: 'Fat Mass', color: '#94a3b8', dashed: true, values: sorted.map((b) => (Number(b.fatMassKg) > 0 ? C.kgToDisplay(b.fatMassKg, unit) : null)) },
+        ],
+        dates,
+        unit,
+        'No check-ins yet.'
+      );
+    } else if (bodyChartMode === 'fat') {
+      if (titleEl) titleEl.textContent = 'Body Fat %';
+      const fatPts = sorted
+        .map((b) => ({ date: fmtDate(b.date), value: C.calcBodyFatPct(b.fatMassKg, b.weightKg) }))
+        .filter((p) => p.value !== null)
+        .map((p) => ({ ...p, tip: `${p.value}%` }));
+      C.renderLineChart(chartEl, fatPts, 'var(--chart-color)', 'Log Fat Mass to track.', {
+        tightScale: true,
+        targetVal: 15,
+        targetLabel: 'Target 15%',
+      });
+    } else {
+      if (titleEl) titleEl.textContent = 'BMI';
+      const bmiPts = sorted
+        .map((b) => ({ date: fmtDate(b.date), value: C.calcBmi(b.weightKg, heightCm) }))
+        .filter((p) => p.value !== null)
+        .map((p) => ({ ...p, tip: `${p.value}` }));
+      C.renderLineChart(chartEl, bmiPts, 'var(--chart-color)', 'Set height in Settings.', {
+        tightScale: true,
+        targetVal: 22.0,
+        targetLabel: 'Ideal 22.0',
+      });
+    }
 
     const histEl = document.getElementById('bodyHistoryList');
     if (!sorted.length) {
@@ -1546,21 +1543,21 @@
       .reverse()
       .map((b) => {
         const parts = [`<strong>${C.kgToDisplay(b.weightKg, unit)} ${unit}</strong>`];
+        if (Number(b.muscleMassKg) > 0) parts.push(`Muscle ${C.kgToDisplay(b.muscleMassKg, unit)} ${unit}`);
+        const bf = C.calcBodyFatPct(b.fatMassKg, b.weightKg);
+        if (bf !== null) parts.push(`Fat ${bf}%`);
         const bmi = C.calcBmi(b.weightKg, heightCm);
         if (bmi !== null) parts.push(`BMI ${bmi}`);
-        const bf = C.calcBodyFatPct(b.fatMassKg, b.weightKg);
-        if (bf !== null) parts.push(`Fat ${bf}% (${C.kgToDisplay(b.fatMassKg, unit)} ${unit})`);
-        if (Number(b.muscleMassKg) > 0) parts.push(`Muscle ${C.kgToDisplay(b.muscleMassKg, unit)} ${unit}`);
         return `
           <div class="detail-ex-card">
-            <div>
-              <div style="font-size:0.82rem;color:var(--muted);">${b.date}</div>
-              <div style="margin-top:2px;">${parts.join(' • ')}</div>
+            <div class="body-hist-head">
+              <span class="body-hist-date">${b.date}</span>
+              <div>
+                <button class="btn btn-ghost btn-sm" data-bh-edit="${b.date}">Edit</button>
+                <button class="btn btn-ghost btn-sm" data-bh-del="${b.date}">🗑</button>
+              </div>
             </div>
-            <div>
-              <button class="btn btn-ghost btn-sm" data-bh-edit="${b.date}">Edit</button>
-              <button class="btn btn-ghost btn-sm" data-bh-del="${b.date}">🗑</button>
-            </div>
+            <div class="body-hist-vals">${parts.join(' • ')}</div>
           </div>`;
       })
       .join('');
@@ -1754,6 +1751,13 @@
       b.addEventListener('click', () => {
         dashTab = b.dataset.dtab;
         renderDashboard();
+      })
+    );
+
+    document.querySelectorAll('#bodyChartSwitch .unit-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        bodyChartMode = b.dataset.bc;
+        renderBodyView();
       })
     );
 

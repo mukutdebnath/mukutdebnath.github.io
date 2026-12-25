@@ -1,5 +1,5 @@
 // GymLog — Lightweight Offline Service Worker (for GitHub Pages / HTTPS)
-const CACHE_NAME = 'gymlog-static-v32';
+const CACHE_NAME = 'gymlog-static-v33';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './charts.js', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
