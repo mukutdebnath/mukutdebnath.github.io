@@ -1197,82 +1197,127 @@
     if (isSyncConfigured()) pushToGoogleSheets(true);
   }
 
-  // ---- CARD DETAIL MODAL (8-WEEK TREND + EXERCISES) ----
+  // ---- CARD DETAIL MODAL (8-WEEK INTERACTIVE TIME MACHINE + WEEKLY BREAKDOWN) ----
   function openMuscleDetail(cardId) {
     const unit = state.settings.displayUnit || 'kg';
-    const color = MUSCLE_COLORS[cardId] || '#059669';
+    const color = MUSCLE_COLORS[cardId] || 'var(--chart-color)';
+    const bwKg = Number(state.settings.bodyWeightKg) || 0;
+    const bwLogs = state.bodyLogs || [];
 
     document.getElementById('muscleDetailTitle').textContent = cardId;
-    const bwKg = Number(state.settings.bodyWeightKg) || 0;
-    const trend = C.getCardWeeklyTrend(state.sessions, cardId, unit, bwKg, state.bodyLogs || []);
+    const trend = C.getCardWeeklyTrend(state.sessions, cardId, unit, bwKg, bwLogs);
     document.getElementById('muscleChartMetricLabel').textContent = `Weekly ${trend.metricName}`;
-    C.renderLineChart(document.getElementById('muscleDetailChart'), trend.points, color, 'No logs in last 8 weeks.');
 
-    const breakdown = C.getCardExerciseBreakdown(state.sessions, cardId);
+    const chartEl = document.getElementById('muscleDetailChart');
     const exEl = document.getElementById('muscleDetailExercises');
-    if (!breakdown.length) {
-      exEl.innerHTML = '<div class="empty-msg">No logs yet.</div>';
-    } else {
-      exEl.innerHTML = breakdown
+    let selectedIdx = Math.max(0, trend.points.length - 1);
+
+    const fmtSigned = (n, suffix) => (n === 0 ? `0 ${suffix}` : `${n > 0 ? '+' : ''}${n} ${suffix}`);
+
+    function renderSelectedWeek(idx) {
+      selectedIdx = idx;
+      const pt = trend.points[idx];
+      C.renderLineChart(chartEl, trend.points, color, 'No logs in last 8 weeks.', {
+        selectedIdx: idx,
+        onSelectPoint: (_p, newIdx) => renderSelectedWeek(newIdx),
+      });
+
+      if (!pt || !pt.weekStartIso) {
+        exEl.innerHTML = '<div class="empty-msg">No logs for this week.</div>';
+        return;
+      }
+
+      const items = C.getCardWeekBreakdown(state.sessions, cardId, pt.weekStartIso, pt.weekEndIso, bwKg, bwLogs);
+      if (!items.length) {
+        exEl.innerHTML = `<div class="empty-msg">No ${escapeHtml(cardId)} logs in week of ${pt.date}.</div>`;
+        return;
+      }
+
+      exEl.innerHTML = items
         .map((item) => {
           if (item.kind === 'cardio') {
-            const l = item.latest;
-            const p = item.previous;
-            const curParts = [];
-            const spd = C.calcAvgSpeedKmh(l.distance, l.minutes);
-            if (l.calories) curParts.push(`${l.calories} kcal`);
-            if (l.minutes) curParts.push(`${l.minutes}m`);
-            if (l.distance) curParts.push(`${l.distance}km`);
-            if (spd) curParts.push(`${spd} km/h`);
-
-            let diffHtml = '';
-            if (p && l.calories && p.calories) {
-              const d = Number(l.calories) - Number(p.calories);
-              diffHtml = `<span class="delta-badge ${d > 0 ? 'delta-up' : d < 0 ? 'delta-down' : 'delta-flat'}">${d >= 0 ? '+' : ''}${d} kcal</span>`;
-            }
+            const diff = Math.round(item.totalKcal - item.prevKcal);
+            const badgeHtml = item.prevKcal > 0
+              ? `<span class="delta-badge ${diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat'}">${fmtSigned(diff, 'kcal')}</span>`
+              : '';
+            const rows = item.entries
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .map((c) => {
+                const p = [];
+                if (c.calories) p.push(`${c.calories} kcal`);
+                if (c.minutes) p.push(`${c.minutes}m`);
+                if (c.distance) p.push(`${c.distance}km`);
+                return `<div class="detail-set-row">${c.date}: ${p.join(' • ')}</div>`;
+              })
+              .join('');
             return `
               <div class="detail-ex-card">
-                <div><strong>${escapeHtml(item.name)}</strong><div class="ex-tile-last">${l.date} • ${curParts.join(' • ')}</div></div>
-                ${diffHtml}
+                <div class="detail-ex-head">
+                  <strong>${escapeHtml(item.name)}</strong>
+                  ${badgeHtml}
+                </div>
+                <div class="detail-pr-line">${Math.round(item.totalKcal)} kcal this wk</div>
+                <div class="detail-set-list">${rows}</div>
               </div>`;
           }
 
-          const l = item.latest;
-          const p = item.previous;
-          const setListHtml =
-            item.kind === 'bodyweight'
-              ? l.sets.map((s, i) => `<div class="detail-set-row">Set ${i + 1}: ${item.name === 'Plank' ? `${s.reps}s` : `×${s.reps}`}</div>`).join('')
-              : l.sets.map((s, i) => `<div class="detail-set-row">Set ${i + 1}: ${C.kgToDisplay(s.weightKg, unit)}${unit} ×${s.reps}</div>`).join('');
           let badgeHtml = '';
-          if (p) {
-            if (item.kind === 'assisted' && l.minAssistKg !== null && p.minAssistKg !== null) {
-              const diff = Math.round((C.kgToDisplay(l.minAssistKg, unit) - C.kgToDisplay(p.minAssistKg, unit)) * 10) / 10;
-              const cls = diff < 0 ? 'delta-up' : diff > 0 ? 'delta-down' : 'delta-flat';
-              badgeHtml = `<span class="delta-badge ${cls}">${diff > 0 ? '+' : ''}${diff} ${unit} assist</span>`;
-            } else if (item.kind === 'weighted') {
-              const diff = l.volumeKg - p.volumeKg;
-              badgeHtml = `<span class="delta-badge ${diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat'}">${diff >= 0 ? '+' : ''}${C.formatWeight(diff, unit)}</span>`;
-            } else {
-              const diff = l.totalReps - p.totalReps;
-              badgeHtml = `<span class="delta-badge ${diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat'}">${diff >= 0 ? '+' : ''}${diff} reps</span>`;
+          let subLine = '';
+          if (item.kind === 'weighted') {
+            const diff = Math.round((item.totalVolKg - item.prevVolKg) * 10) / 10;
+            if (item.prevVolKg > 0) {
+              const cls = diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat';
+              const dDisp = C.kgToDisplay(Math.abs(diff), unit);
+              const txt = diff === 0 ? `0 ${unit}` : `${diff > 0 ? '+' : '-'}${dDisp} ${unit}`;
+              badgeHtml = `<span class="delta-badge ${cls}">${txt}</span>`;
             }
+            subLine = item.bestSet
+              ? `PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps} • ${C.formatWeight(item.totalVolKg, unit)}`
+              : `${C.formatWeight(item.totalVolKg, unit)}`;
+          } else if (item.kind === 'assisted') {
+            const diff = Math.round((item.totalEffKg - item.prevEffKg) * 10) / 10;
+            if (item.prevEffKg > 0) {
+              const cls = diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat';
+              const dDisp = C.kgToDisplay(Math.abs(diff), unit);
+              const txt = diff === 0 ? `0 ${unit}` : `${diff > 0 ? '+' : '-'}${dDisp} ${unit}`;
+              badgeHtml = `<span class="delta-badge ${cls}">${txt}</span>`;
+            }
+            subLine = `${C.formatWeight(item.totalEffKg, unit)} eff. • ${item.totalReps} reps`;
+          } else {
+            const isPlank = item.baseName === 'Plank';
+            const u = isPlank ? 'sec' : 'reps';
+            const diff = item.totalReps - item.prevReps;
+            if (item.prevReps > 0) {
+              badgeHtml = `<span class="delta-badge ${diff > 0 ? 'delta-up' : diff < 0 ? 'delta-down' : 'delta-flat'}">${fmtSigned(diff, u)}</span>`;
+            }
+            subLine = `${item.totalReps} ${u} this wk`;
           }
-          const prLineHtml =
-            item.bestSet && item.kind === 'weighted'
-              ? `<div class="detail-pr-line">PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps} • ${l.date}</div>`
-              : `<div class="detail-pr-line">${l.date}</div>`;
+
+          const sessRows = item.sessions
+            .map((sess) => {
+              const ph = sess.perHand ? ' (×2)' : '';
+              const txt =
+                item.kind === 'bodyweight'
+                  ? sess.sets.map((s) => (item.baseName === 'Plank' ? `${s.reps}s` : `×${s.reps}`)).join(', ')
+                  : sess.sets.map((s) => `${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}`).join(', ');
+              return `<div class="detail-set-row">${sess.date.slice(5)}: ${txt}</div>`;
+            })
+            .join('');
+
           return `
             <div class="detail-ex-card">
               <div class="detail-ex-head">
                 <strong>${escapeHtml(item.name)}</strong>
                 ${badgeHtml}
               </div>
-              ${prLineHtml}
-              <div class="detail-set-list">${setListHtml}</div>
+              <div class="detail-pr-line">${subLine}</div>
+              <div class="detail-set-list">${sessRows}</div>
             </div>`;
         })
         .join('');
     }
+
+    renderSelectedWeek(selectedIdx);
     document.getElementById('muscleDetailModal').classList.remove('hidden');
   }
 

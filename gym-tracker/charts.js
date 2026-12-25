@@ -486,35 +486,41 @@ window.GymCharts = (() => {
           })
         : [];
 
+      const weekStartIso = toISO(start);
+      const weekEndIso = toISO(end);
       if (card.mode === 'muscle_vol' || card.mode === 'total_vol') {
         const val = kgToDisplay(raw, unit);
-        points.push({ date: label, value: val, tip: `${val} ${unit}`, detail });
+        points.push({ date: label, weekStartIso, weekEndIso, value: val, tip: `${val} ${unit}`, detail });
       } else if (card.mode === 'ex_pullup_vol') {
         const val = raw === null ? 0 : kgToDisplay(raw, unit);
         points.push({
           date: label,
+          weekStartIso,
+          weekEndIso,
           value: val,
           isEmpty: raw === null,
           tip: raw === null ? 'Set body weight in Settings' : `${val} ${unit}`,
           detail,
         });
       } else if (card.mode === 'ex_reps' || card.mode === 'core_reps') {
-        points.push({ date: label, value: raw, tip: `${raw} reps`, detail });
+        points.push({ date: label, weekStartIso, weekEndIso, value: raw, tip: `${raw} reps`, detail });
       } else if (card.mode === 'ex_secs') {
-        points.push({ date: label, value: raw, tip: `${raw} sec`, detail });
+        points.push({ date: label, weekStartIso, weekEndIso, value: raw, tip: `${raw} sec`, detail });
       } else if (card.mode === 'muscle_sets') {
-        points.push({ date: label, value: raw, tip: `${raw} sets`, detail });
+        points.push({ date: label, weekStartIso, weekEndIso, value: raw, tip: `${raw} sets`, detail });
       } else if (card.mode === 'ex_min_assist') {
         const val = raw === null ? 0 : kgToDisplay(raw, unit);
         points.push({
           date: label,
+          weekStartIso,
+          weekEndIso,
           value: val,
           isEmpty: raw === null,
           tip: raw === null ? 'Not logged' : `${val} ${unit} min assist`,
           detail,
         });
       } else if (card.mode === 'cardio_kcal') {
-        points.push({ date: label, value: raw, tip: `${raw} kcal`, detail });
+        points.push({ date: label, weekStartIso, weekEndIso, value: raw, tip: `${raw} kcal`, detail });
       }
     }
 
@@ -679,23 +685,29 @@ window.GymCharts = (() => {
       svg += `<polyline class="chart-line" style="stroke:${lineColor};fill:none;" points="${linePts}" />`;
     }
 
+    const activeIdx =
+      Number.isInteger(opts?.selectedIdx) && opts.selectedIdx >= 0 && opts.selectedIdx < coords.length
+        ? opts.selectedIdx
+        : coords.length - 1;
+
     coords.forEach((c, idx) => {
-      svg += `<circle class="chart-dot" style="stroke:${lineColor};fill:var(--surface);" cx="${c.x}" cy="${c.y}" r="4.5"></circle>`;
+      const isActive = idx === activeIdx;
+      svg += `<circle class="chart-dot" data-dot-idx="${idx}" style="stroke:${lineColor};fill:${isActive ? lineColor : 'var(--surface)'};" cx="${c.x}" cy="${c.y}" r="${isActive ? 5.6 : 4.2}"></circle>`;
       if (c.value > 0) {
         const shortLbl = isBodyScale
           ? String(Math.round(c.value * 10) / 10)
           : c.value >= 1000
             ? `${(c.value / 1000).toFixed(1)}k`
             : `${Math.round(c.value)}`;
-        svg += `<text class="chart-pt-lbl" x="${c.x}" y="${Math.max(12, c.y - 9)}" text-anchor="middle">${shortLbl}</text>`;
+        svg += `<text class="chart-pt-lbl" x="${c.x}" y="${Math.max(12, c.y - 10)}" text-anchor="middle">${shortLbl}</text>`;
       }
       svg += `<circle class="chart-hit" data-pt-idx="${idx}" cx="${c.x}" cy="${c.y}" r="16" fill="transparent"></circle>`;
-      svg += `<text class="axis-txt" x="${c.x}" y="${H - 8}" text-anchor="middle">${c.date}</text>`;
+      svg += `<text class="axis-txt" x="${c.x}" y="${H - 8}" text-anchor="middle" style="${isActive ? 'fill:var(--text);font-weight:700;' : ''}">${c.date}</text>`;
     });
 
     svg += '</svg>';
 
-    const latestPt = coords[coords.length - 1];
+    const latestPt = coords[activeIdx];
     const barId = 'cib-' + Math.random().toString(36).slice(2, 7);
     const fmtReadout = (pt) => {
       const head = `<div class="cib-head"><strong>${pt.date}</strong><strong>${pt.tip}</strong></div>`;
@@ -715,12 +727,18 @@ window.GymCharts = (() => {
     const bar = container.querySelector(`#${barId}`);
     if (bar) {
       container.querySelectorAll('.chart-hit').forEach((hit) => {
+        const idx = Number(hit.dataset.ptIdx);
         const show = () => {
-          const pt = coords[Number(hit.dataset.ptIdx)];
+          const pt = coords[idx];
           if (pt) bar.innerHTML = fmtReadout(pt);
         };
-        hit.addEventListener('click', show);
         hit.addEventListener('mouseenter', show);
+        hit.addEventListener('click', () => {
+          show();
+          if (typeof opts?.onSelectPoint === 'function') {
+            opts.onSelectPoint(coords[idx], idx);
+          }
+        });
       });
     }
   }
@@ -979,6 +997,120 @@ window.GymCharts = (() => {
     container.innerHTML = svg + legend;
   }
 
+  // ---- WEEKLY EXERCISE BREAKDOWN FOR A SELECTED WEEK (WITH PREV-WEEK DELTA) ----
+  function getCardWeekBreakdown(sessions, cardId, weekStartIso, weekEndIso, bodyWeightKg = 0, bodyLogs = []) {
+    const card = DASHBOARD_CARDS.find((c) => c.id === cardId);
+    if (!card) return [];
+
+    const curStart = parseISO(weekStartIso);
+    const curEnd = parseISO(weekEndIso);
+    curEnd.setHours(23, 59, 59, 999);
+    const prevStart = new Date(curStart);
+    prevStart.setDate(prevStart.getDate() - 7);
+    const prevEnd = new Date(curStart);
+    prevEnd.setMilliseconds(prevEnd.getMilliseconds() - 1);
+
+    const curSess = sessions.filter((s) => {
+      const d = parseISO(s.date);
+      return !Number.isNaN(d.getTime()) && d >= curStart && d <= curEnd;
+    });
+    const prevSess = sessions.filter((s) => {
+      const d = parseISO(s.date);
+      return !Number.isNaN(d.getTime()) && d >= prevStart && d <= prevEnd;
+    });
+
+    const matches = (ex) => {
+      if (card.mode === 'muscle_vol') return ex.muscle === card.id && ex.kind === 'weighted';
+      if (card.mode === 'muscle_sets') return ex.muscle === card.id;
+      if (card.mode === 'core_reps') return ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank';
+      if (card.mode === 'total_vol') return ex.kind === 'weighted';
+      if (card.mode === 'ex_reps' || card.mode === 'ex_secs' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+        return ex.name.toLowerCase() === card.exerciseName.toLowerCase();
+      }
+      return false;
+    };
+
+    if (card.mode === 'cardio_kcal') {
+      const agg = (list) => {
+        const m = {};
+        list.forEach((sess) => {
+          (sess.cardio || []).forEach((c) => {
+            if (card.machineId ? c.id !== card.machineId : c.id === 'walk') return;
+            if (!m[c.name]) m[c.name] = { name: c.name, kind: 'cardio', totalKcal: 0, entries: [] };
+            m[c.name].totalKcal += Number(c.calories) || 0;
+            m[c.name].entries.push({ date: sess.date, ...c });
+          });
+        });
+        return m;
+      };
+      const curMap = agg(curSess);
+      const prevMap = agg(prevSess);
+      return Object.values(curMap)
+        .sort((a, b) => compareExerciseLabels(a.name, b.name))
+        .map((item) => ({
+          ...item,
+          prevKcal: prevMap[item.name]?.totalKcal || 0,
+        }));
+    }
+
+    const aggStr = (list) => {
+      const m = {};
+      list.forEach((sess) => {
+        const fallbackBw = getBodyWeightForDate(sess.date, bodyLogs, bodyWeightKg);
+        (sess.exercises || []).forEach((ex) => {
+          if (!matches(ex)) return;
+          const label = ex.variation ? `${ex.name} (${ex.variation})` : ex.name;
+          if (!m[label]) {
+            m[label] = {
+              name: label,
+              baseName: ex.name,
+              kind: ex.kind,
+              totalVolKg: 0,
+              totalEffKg: 0,
+              totalReps: 0,
+              sessions: [],
+              bestSet: null,
+            };
+          }
+          const vol = calcExerciseVolumeKg(ex);
+          const reps = calcExerciseReps(ex);
+          const eff = (ex.sets || []).reduce((sum, s) => {
+            const bw = Number(s.bodyWeightKg) || Number(ex.bodyWeightKg) || fallbackBw;
+            return sum + (Number(s.reps) || 0) * Math.max(0, bw - (Number(s.weightKg) || 0));
+          }, 0);
+          m[label].totalVolKg += vol;
+          m[label].totalEffKg += eff;
+          m[label].totalReps += reps;
+          m[label].sessions.push({ date: sess.date, sets: ex.sets || [], perHand: Boolean(ex.perHand) });
+          if (ex.kind === 'weighted') {
+            (ex.sets || []).forEach((s) => {
+              const w = Number(s.weightKg) || 0;
+              const r = Number(s.reps) || 0;
+              if (!m[label].bestSet || w > m[label].bestSet.weightKg || (w === m[label].bestSet.weightKg && r > m[label].bestSet.reps)) {
+                m[label].bestSet = { weightKg: w, reps: r };
+              }
+            });
+          }
+        });
+      });
+      return m;
+    };
+
+    const curMap = aggStr(curSess);
+    const prevMap = aggStr(prevSess);
+    return Object.values(curMap)
+      .sort((a, b) => compareExerciseLabels(a.name, b.name))
+      .map((item) => {
+        item.sessions.sort((a, b) => b.date.localeCompare(a.date));
+        return {
+          ...item,
+          prevVolKg: prevMap[item.name]?.totalVolKg || 0,
+          prevEffKg: prevMap[item.name]?.totalEffKg || 0,
+          prevReps: prevMap[item.name]?.totalReps || 0,
+        };
+      });
+  }
+
   return {
     kgToDisplay,
     displayToKg,
@@ -1006,6 +1138,7 @@ window.GymCharts = (() => {
     computeDashboardCards,
     getCardWeeklyTrend,
     getCardExerciseBreakdown,
+    getCardWeekBreakdown,
     getMuscleDaysSinceLast,
     renderLineChart,
     renderMultiLineChart,
