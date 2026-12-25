@@ -74,6 +74,16 @@
     };
   }
 
+  const prefersDarkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function getSystemTheme() {
+    return prefersDarkMQ && prefersDarkMQ.matches ? 'dark' : 'light';
+  }
+  function getEffectiveTheme() {
+    return state.settings.themeOverride === 'light' || state.settings.themeOverride === 'dark'
+      ? state.settings.themeOverride
+      : getSystemTheme();
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -88,8 +98,6 @@
           defs.exercises['Triceps Pushdown'] = defs.exercises['Tricep Extension'];
           delete defs.exercises['Tricep Extension'];
         }
-        // Default to light mode and kg unless explicitly toggled
-        const theme = p.settings?.themeV4Set ? p.settings.theme : 'light';
         const displayUnit = p.settings?.unitV5Set ? (p.settings.displayUnit || 'kg') : 'kg';
         return {
           sessions: Array.isArray(p.sessions) ? p.sessions.map(normalizeSession) : [],
@@ -100,8 +108,8 @@
           settings: {
             weeklyGoal: Number(p.settings?.weeklyGoal) || 5,
             userName: p.settings?.userName || '',
-            theme,
-            themeV4Set: Boolean(p.settings?.themeV4Set),
+            heightCm: Number(p.settings?.heightCm) || '',
+            themeOverride: p.settings?.themeOverride || '', // '' = inherit device theme
             displayUnit,
             unitV5Set: Boolean(p.settings?.unitV5Set),
             autoUpdateDefaults: p.settings?.autoUpdateDefaults !== false,
@@ -122,8 +130,8 @@
       settings: {
         weeklyGoal: 5,
         userName: '',
-        theme: 'light',
-        themeV4Set: false,
+        heightCm: '',
+        themeOverride: '',
         displayUnit: 'kg',
         unitV5Set: false,
         autoUpdateDefaults: true,
@@ -220,8 +228,27 @@
       if (Array.isArray(data.customExercises) && data.customExercises.length) {
         state.customExercises = data.customExercises;
       }
-      if (data.profile && typeof data.profile === 'object' && Number(data.profile.heightCm) > 0) {
-        state.settings.heightCm = Number(data.profile.heightCm);
+      if (data.profile && typeof data.profile === 'object') {
+        if (Number(data.profile.heightCm) > 0) state.settings.heightCm = Number(data.profile.heightCm);
+        if (Number(data.profile.weeklyGoal) >= 1 && Number(data.profile.weeklyGoal) <= 7) {
+          state.settings.weeklyGoal = Number(data.profile.weeklyGoal);
+        }
+        if (typeof data.profile.userName === 'string') state.settings.userName = data.profile.userName;
+        if (typeof data.profile.autoUpdateDefaults === 'boolean') {
+          state.settings.autoUpdateDefaults = data.profile.autoUpdateDefaults;
+        }
+        if (data.profile.displayUnit === 'kg' || data.profile.displayUnit === 'lbs') {
+          state.settings.displayUnit = data.profile.displayUnit;
+          state.settings.unitV5Set = true;
+        }
+      }
+      // Backfill BMI on any Body log row missing BMI when heightCm is known
+      if (Number(state.settings.heightCm) > 0 && Array.isArray(state.bodyLogs)) {
+        state.bodyLogs = state.bodyLogs.map((b) =>
+          b && Number(b.weightKg) > 0 && (b.bmi === null || b.bmi === undefined || b.bmi === '')
+            ? { ...b, bmi: C.calcBmi(b.weightKg, state.settings.heightCm) }
+            : b
+        );
       }
       if (data.defaults && typeof data.defaults === 'object') {
         const mergedEx = { ...(state.defaults?.exercises || {}), ...(data.defaults.exercises || {}) };
@@ -267,7 +294,13 @@
           bodyLogs: state.bodyLogs || [],
           customExercises: state.customExercises,
           defaults: state.defaults,
-          profile: { heightCm: Number(state.settings.heightCm) || '' },
+          profile: {
+            ...(Number(state.settings.heightCm) > 0 ? { heightCm: Number(state.settings.heightCm) } : {}),
+            weeklyGoal: Number(state.settings.weeklyGoal) || 5,
+            userName: state.settings.userName || '',
+            autoUpdateDefaults: state.settings.autoUpdateDefaults !== false,
+            displayUnit: state.settings.displayUnit || 'kg',
+          },
         }),
       });
       const data = await res.json();
@@ -288,7 +321,7 @@
 
   // ---- CHROME & NAV ----
   function applyChrome() {
-    const t = state.settings.theme || 'light';
+    const t = getEffectiveTheme();
     document.documentElement.setAttribute('data-theme', t);
     document.getElementById('themeToggleBtn').textContent = t === 'light' ? '🌙' : '☀️';
 
@@ -1749,15 +1782,22 @@
         state.settings.unitV5Set = true;
         saveState();
         render();
+        if (isSyncConfigured()) pushToGoogleSheets(true);
       })
     );
 
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      state.settings.theme = state.settings.theme === 'light' ? 'dark' : 'light';
-      state.settings.themeV4Set = true;
+      const cur = getEffectiveTheme();
+      state.settings.themeOverride = cur === 'light' ? 'dark' : 'light';
       saveState();
       applyChrome();
     });
+
+    if (prefersDarkMQ && prefersDarkMQ.addEventListener) {
+      prefersDarkMQ.addEventListener('change', () => {
+        if (!state.settings.themeOverride) applyChrome();
+      });
+    }
 
     document.getElementById('syncStatusBtn').addEventListener('click', () => pullFromGoogleSheets(false));
 
@@ -1766,11 +1806,13 @@
       state.settings.weeklyGoal = Math.max(1, state.settings.weeklyGoal - 1);
       saveState();
       render();
+      if (isSyncConfigured()) pushToGoogleSheets(true);
     });
     document.getElementById('goalIncBtn').addEventListener('click', () => {
       state.settings.weeklyGoal = Math.min(7, state.settings.weeklyGoal + 1);
       saveState();
       render();
+      if (isSyncConfigured()) pushToGoogleSheets(true);
     });
     document.getElementById('heightCmInput').addEventListener('change', (e) => {
       const val = Number(e.target.value);
@@ -1834,13 +1876,15 @@
       showToast(`Saved ${rawW} ${bodyLogUnit}`);
       if (isSyncConfigured()) pushToGoogleSheets(true);
     });
-    document.getElementById('userNameInput').addEventListener('input', (e) => {
+    document.getElementById('userNameInput').addEventListener('change', (e) => {
       state.settings.userName = e.target.value.trim();
       saveState();
+      if (isSyncConfigured()) pushToGoogleSheets(true);
     });
     document.getElementById('autoUpdateDefaultsCheck').addEventListener('change', (e) => {
       state.settings.autoUpdateDefaults = e.target.checked;
       saveState();
+      if (isSyncConfigured()) pushToGoogleSheets(true);
     });
 
     // Sync config
