@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <div class="app-shell">
@@ -51,15 +51,15 @@
     </header>
 
     <main class="main-wrap">
-      <!-- VIEW 1: DASHBOARD (Muscle | Warmup & Core | Body) -->
+      <!-- VIEW 1: DASHBOARD (Weight | Cardio & BW | Body) -->
       <section class="view active" id="view-dashboard">
         <div class="card-head" style="margin-bottom:10px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
           <div class="unit-switch" id="dashTabSwitch">
-            <button type="button" class="unit-btn active" data-dtab="muscle">Muscle</button>
-            <button type="button" class="unit-btn" data-dtab="warmup">Warmup &amp; Core</button>
+            <button type="button" class="unit-btn active" data-dtab="muscle">Weight</button>
+            <button type="button" class="unit-btn" data-dtab="warmup">Cardio &amp; BW</button>
             <button type="button" class="unit-btn" data-dtab="body">Body</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm hidden" id="quickAddBodyBtn">+ Log Body</button>
+          <button type="button" class="btn btn-primary btn-sm" id="dashQuickLogBtn">+ Log</button>
         </div>
 
         <!-- Workouts Panel (Muscle / Warmup & Core) -->
@@ -178,25 +178,19 @@
           <input type="date" id="logPickerDate" class="input" style="width: auto;" aria-label="Log date" />
         </div>
 
-        <!-- 6 Category Tabs -->
-        <div class="cat-tabs" id="logCategoryTabs">
-          <button type="button" class="cat-tab active" data-cat="warmup">Warmup</button>
-          <button type="button" class="cat-tab" data-cat="weight">Weight Training</button>
-          <button type="button" class="cat-tab" data-cat="core">Core</button>
-          <button type="button" class="cat-tab" data-cat="cardio">Cardio</button>
-          <button type="button" class="cat-tab" data-cat="body">Body</button>
-          <button type="button" class="cat-tab" data-cat="note">Note</button>
-        </div>
-
-        <!-- Muscle Group Filter (shown for Weight Training) -->
-        <div class="filter-chips hidden" id="weightMuscleFilters">
-          <button type="button" class="filter-chip active" data-mf="all">All</button>
-          <button type="button" class="filter-chip" data-mf="Chest">Chest</button>
-          <button type="button" class="filter-chip" data-mf="Triceps">Triceps</button>
-          <button type="button" class="filter-chip" data-mf="Back">Back</button>
-          <button type="button" class="filter-chip" data-mf="Biceps">Biceps</button>
-          <button type="button" class="filter-chip" data-mf="Legs">Legs</button>
-          <button type="button" class="filter-chip" data-mf="Shoulders">Shoulders</button>
+        <!-- Unified Multi-Select Filter Bar -->
+        <div class="filter-chips" id="unifiedLogChips">
+          <button type="button" class="filter-chip" data-lc="Chest">Chest</button>
+          <button type="button" class="filter-chip" data-lc="Triceps">Triceps</button>
+          <button type="button" class="filter-chip" data-lc="Back">Back</button>
+          <button type="button" class="filter-chip" data-lc="Biceps">Biceps</button>
+          <button type="button" class="filter-chip" data-lc="Legs">Legs</button>
+          <button type="button" class="filter-chip" data-lc="Shoulders">Shoulders</button>
+          <button type="button" class="filter-chip" data-lc="Core">Core</button>
+          <button type="button" class="filter-chip" data-lc="Cardio">Cardio</button>
+          <button type="button" class="filter-chip" data-lc="all">All</button>
+          <button type="button" class="filter-chip" data-lc="body">Body</button>
+          <button type="button" class="filter-chip" data-lc="note">Note</button>
           <button type="button" class="filter-chip chip-add" id="openCustomExBtn">+ Custom</button>
         </div>
 
@@ -299,6 +293,15 @@
             <button class="btn btn-secondary btn-sm" id="pullFromSheetBtn">⬇ Pull</button>
             <button class="btn btn-ghost btn-sm" id="disconnectSyncBtn">Disconnect</button>
           </div>
+        </div>
+
+        <!-- Weekly Default Schedule (multi-select per day, synced to Sheet) -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Weekly Schedule</h2>
+            <span class="muted" style="font-size:0.78rem;">Default Log filter per day</span>
+          </div>
+          <div class="sched-list" id="weeklyScheduleEditor"></div>
         </div>
 
         <!-- Default Logging Values -->
@@ -432,8 +435,8 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <script defer src="data.js?v=27"></script>
-  <script defer src="charts.js?v=25"></script>
-  <script defer src="app.js?v=28"></script>
+  <script defer src="data.js?v=30"></script>
+  <script defer src="charts.js?v=30"></script>
+  <script defer src="app.js?v=30"></script>
 </body>
 </html>

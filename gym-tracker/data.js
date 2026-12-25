@@ -22,7 +22,20 @@ window.GymConfig = (() => {
   const MUSCLE_GROUPS = DASHBOARD_CARDS.filter((c) => c.tab === 'muscle');
   const MUSCLE_COLORS = Object.fromEntries(DASHBOARD_CARDS.map((m) => [m.id, m.color]));
 
-  // 1. WARMUP
+  // Default Weekly Schedule (0 = Sun .. 6 = Sat) — synced via _AppSync!B1 profile
+  const DEFAULT_WEEKLY_SCHEDULE = {
+    0: [],
+    1: ['Back', 'Biceps'],
+    2: ['Legs'],
+    3: ['Chest', 'Triceps'],
+    4: ['Shoulders'],
+    5: ['Cardio', 'Core'],
+    6: ['Core'],
+  };
+
+  const LOG_CHIP_ORDER = ['Chest', 'Triceps', 'Back', 'Biceps', 'Legs', 'Shoulders', 'Core', 'Cardio'];
+
+  // 1. WARMUP (kept for History filter compatibility)
   const WARMUP_EXERCISES = [
     { name: 'Push-ups', category: 'warmup', muscle: 'Chest', kind: 'bodyweight', defaultReps: 15, formNotes: ['Body straight like a plank (no sagging hips)', 'Elbows angled ~45° back, chest close to floor'] },
     { name: 'Pull-ups', category: 'warmup', muscle: 'Back', kind: 'assisted', defaultReps: 8, defaultWeightKg: 24.9, defaultUnit: 'lbs', formNotes: ['Pull shoulders down away from ears first', 'Pull chest to bar, lower smoothly with control'] },
@@ -90,6 +103,8 @@ window.GymConfig = (() => {
     DASHBOARD_CARDS,
     MUSCLE_GROUPS,
     MUSCLE_COLORS,
+    DEFAULT_WEEKLY_SCHEDULE,
+    LOG_CHIP_ORDER,
     WARMUP_EXERCISES,
     WEIGHT_EXERCISES,
     CORE_EXERCISES,

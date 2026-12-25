@@ -4,6 +4,8 @@
   const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbxHBrdiesbyYV2w-5zlLdLBfpag4-wBdYKWo5VWsXlxrRel7vpJ43Hwx6AgkA7DBMSS/exec';
   const {
     MUSCLE_COLORS,
+    DEFAULT_WEEKLY_SCHEDULE,
+    LOG_CHIP_ORDER,
     WARMUP_EXERCISES,
     WEIGHT_EXERCISES,
     CORE_EXERCISES,
@@ -15,10 +17,25 @@
   let state = loadState();
   let currentView = 'dashboard';
   let dashTab = 'muscle';
-  let logCategory = 'warmup';
-  let weightMuscleFilter = 'all';
   let selectedLogDate = C.toISO(new Date());
+  let activeLogChips = new Set();
+  let logSpecialMode = ''; // '' | 'body' | 'note'
   let bodyLogUnit = 'kg';
+
+  function getScheduleForDate(dateStr) {
+    const d = C.parseISO(dateStr);
+    const dow = Number.isNaN(d.getTime()) ? new Date().getDay() : d.getDay();
+    const sched = state.settings.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE;
+    const arr = Array.isArray(sched[dow]) ? sched[dow] : [];
+    return arr.length ? arr : ['all'];
+  }
+
+  function applyScheduleForDate(dateStr) {
+    logSpecialMode = '';
+    activeLogChips = new Set(getScheduleForDate(dateStr));
+  }
+
+  applyScheduleForDate(selectedLogDate);
 
   function getLatestKnownBodyWeightKg() {
     const bwEntries = (state.bodyLogs || [])
@@ -109,6 +126,9 @@
             weeklyGoal: Number(p.settings?.weeklyGoal) || 5,
             userName: p.settings?.userName || '',
             heightCm: Number(p.settings?.heightCm) || '',
+            weeklySchedule: p.settings?.weeklySchedule && typeof p.settings.weeklySchedule === 'object'
+              ? { ...DEFAULT_WEEKLY_SCHEDULE, ...p.settings.weeklySchedule }
+              : { ...DEFAULT_WEEKLY_SCHEDULE },
             themeOverride: p.settings?.themeOverride || '', // '' = inherit device theme
             displayUnit,
             unitV5Set: Boolean(p.settings?.unitV5Set),
@@ -131,6 +151,7 @@
         weeklyGoal: 5,
         userName: '',
         heightCm: '',
+        weeklySchedule: { ...DEFAULT_WEEKLY_SCHEDULE },
         themeOverride: '',
         displayUnit: 'kg',
         unitV5Set: false,
@@ -241,6 +262,10 @@
           state.settings.displayUnit = data.profile.displayUnit;
           state.settings.unitV5Set = true;
         }
+        if (data.profile.weeklySchedule && typeof data.profile.weeklySchedule === 'object') {
+          state.settings.weeklySchedule = { ...DEFAULT_WEEKLY_SCHEDULE, ...data.profile.weeklySchedule };
+          applyScheduleForDate(selectedLogDate);
+        }
       }
       // Backfill BMI on any Body log row missing BMI when heightCm is known
       if (Number(state.settings.heightCm) > 0 && Array.isArray(state.bodyLogs)) {
@@ -300,6 +325,7 @@
             userName: state.settings.userName || '',
             autoUpdateDefaults: state.settings.autoUpdateDefaults !== false,
             displayUnit: state.settings.displayUnit || 'kg',
+            weeklySchedule: state.settings.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE,
           },
         }),
       });
@@ -356,7 +382,8 @@
     const isBody = dashTab === 'body';
     document.getElementById('dashWorkoutsPanel')?.classList.toggle('hidden', isBody);
     document.getElementById('dashBodyPanel')?.classList.toggle('hidden', !isBody);
-    document.getElementById('quickAddBodyBtn')?.classList.toggle('hidden', !isBody);
+    const qBtn = document.getElementById('dashQuickLogBtn');
+    if (qBtn) qBtn.textContent = isBody ? '+ Log Body' : '+ Log';
     if (isBody) {
       renderBodyView();
       return;
@@ -439,24 +466,20 @@
     C.renderHeatmap(document.getElementById('heatmapArea'), sessions);
   }
 
-  // ---- INSTANT PER-EXERCISE LOG VIEW ----
+  // ---- INSTANT PER-EXERCISE LOG VIEW (UNIFIED MULTI-SELECT) ----
   function renderLogView() {
     document.getElementById('logPickerDate').value = selectedLogDate;
 
-    document.querySelectorAll('#logCategoryTabs .cat-tab').forEach((b) => {
-      b.classList.toggle('active', b.dataset.cat === logCategory);
-    });
-
-    const filterRow = document.getElementById('weightMuscleFilters');
-    filterRow.classList.toggle('hidden', logCategory !== 'weight');
     const daysSince = C.getMuscleDaysSinceLast(state.sessions);
-    filterRow.querySelectorAll('.filter-chip[data-mf]').forEach((b) => {
-      const mf = b.dataset.mf;
-      b.classList.toggle('active', mf === weightMuscleFilter);
-      if (mf !== 'all') {
-        const d = daysSince[mf];
+    document.querySelectorAll('#unifiedLogChips .filter-chip[data-lc]').forEach((b) => {
+      const lc = b.dataset.lc;
+      const isSpecial = lc === 'body' || lc === 'note';
+      const isActive = isSpecial ? logSpecialMode === lc : !logSpecialMode && activeLogChips.has(lc);
+      b.classList.toggle('active', isActive);
+      if (['Chest', 'Triceps', 'Back', 'Biceps', 'Legs', 'Shoulders'].includes(lc)) {
+        const d = daysSince[lc];
         const tag = d === undefined ? '' : d === 0 ? ' · today' : ` · ${d}d`;
-        b.innerHTML = `${mf}${tag ? `<span class="rest-days">${tag}</span>` : ''}`;
+        b.innerHTML = `${lc}${tag ? `<span class="rest-days">${tag}</span>` : ''}`;
       }
     });
 
@@ -465,14 +488,14 @@
     const bodyPanel = document.getElementById('bodyLogPanel');
     const unit = state.settings.displayUnit || 'kg';
 
-    grid.classList.toggle('hidden', logCategory === 'note' || logCategory === 'body');
-    notePanel.classList.toggle('hidden', logCategory !== 'note');
-    bodyPanel.classList.toggle('hidden', logCategory !== 'body');
+    grid.classList.toggle('hidden', logSpecialMode === 'note' || logSpecialMode === 'body');
+    notePanel.classList.toggle('hidden', logSpecialMode !== 'note');
+    bodyPanel.classList.toggle('hidden', logSpecialMode !== 'body');
 
-    if (logCategory === 'note') {
+    if (logSpecialMode === 'note') {
       document.getElementById('dailyNoteDateLabel').textContent =
         selectedLogDate === C.toISO(new Date()) ? 'Today' : selectedLogDate;
-    } else if (logCategory === 'body') {
+    } else if (logSpecialMode === 'body') {
       document.getElementById('bodyLogDateLabel').textContent =
         selectedLogDate === C.toISO(new Date()) ? 'Body Check-in (Today)' : `Body Check-in (${selectedLogDate})`;
       document.querySelectorAll('.bw-u-lbl').forEach((el) => (el.textContent = bodyLogUnit));
@@ -484,65 +507,62 @@
       document.getElementById('bodyMuscleInput').value = existing?.muscleMassKg ? C.kgToDisplay(existing.muscleMassKg, bodyLogUnit) : '';
       document.getElementById('bodyFatMassInput').value = existing?.fatMassKg ? C.kgToDisplay(existing.fatMassKg, bodyLogUnit) : '';
       updateBodyDerivedPreview();
-    } else if (logCategory === 'cardio') {
-      grid.innerHTML = CARDIO_MACHINES.map((m) => {
-        const last = getLastCardioLog(m.id);
+    } else {
+      const showAll = activeLogChips.has('all') || activeLogChips.size === 0;
+      const showCardio = showAll || activeLogChips.has('Cardio');
+
+      const strList = [...allStrengthCatalog()]
+        .filter((e) => showAll || activeLogChips.has(e.muscle))
+        .sort((a, b) => C.compareExerciseLabels(a.name, b.name));
+
+      const strTiles = strList.map((e) => {
+        const last = getLastExerciseLog(e.name);
         let hint = 'Tap to log';
         if (last) {
-          hint = m.isWalk
-            ? `${Number(last.steps || 0).toLocaleString()} steps (~${C.stepsToKm(last.steps)} km)`
-            : [last.calories ? `${last.calories} kcal` : '', last.minutes ? `${last.minutes}m` : '', last.distance ? `${last.distance}km` : ''].filter(Boolean).join(' • ');
+          const u = e.kind === 'assisted' ? 'lbs' : unit;
+          hint =
+            e.kind === 'bodyweight'
+              ? last.sets.map((s) => (e.isTimed ? `${s.reps}s` : s.reps)).join(', ')
+              : last.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, u)}${u}`).join(', ');
         }
         return `
-          <button type="button" class="ex-tile" data-pick-cardio="${m.id}">
+          <button type="button" class="ex-tile" data-pick-str="${escapeHtml(e.name)}">
             <div class="ex-tile-top">
-              <span class="ex-tile-name">${escapeHtml(m.name)}</span>
-              <span class="muscle-tag">${m.isWalk ? 'Walk' : 'Cardio'}</span>
+              <span class="ex-tile-name">${escapeHtml(e.name)}</span>
+              <span class="muscle-tag">${escapeHtml(e.muscle)}</span>
             </div>
             <span class="ex-tile-last">${hint}</span>
           </button>`;
-      }).join('');
-
-      grid.querySelectorAll('[data-pick-cardio]').forEach((b) => {
-        b.addEventListener('click', () => openQuickCardioModal(b.dataset.pickCardio));
       });
-    } else {
-      const list =
-        logCategory === 'warmup'
-          ? WARMUP_EXERCISES
-          : logCategory === 'core'
-            ? CORE_EXERCISES
-            : [...WEIGHT_EXERCISES, ...state.customExercises].filter(
-                (e) => weightMuscleFilter === 'all' || e.muscle === weightMuscleFilter
-              );
 
-      grid.innerHTML = list
-        .map((e) => {
-          const last = getLastExerciseLog(e.name);
-          let hint = 'Tap to log';
-          if (last) {
-            const u = e.kind === 'assisted' ? 'lbs' : unit;
-            hint =
-              e.kind === 'bodyweight'
-                ? last.sets.map((s) => (e.isTimed ? `${s.reps}s` : s.reps)).join(', ')
-                : last.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, u)}${u}`).join(', ');
-          }
-          return `
-            <button type="button" class="ex-tile" data-pick-str="${escapeHtml(e.name)}">
-              <div class="ex-tile-top">
-                <span class="ex-tile-name">${escapeHtml(e.name)}</span>
-                <span class="muscle-tag">${escapeHtml(e.muscle)}</span>
-              </div>
-              <span class="ex-tile-last">${hint}</span>
-            </button>`;
-        })
-        .join('');
+      const cardioTiles = showCardio
+        ? CARDIO_MACHINES.map((m) => {
+            const last = getLastCardioLog(m.id);
+            let hint = 'Tap to log';
+            if (last) {
+              hint = [last.calories ? `${last.calories} kcal` : '', last.minutes ? `${last.minutes}m` : '', last.distance ? `${last.distance}km` : ''].filter(Boolean).join(' • ');
+            }
+            return `
+              <button type="button" class="ex-tile" data-pick-cardio="${m.id}">
+                <div class="ex-tile-top">
+                  <span class="ex-tile-name">${escapeHtml(m.name)}</span>
+                  <span class="muscle-tag">Cardio</span>
+                </div>
+                <span class="ex-tile-last">${hint}</span>
+              </button>`;
+          })
+        : [];
+
+      grid.innerHTML = [...strTiles, ...cardioTiles].join('') || '<div class="empty-msg">Tap any muscle chip above to show exercises.</div>';
 
       grid.querySelectorAll('[data-pick-str]').forEach((b) => {
         b.addEventListener('click', () => {
           const found = allStrengthCatalog().find((x) => x.name === b.dataset.pickStr);
           if (found) openQuickStrengthModal(found);
         });
+      });
+      grid.querySelectorAll('[data-pick-cardio]').forEach((b) => {
+        b.addEventListener('click', () => openQuickCardioModal(b.dataset.pickCardio));
       });
     }
 
@@ -644,7 +664,7 @@
 
     listEl.querySelectorAll('[data-edit-bw]').forEach((b) =>
       b.addEventListener('click', () => {
-        logCategory = 'body';
+        logSpecialMode = 'body';
         renderLogView();
       })
     );
@@ -1545,7 +1565,7 @@
     histEl.querySelectorAll('[data-bh-edit]').forEach((btn) =>
       btn.addEventListener('click', () => {
         selectedLogDate = btn.dataset.bhEdit;
-        logCategory = 'body';
+        logSpecialMode = 'body';
         switchView('log');
       })
     );
@@ -1569,6 +1589,44 @@
     document.getElementById('gsPinInput').value = state.settings.gsPin || '';
     document.getElementById('autoUpdateDefaultsCheck').checked = state.settings.autoUpdateDefaults !== false;
     document.getElementById('syncConfigStatus').textContent = isSyncConfigured() ? 'Connected' : 'Not connected';
+
+    // Weekly Schedule multi-select editor
+    const schedEl = document.getElementById('weeklyScheduleEditor');
+    if (schedEl) {
+      const sched = state.settings.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE;
+      const dayOrder = [
+        [1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun'],
+      ];
+      schedEl.innerHTML = dayOrder
+        .map(([dow, label]) => {
+          const chosen = Array.isArray(sched[dow]) ? sched[dow] : [];
+          return `
+            <div class="sched-row">
+              <span class="sched-day">${label}</span>
+              <div class="sched-chips">
+                ${LOG_CHIP_ORDER.map(
+                  (c) => `<button type="button" class="sched-chip ${chosen.includes(c) ? 'active' : ''}" data-sd="${dow}" data-sc="${c}">${c}</button>`
+                ).join('')}
+              </div>
+            </div>`;
+        })
+        .join('');
+      schedEl.querySelectorAll('.sched-chip').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const dow = Number(btn.dataset.sd);
+          const chip = btn.dataset.sc;
+          if (!state.settings.weeklySchedule) state.settings.weeklySchedule = { ...DEFAULT_WEEKLY_SCHEDULE };
+          const cur = new Set(Array.isArray(state.settings.weeklySchedule[dow]) ? state.settings.weeklySchedule[dow] : []);
+          if (cur.has(chip)) cur.delete(chip);
+          else cur.add(chip);
+          state.settings.weeklySchedule[dow] = LOG_CHIP_ORDER.filter((x) => cur.has(x));
+          saveState();
+          applyScheduleForDate(selectedLogDate);
+          renderSettings();
+          if (isSyncConfigured()) pushToGoogleSheets(true);
+        })
+      );
+    }
 
     const el = document.getElementById('defaultsEditorList');
     const unit = state.settings.displayUnit || 'kg';
@@ -1698,6 +1756,7 @@
 
     document.getElementById('logPickerDate').addEventListener('change', (e) => {
       selectedLogDate = e.target.value || C.toISO(new Date());
+      applyScheduleForDate(selectedLogDate);
       renderLogView();
     });
 
@@ -1717,16 +1776,21 @@
       if (isSyncConfigured()) pushToGoogleSheets(true);
     });
 
-    document.querySelectorAll('#logCategoryTabs .cat-tab').forEach((b) =>
+    document.querySelectorAll('#unifiedLogChips .filter-chip[data-lc]').forEach((b) =>
       b.addEventListener('click', () => {
-        logCategory = b.dataset.cat;
-        renderLogView();
-      })
-    );
-
-    document.querySelectorAll('#weightMuscleFilters .filter-chip[data-mf]').forEach((b) =>
-      b.addEventListener('click', () => {
-        weightMuscleFilter = b.dataset.mf;
+        const lc = b.dataset.lc;
+        if (lc === 'body' || lc === 'note') {
+          logSpecialMode = lc;
+        } else if (lc === 'all') {
+          logSpecialMode = '';
+          activeLogChips = new Set(['all']);
+        } else {
+          logSpecialMode = '';
+          activeLogChips.delete('all');
+          if (activeLogChips.has(lc)) activeLogChips.delete(lc);
+          else activeLogChips.add(lc);
+          if (activeLogChips.size === 0) activeLogChips.add('all');
+        }
         renderLogView();
       })
     );
@@ -1825,10 +1889,14 @@
       }
     });
 
-    // Body Log tab & quick add controls
-    document.getElementById('quickAddBodyBtn').addEventListener('click', () => {
+    // Dashboard quick + Log / + Log Body button
+    document.getElementById('dashQuickLogBtn').addEventListener('click', () => {
       selectedLogDate = C.toISO(new Date());
-      logCategory = 'body';
+      if (dashTab === 'body') {
+        logSpecialMode = 'body';
+      } else {
+        applyScheduleForDate(selectedLogDate);
+      }
       switchView('log');
     });
 
