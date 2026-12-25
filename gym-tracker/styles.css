@@ -1138,3 +1138,11 @@ input[type="date"],
     gap: 10px;
   }
 }
+
+/* Remove mobile browser blue tap highlight flash for native-app feel */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .filter-chip, .var-pill {
+  touch-action: manipulation;
+}
