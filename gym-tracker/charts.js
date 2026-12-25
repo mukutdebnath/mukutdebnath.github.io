@@ -250,6 +250,30 @@ window.GymCharts = (() => {
       return minKg; // null if not logged that week
     }
 
+    if (card.mode === 'ex_secs') {
+      let secs = 0;
+      sessionsInRange.forEach((sess) => {
+        (sess.exercises || []).forEach((ex) => {
+          if (ex.name.toLowerCase() === card.exerciseName.toLowerCase()) {
+            secs += calcExerciseReps(ex);
+          }
+        });
+      });
+      return secs;
+    }
+
+    if (card.mode === 'core_reps') {
+      let reps = 0;
+      sessionsInRange.forEach((sess) => {
+        (sess.exercises || []).forEach((ex) => {
+          if (ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank') {
+            reps += calcExerciseReps(ex);
+          }
+        });
+      });
+      return reps;
+    }
+
     if (card.mode === 'muscle_sets') {
       let sets = 0;
       sessionsInRange.forEach((sess) => {
@@ -264,7 +288,9 @@ window.GymCharts = (() => {
       let kcal = 0;
       sessionsInRange.forEach((sess) => {
         (sess.cardio || []).forEach((c) => {
-          if (c.id === card.machineId) kcal += Number(c.calories) || 0;
+          if (card.machineId ? c.id === card.machineId : c.id !== 'walk') {
+            kcal += Number(c.calories) || 0;
+          }
         });
       });
       return Math.round(kcal);
@@ -314,8 +340,8 @@ window.GymCharts = (() => {
           deltaClass = pct > 0 ? 'delta-up' : pct < 0 ? 'delta-down' : 'delta-flat';
           deltaLabel = pct > 0 ? `+${pct}%` : `${pct}%`;
         }
-      } else if (card.mode === 'ex_reps' || card.mode === 'muscle_sets') {
-        const unitLabel = card.mode === 'muscle_sets' ? 'sets' : 'reps';
+      } else if (card.mode === 'ex_reps' || card.mode === 'core_reps' || card.mode === 'ex_secs' || card.mode === 'muscle_sets') {
+        const unitLabel = card.mode === 'muscle_sets' ? 'sets' : card.mode === 'ex_secs' ? 'sec' : 'reps';
         mainText = `${curRaw} ${unitLabel}`;
         lastText = `vs ${prevRaw}`;
         if (curRaw > 0 && prevRaw === 0) {
@@ -408,7 +434,7 @@ window.GymCharts = (() => {
       if (card.mode === 'cardio_kcal') {
         wkSess.forEach((sess) => {
           (sess.cardio || []).forEach((c) => {
-            if (c.id === card.machineId) {
+            if (card.machineId ? c.id === card.machineId : c.id !== 'walk') {
               exTotals[c.name] = (exTotals[c.name] || 0) + (Number(c.calories) || 0);
             }
           });
@@ -420,8 +446,9 @@ window.GymCharts = (() => {
             let match = false;
             if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
             else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
+            else if (card.mode === 'core_reps') match = ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank';
             else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
-            else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+            else if (card.mode === 'ex_reps' || card.mode === 'ex_secs' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
               match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();
             }
             if (!match) return;
@@ -436,7 +463,7 @@ window.GymCharts = (() => {
               exTotals[key] = (exTotals[key] || 0) + v;
             } else if (card.mode === 'muscle_sets') {
               exTotals[key] = (exTotals[key] || 0) + (ex.sets?.length || 0);
-            } else if (card.mode === 'ex_reps') {
+            } else if (card.mode === 'ex_reps' || card.mode === 'core_reps' || card.mode === 'ex_secs') {
               exTotals[key] = (exTotals[key] || 0) + calcExerciseReps(ex);
             }
           });
@@ -448,7 +475,7 @@ window.GymCharts = (() => {
         if (card.mode === 'muscle_vol' || card.mode === 'total_vol' || card.mode === 'ex_pullup_vol') {
           return `${k} ${kgToDisplay(v, unit)}`;
         }
-        if (card.mode === 'muscle_sets') return `${k} ${v}s`;
+        if (card.mode === 'muscle_sets' || card.mode === 'ex_secs') return `${k} ${v}s`;
         if (card.mode === 'cardio_kcal') return `${k} ${Math.round(v)}`;
         return `${k} ${v}`;
       });
@@ -471,8 +498,10 @@ window.GymCharts = (() => {
           tip: raw === null ? 'Set body weight in Settings' : `${val} ${unit}`,
           detail,
         });
-      } else if (card.mode === 'ex_reps') {
+      } else if (card.mode === 'ex_reps' || card.mode === 'core_reps') {
         points.push({ date: label, value: raw, tip: `${raw} reps`, detail });
+      } else if (card.mode === 'ex_secs') {
+        points.push({ date: label, value: raw, tip: `${raw} sec`, detail });
       } else if (card.mode === 'muscle_sets') {
         points.push({ date: label, value: raw, tip: `${raw} sets`, detail });
       } else if (card.mode === 'ex_min_assist') {
@@ -492,9 +521,11 @@ window.GymCharts = (() => {
     const metricName =
       card.mode === 'muscle_vol' || card.mode === 'total_vol'
         ? `Volume (${unit})`
-        : card.mode === 'ex_reps'
+        : card.mode === 'ex_reps' || card.mode === 'core_reps'
           ? 'Total Reps'
-          : card.mode === 'muscle_sets'
+          : card.mode === 'ex_secs'
+            ? 'Total Hold Time (sec)'
+            : card.mode === 'muscle_sets'
             ? 'Total Sets'
             : card.mode === 'ex_pullup_vol'
               ? `Effective Volume (${unit} — BW − assist)`
@@ -515,7 +546,7 @@ window.GymCharts = (() => {
     if (card.mode === 'cardio_kcal') {
       sorted.forEach((sess) => {
         (sess.cardio || []).forEach((c) => {
-          if (c.id !== card.machineId) return;
+          if (card.machineId ? c.id !== card.machineId : c.id === 'walk') return;
           const key = c.name;
           if (!map[key]) map[key] = [];
           map[key].push({ date: sess.date, ...c });
@@ -534,8 +565,9 @@ window.GymCharts = (() => {
         let match = false;
         if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
         else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
+        else if (card.mode === 'core_reps') match = ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank';
         else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
-        else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+        else if (card.mode === 'ex_reps' || card.mode === 'ex_secs' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
           match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();
         }
         if (!match) return;

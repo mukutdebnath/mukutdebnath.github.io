@@ -10,13 +10,13 @@ window.GymConfig = (() => {
     { id: 'Legs', label: 'Legs', tab: 'muscle', color: NAVY, mode: 'muscle_vol' },
     { id: 'Back', label: 'Back', tab: 'muscle', color: NAVY, mode: 'muscle_vol' },
     { id: 'Shoulders', label: 'Shoulders', tab: 'muscle', color: NAVY, mode: 'muscle_vol' },
-    // Tab 2: Warmup & Core (exact order: Treadmill & X-Trainer, Push-ups & Pull-ups, Squats & Core)
-    { id: 'Treadmill', label: 'Treadmill', tab: 'warmup', color: NAVY, mode: 'cardio_kcal', machineId: 'treadmill' },
-    { id: 'Cross Trainer', label: 'X-Trainer', tab: 'warmup', color: NAVY, mode: 'cardio_kcal', machineId: 'cross_trainer' },
+    // Tab 2: Cardio & BW (exact order: Cardio & Plank, Push-ups & Pull-ups, Squats & Core)
+    { id: 'Cardio', label: 'Cardio', tab: 'warmup', color: NAVY, mode: 'cardio_kcal' },
+    { id: 'Plank', label: 'Plank', tab: 'warmup', color: NAVY, mode: 'ex_secs', exerciseName: 'Plank' },
     { id: 'Push-ups', label: 'Push-ups', tab: 'warmup', color: NAVY, mode: 'ex_reps', exerciseName: 'Push-ups' },
     { id: 'Pull-ups', label: 'Pull-ups', tab: 'warmup', color: NAVY, mode: 'ex_pullup_vol', exerciseName: 'Pull-ups' },
     { id: 'Squats', label: 'Squats', tab: 'warmup', color: NAVY, mode: 'ex_reps', exerciseName: 'Squats' },
-    { id: 'Core', label: 'Core', tab: 'warmup', color: NAVY, mode: 'muscle_sets' },
+    { id: 'Core', label: 'Core', tab: 'warmup', color: NAVY, mode: 'core_reps' },
   ];
 
   const MUSCLE_GROUPS = DASHBOARD_CARDS.filter((c) => c.tab === 'muscle');
