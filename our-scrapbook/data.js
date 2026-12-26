@@ -18,7 +18,7 @@
 
 const STORY_CONFIG = {
   coupleNames: "Chandrima & Mukut",
-  pageTitle: "Our Story • Through the Days",
+  pageTitle: "Our Scrapbook",
   pageSubtitle: "A collection of days we've shared, one memory at a time.",
   anniversaryDate: "2026-01-01",
   // Custom split-month calendar sheets (merges trips spanning across month boundaries!)
@@ -38,7 +38,7 @@ const STORY_CONFIG = {
       endDate: "2026-11-14"
     }
   ],
-  // Optional: drop an mp3 file in us-story/audio/our-song.mp3 and set path here.
+  // Optional: drop an mp3 file in our-scrapbook/audio/our-song.mp3 and set path here.
   // When empty, a gentle built-in romantic music-box melody plays on the vinyl player!
   bgMusicUrl: "",
   bgMusicTitle: "Our Anniversary Melody",
@@ -49,7 +49,7 @@ const STORY_CONFIG = {
     to: "To my dearest Chandrima,",
     title: "Happy 1st Anniversary, My Love ❤️",
     message: "One whole magical year since 1st January 2026 — full of laughter, cozy coffees, evening walks, and tiny moments that turned into my favorite core memories.\n\nI put together this little desk calendar & scrapbook of our first year together so we can flip through our days, one page at a time.",
-    buttonText: "Open Our Story ✨"
+    buttonText: "Open Our Scrapbook ✨"
   },
 
   // Peelable Sticky Notes on the Desk (click to cycle!)
@@ -101,21 +101,12 @@ const MEMORIES = [
         ]
       },
       {
-        layout: "ticket-stub",
+        layout: "2-photo-diagonal",
         pageHeader: "Cafe Tea & Me • 07 Feb 2026",
         photos: [
           { src: "images/2026-02-07/PXL_20260207_140456204.jpg" },
           { src: "images/2026-02-07/PXL_20260207_140950503.jpg" }
-        ],
-        ticket: {
-          venue: "CAFE TEA & ME",
-          date: "07 FEB 2026 • ROSE DAY",
-          items: [
-            { name: "2x Warm Coffees", price: "PRICELESS" },
-            { name: "Hours of Conversation", price: "UNLIMITED" }
-          ],
-          footer: "ADMIT TWO • FOREVER ♥"
-        }
+        ]
       }
     ],
 
@@ -716,10 +707,9 @@ const MEMORIES = [
       },
       {
         layout: "single-photo",
-        frame: "torn",
         pageHeader: "Aquilaria • 02 Jun 2026",
         photo: {
-          src: "images/2026-06-02/IMG-20260602-WA0069.jpg"
+          src: "images/2026-06-02/IMG-20260602-WA0133.jpg"
         }
       },
       {
@@ -733,9 +723,10 @@ const MEMORIES = [
       },
       {
         layout: "single-photo",
+        frame: "torn",
         pageHeader: "Aquilaria • 02 Jun 2026",
         photo: {
-          src: "images/2026-06-02/IMG-20260602-WA0133.jpg"
+          src: "images/2026-06-02/IMG-20260602-WA0069.jpg"
         }
       },
       {
@@ -1070,7 +1061,8 @@ const MEMORIES = [
       {
         layout: "thermal-bill",
         pageHeader: "Bikaner • 14 Oct 2026",
-        billId: "bikaner-express"
+        billId: "bikaner-express",
+        caption: "Yes, idli dosa and jol for the rugi manush 😭"
       }
     ]
   },

@@ -659,6 +659,7 @@
 
     // 100% Static 3:4 Scrapbook Shelf — pure hard-printed covers, zero peeking or auto-swapping!
     staticShelfBooks.innerHTML = '';
+    staticShelfBooks.scrollLeft = 0;
     mItem.memories.forEach((memory) => {
       const c = memory.cover || {};
       const coverPhotos = getCoverPhotos(c);
@@ -708,23 +709,26 @@
   }
 
   function initDeskProps() {
-    // 2x4 Upright White Pinned Polaroids Wall (8 pinned photos + short title + pink pushpin!)
+    // 2x4 Upright White Pinned Polaroids Wall (21 pure two-of-us couple selfies — zero solo/group/landscape!)
     const PINNED_POLAROID_PHOTOS = [
-      { src: 'images/2026-02-07/PXL_20260207_140723772.jpg', caption: 'First Date' },
       { src: 'images/2026-02-08/PXL_20260208_120538766.jpg', caption: 'First Mela' },
       { src: 'images/2026-02-11/PXL_20260211_101125843.jpg', caption: 'Promise Day' },
       { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', caption: 'First Lunch' },
-      { src: 'images/2026-05-28/PXL_20260528_105758423.jpg', caption: 'Park Date' },
+      { src: 'images/2026-05-28/PXL_20260528_105758423.jpg', caption: 'Baskin Robbins' },
+      { src: 'images/2026-05-28/PXL_20260528_120352757.jpg', caption: 'Eco Park' },
       { src: 'images/2026-05-29/PXL_20260529_121128241.jpg', caption: 'Movie Date' },
-      { src: 'images/2026-05-31/PXL_20260531_125300184.jpg', caption: 'Shopping' },
-      { src: 'images/2026-06-01/PXL_20260601_142607026.jpg', caption: '5 Months' },
+      { src: 'images/2026-05-31/PXL_20260531_125805996.jpg', caption: 'Shopping' },
+      { src: 'images/2026-06-01/PXL_20260601_142431747.jpg', caption: '5 Months' },
       { src: 'images/2026-06-02/PXL_20260602_124000556.jpg', caption: 'Birthday' },
-      { src: 'images/2026-06-03/PXL_20260603_121257959.jpg', caption: 'Evening Walk' },
       { src: 'images/2026-06-04/PXL_20260604_132735321.jpg', caption: 'Cheesecake' },
       { src: 'images/2026-06-06/PXL_20260606_143425464.jpg', caption: 'June Finale' },
       { src: 'images/2026-10-14/PXL_20261014_124628342.jpg', caption: 'Dinner Date' },
-      { src: 'images/2026-10-15/PXL_20261015_110145113.jpg', caption: 'Puja Night' },
-      { src: 'images/2026-10-17/PXL_20261017_153204372.jpg', caption: 'Shaptami' },
+      { src: 'images/2026-10-14/PXL_20261014_102441610.jpg', caption: 'Mirror' },
+      { src: 'images/2026-10-15/PXL_20261015_110145113.jpg', caption: 'Movie & Dinner' },
+      { src: 'images/2026-10-16/PXL_20261016_161836777_c.jpg', caption: 'Shosthi' },
+      { src: 'images/2026-10-17/PXL_20261017_142653898.jpg', caption: 'Shaptami' },
+      { src: 'images/2026-10-17/PXL_20261017_153204372.jpg', caption: 'Pandal Hop' },
+      { src: 'images/2026-10-18/PXL_20261018_165614325.jpg', caption: 'Shaptami II' },
       { src: 'images/2026-10-19/PXL_20261019_181805501.jpg', caption: 'Ashtami' },
       { src: 'images/2026-10-20/PXL_20261020_125249880.jpg', caption: 'Navami' },
       { src: 'images/2026-11-03/PXL_20261103_083047170.jpg', caption: 'Airport Tata' }
@@ -1141,29 +1145,12 @@
     const activeBtns = tentCalendarCard.querySelectorAll('.tent-day.has-memory');
     activeBtns.forEach(btn => {
       const dateStr = btn.getAttribute('data-date');
-      const mem = memoryMap.get(dateStr);
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        hideCalendarHoverPeek();
         playPaperFlipSound();
         navigateToDate(dateStr);
       });
-
-      // Desktop Hover Polaroid Peek
-      btn.addEventListener('mouseenter', () => {
-        if (!mem || !calendarHoverPeek || window.innerWidth <= 900) return;
-        const cPhotos = getCoverPhotos(mem.cover);
-        const hero = cPhotos.length ? cPhotos[0].src : '';
-        const title = (mem.cover && mem.cover.title) || mem.title || 'Our Date';
-        if (hero && hoverPeekImg) {
-          hoverPeekImg.src = hero;
-          hoverPeekTitle.textContent = title;
-          calendarHoverPeek.classList.add('visible');
-        }
-      });
-
-      btn.addEventListener('mouseleave', hideCalendarHoverPeek);
     });
 
     if (btnMonthPrev) btnMonthPrev.disabled = (monthIndex === 0);
@@ -1412,8 +1399,10 @@
     'paper-stock-grid'
   ];
 
-  function getPaperStockClass(seed = 0) {
-    return PAPER_STOCK_CLASSES[Math.abs(seed) % PAPER_STOCK_CLASSES.length];
+  let currentBookPaperStock = 'paper-stock-dotgrid';
+
+  function getPaperStockClass() {
+    return currentBookPaperStock;
   }
 
   function renderPhotoAttachment(seed = 0, positionHint = 'top') {
@@ -1750,8 +1739,8 @@
         <div class="t-grid-4 is-cafe t-bill-highlight">
           <span>4 Selfie</span>
           <span>0</span>
-          <span>0.00</span>
-          <span>Forgot 😅</span>
+          <span>😅</span>
+          <span>Forgot</span>
         </div>
         <hr class="t-dash-hr" />
         <div class="t-grid-4 is-subtot t-normal">
@@ -2163,7 +2152,6 @@
               const z = photos.length - idx;
               return `
                 <div class="stack-card polaroid-print" data-stack-idx="${idx}" style="z-index: ${z}; transform: ${getRandomPhotoTransform(5.2, 6)};">
-                  <button type="button" class="stack-zoom-btn" title="Zoom Photo" data-lightbox-src="${escapeAttr(ph.src)}" data-lightbox-caption="${escapeAttr(ph.caption || '')}">🔍</button>
                   <img src="${escapeAttr(ph.src)}" class="${focusClass(ph)}" alt="Stack Photo" loading="lazy" />
                   ${ph.caption ? `<p class="polaroid-caption">${ph.caption}</p>` : ''}
                 </div>
@@ -2171,7 +2159,6 @@
             }).join('')}
           </div>
           <div class="stack-controls">
-            <span class="stack-tap-hint">👆 Tap photo to peel next</span>
             <span class="stack-counter">1 / ${photos.length}</span>
           </div>
           ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
@@ -2263,7 +2250,7 @@
       layout === 'single-photo-layered' ||
       layout === '2-photo-fill-vertical' ||
       (layout === 'single-photo' && (pageData.fill === true || pageData.fit === 'fill' || pageData.style === 'paste-over-print'));
-    const paperStockCls = isPrintedFillPage ? '' : ` ${getPaperStockClass(pageIdx)}`;
+    const paperStockCls = ` ${getPaperStockClass()}`;
 
     const easterEggHtml = (pageData.easterEgg && pageData.easterEgg.href)
       ? `<a class="scrapbook-easter-egg" href="${escapeAttr(pageData.easterEgg.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(pageData.easterEgg.title || 'Secret note')}" title="${escapeAttr(pageData.easterEgg.title || '')}">
@@ -2563,6 +2550,7 @@
       scrapbookMiniFilmstrip.appendChild(card);
     });
 
+    tuneDiagonalPhotos();
     updateMiniFilmstripHighlight();
   }
 
@@ -2614,6 +2602,7 @@
 
   function applyRandomScrapbookPalette() {
     const pal = SCRAPBOOK_PALETTES[Math.floor(Math.random() * SCRAPBOOK_PALETTES.length)];
+    currentBookPaperStock = PAPER_STOCK_CLASSES[Math.floor(Math.random() * PAPER_STOCK_CLASSES.length)];
     scrapbookBook.style.setProperty('--theme-light', pal.light);
     scrapbookBook.style.setProperty('--theme-medium', pal.medium);
     scrapbookBook.style.setProperty('--theme-accent', pal.accent);
@@ -2770,7 +2759,27 @@
       preloadUpcomingPages(currentPageIndex + 1);
     }
 
+    tuneDiagonalPhotos();
     updateMiniFilmstripHighlight();
+  }
+
+  function tuneDiagonalPhotos() {
+    if (!scrapbookBook) return;
+    scrapbookBook.querySelectorAll('.diag-photo img').forEach(img => {
+      const box = img.closest('.diag-photo');
+      if (!box) return;
+      const applyRatio = () => {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const r = img.naturalWidth / img.naturalHeight;
+        box.classList.toggle('is-landscape-diag', r >= 0.92);
+        box.classList.toggle('is-wide-diag', r >= 0.66 && r < 0.92);
+      };
+      if (img.complete && img.naturalWidth) {
+        applyRatio();
+      } else {
+        img.addEventListener('load', applyRatio, { once: true });
+      }
+    });
   }
 
   function showChapterToast(msg) {
@@ -2894,6 +2903,26 @@
       btnSlideshowToggle.blur();
       toggleSlideshow();
     });
+  }
+
+  if (staticShelfBooks) {
+    staticShelfBooks.addEventListener('wheel', (e) => {
+      if (staticShelfBooks.scrollWidth <= staticShelfBooks.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        staticShelfBooks.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
+  if (scrapbookMiniFilmstrip) {
+    scrapbookMiniFilmstrip.addEventListener('wheel', (e) => {
+      if (scrapbookMiniFilmstrip.scrollWidth <= scrapbookMiniFilmstrip.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        scrapbookMiniFilmstrip.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
   }
 
   // Delegated Clicks inside Scrapbook (Polaroid Stack Peel, Lightbox, Closing Buttons)
@@ -3364,7 +3393,7 @@
     renderBookView();
     renderMiniFilmstrip();
 
-    document.title = `${title} • ${formattedShort} | Our Story`;
+    document.title = `${title} • ${formattedShort} | Our Scrapbook`;
 
     return true;
   }
@@ -3425,7 +3454,7 @@
     renderMiniFilmstrip();
     startRewindPetals();
 
-    document.title = '✨ Our Year Rewind • 1st Anniversary | Our Story';
+    document.title = '✨ Our Year Rewind • Our Scrapbook';
     return true;
   }
 
@@ -3477,7 +3506,7 @@
     if (typeof STORY_CONFIG !== 'undefined' && STORY_CONFIG.pageTitle) {
       document.title = STORY_CONFIG.pageTitle;
     } else {
-      document.title = 'Our Story • Through the Days';
+      document.title = 'Our Scrapbook';
     }
   }
 
