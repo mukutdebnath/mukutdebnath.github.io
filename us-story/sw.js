@@ -1,4 +1,4 @@
-const CACHE_NAME = 'our-story-v1';
+const CACHE_NAME = 'our-story-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,9 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Let browser stream video files natively with HTTP Range requests
+  if (url.pathname.endsWith('.mp4')) return;
 
   // Cache-First for photos (fast + offline scrapbook browsing)
   if (url.pathname.includes('/images/') || url.pathname.includes('/icons/')) {

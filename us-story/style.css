@@ -7545,3 +7545,922 @@ body.night-mode .skip-intro-btn:hover {
     height: clamp(90px, 16.5dvh, 112px) !important;
   }
 }
+
+/* ==========================================================================
+   SCRAPBOOK STUDIO CONSISTENCY: CLEAN BRASS SPIRAL, SAFE SPINE & TRUE HINGE
+   ========================================================================== */
+
+/* 1. Sleek Minimalist Light-Oak Hardcover Rim & Remove Clunky Silk Ribbon */
+.scrapbook-book::before {
+  inset: -4px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(180deg, #DFBE8C 0%, #C79F67 55%, #B0854D 100%) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 246, 228, 0.5) !important;
+}
+body.night-mode .scrapbook-book::before {
+  background: linear-gradient(180deg, #6E5236 0%, #523C27 60%, #3E2C1B 100%) !important;
+}
+.book-silk-ribbon {
+  display: none !important;
+}
+
+/* Soft, Editorial Paper Fold Shadows (No Heavy Dark-Grey Spine Bar!) */
+.book-page.page-left {
+  border-radius: 8px 0 0 8px;
+  box-shadow: inset -10px 0 16px rgba(62, 46, 32, 0.055) !important;
+}
+.book-page.page-right {
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset 10px 0 16px rgba(62, 46, 32, 0.055) !important;
+}
+.scrapbook-book.mobile-single .book-page.page-right,
+.scrapbook-book.is-cover-only .book-page.page-right,
+.scrapbook-book.is-single-cover-view .book-page.page-right {
+  border-radius: 5px 9px 9px 5px;
+  box-shadow: inset 12px 0 16px rgba(62, 46, 32, 0.06) !important;
+}
+
+/* 2. Crisp Studio Wire-O Twin-Wire Spiral Binding (Wraps Around Outer Edge!) */
+.scrapbook-book {
+  overflow: visible !important;
+}
+.spiral-binding {
+  width: 30px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  padding: 16px 0;
+}
+.scrapbook-book:not(.mobile-single):not(.is-cover-only):not(.is-single-cover-view) .spiral-binding {
+  margin: 0 -15px !important;
+}
+.spiral-binding.spiral-left {
+  width: 26px !important;
+  left: -8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.spiral-ring {
+  height: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ring-hole {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #4C3B2E !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 250, 240, 0.55) !important;
+}
+.ring-hole.left-hole  { left: 1px !important; }
+.ring-hole.right-hole { right: 1px !important; }
+
+.spiral-binding.spiral-left .ring-hole.left-hole {
+  display: none !important;
+}
+.spiral-binding.spiral-left .ring-hole.right-hole {
+  right: auto !important;
+  left: 19px !important;
+}
+
+/* Twin-Wire Brushed-Brass Coil (Double Parallel Wire Loops Extending Around Edge!) */
+.ring-wire {
+  width: 24px !important;
+  height: 9px !important;
+  left: 3px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  position: absolute;
+}
+.ring-wire::before,
+.ring-wire::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2.6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9A7440 0%, #DFBE8A 32%, #F6E2BE 52%, #C99F64 78%, #8F6A38 100%);
+  box-shadow: 0 1.5px 2.5px rgba(38, 24, 12, 0.36);
+}
+.ring-wire::before { top: 1px; }
+.ring-wire::after  { bottom: 1px; }
+
+/* Single-Page Left Binding: Twin-Wire Loops Overhang Outside the Left Cover Edge! */
+.spiral-binding.spiral-left .ring-wire {
+  width: 23px !important;
+  left: 0px !important;
+}
+.spiral-binding.spiral-left .ring-wire::before,
+.spiral-binding.spiral-left .ring-wire::after {
+  border-radius: 999px 4px 4px 999px;
+  background: linear-gradient(90deg, #7D5B2E 0%, #DFBE8A 24%, #F8E6C6 46%, #C59B60 78%, #8C6836 100%);
+  box-shadow:
+    -1px 1px 2px rgba(32, 20, 10, 0.25),
+    0 2px 3px rgba(32, 20, 10, 0.34);
+}
+body.night-mode .ring-hole {
+  background: #140F0C !important;
+  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.75) !important;
+}
+body.night-mode .ring-wire::before,
+body.night-mode .ring-wire::after {
+  background: linear-gradient(90deg, #5C4327 0%, #B38E5B 42%, #D4B27F 56%, #7D5D3A 100%);
+}
+
+/* 3. Spine Safe-Zone on ALL Internal Pages — Including Printed Fill Pages! (Only Cover Bleeds!) */
+.scrapbook-book.mobile-single .page-inner:not(.cover-page-layout):not(.is-printed-fill-page) {
+  padding: 10px 14px 12px 28px !important;
+}
+.scrapbook-book.mobile-single .page-inner.is-printed-fill-page {
+  padding: 0 0 0 24px !important;
+  background-color: var(--theme-light, #FBF8F2) !important;
+}
+.scrapbook-book.mobile-single .page-inner.is-printed-fill-page .page-header-banner {
+  padding: 8px 12px 7px 12px !important;
+}
+.scrapbook-book.mobile-single .page-inner.is-printed-fill-page .single-layered-stage {
+  padding-left: 0;
+}
+
+/* Desktop 2-Page Spread Inner Spine Safe-Zones (All Internal Pages incl. Printed Fill!) */
+.scrapbook-book:not(.mobile-single):not(.is-cover-only):not(.is-single-cover-view)
+  .page-left .page-inner:not(.cover-page-layout):not(.is-printed-fill-page) {
+  padding: 10px 26px 12px 14px !important;
+}
+.scrapbook-book:not(.mobile-single):not(.is-cover-only):not(.is-single-cover-view)
+  .page-right .page-inner:not(.cover-page-layout):not(.is-printed-fill-page) {
+  padding: 10px 14px 12px 26px !important;
+}
+.scrapbook-book:not(.mobile-single):not(.is-cover-only):not(.is-single-cover-view)
+  .page-left .page-inner.is-printed-fill-page {
+  padding: 0 22px 0 0 !important;
+  background-color: var(--theme-light, #FBF8F2) !important;
+}
+.scrapbook-book:not(.mobile-single):not(.is-cover-only):not(.is-single-cover-view)
+  .page-right .page-inner.is-printed-fill-page {
+  padding: 0 0 0 22px !important;
+  background-color: var(--theme-light, #FBF8F2) !important;
+}
+
+/* Ensure Covers Always Stay Edge-to-Edge Full-Bleed */
+.page-inner.cover-hardprint,
+.page-inner.cover-page-layout {
+  padding: 0 !important;
+}
+
+/* 4. Cleaner Editorial Header Band & Page Number (Matched to Studio Calendar) */
+.page-color-header-block {
+  height: 36px !important;
+  border-bottom: 1px solid rgba(145, 118, 92, 0.2) !important;
+  opacity: 0.72 !important;
+}
+.page-inner.is-printed-fill-page .page-header-banner {
+  padding: 8px 14px 7px 14px !important;
+  border-bottom: 1px solid rgba(145, 118, 92, 0.2) !important;
+  background: var(--theme-light, #FBF8F2) !important;
+}
+.page-header-banner {
+  font-size: clamp(1.05rem, 2vw, 1.32rem) !important;
+  font-weight: 600 !important;
+  margin-bottom: 6px !important;
+}
+.page-corner-number {
+  font-family: var(--font-sans) !important;
+  font-size: 0.64rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  color: rgba(110, 92, 76, 0.56) !important;
+  bottom: 6px !important;
+  right: 11px !important;
+  z-index: 12 !important;
+}
+.page-left .page-corner-number {
+  right: auto !important;
+  left: 11px !important;
+}
+
+/* 5. Physically Accurate Spine-Hinged Page-Turn Animations (Spine NEVER Lifts!) */
+.book-page.page-right {
+  transform-origin: left center !important;
+}
+.book-page.page-left {
+  transform-origin: right center !important;
+}
+
+/* Right page (mobile & desktop right): hinged strictly at LEFT spine; ONLY right outer edge lifts! */
+.book-page.page-right.animate-flip-next {
+  animation: spineHingeRightNext 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+.book-page.page-right.animate-flip-prev {
+  animation: spineHingeRightPrev 0.30s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Left page (desktop spread backward turn): hinged strictly at RIGHT spine; ONLY left outer edge lifts! */
+.book-page.page-left.animate-flip-prev {
+  animation: spineHingeLeftPrev 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes spineHingeRightNext {
+  0%   { transform: perspective(1400px) rotateY(-16deg); opacity: 0.68; }
+  100% { transform: perspective(1400px) rotateY(0deg);   opacity: 1; }
+}
+@keyframes spineHingeRightPrev {
+  0%   { transform: perspective(1400px) rotateY(-28deg); opacity: 0.52; }
+  100% { transform: perspective(1400px) rotateY(0deg);   opacity: 1; }
+}
+@keyframes spineHingeLeftPrev {
+  0%   { transform: perspective(1400px) rotateY(18deg);  opacity: 0.68; }
+  100% { transform: perspective(1400px) rotateY(0deg);   opacity: 1; }
+}
+
+/* Miniature Wire-O Twin-Wire Spiral Trial on Calendar Lower Shelf Books */
+.static-shelf-books {
+  padding-left: 14px !important;
+  gap: clamp(12px, 1.8vw, 20px) !important;
+}
+.static-shelf-book {
+  overflow: visible !important;
+  background: transparent !important;
+}
+.static-book-cover-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 7px 7px 3px;
+  overflow: hidden;
+  background: #2A231F;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+.static-book-header {
+  padding-left: 12px !important;
+}
+
+.static-book-spiral {
+  position: absolute;
+  top: 9%;
+  bottom: 9%;
+  left: -4px;
+  width: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 6;
+  pointer-events: none;
+}
+.static-book-spiral .mini-coil {
+  position: relative;
+  width: 10px;
+  height: 4.5px;
+  display: block;
+}
+.static-book-spiral .mini-coil::before,
+.static-book-spiral .mini-coil::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8B6534 0%, #E7CAA0 42%, #F8E8CB 56%, #B4894F 100%);
+  box-shadow: 0 1px 1.5px rgba(25, 16, 8, 0.45);
+}
+.static-book-spiral .mini-coil::before { top: 0; }
+.static-book-spiral .mini-coil::after  { bottom: 0; }
+
+body.night-mode .static-book-spiral .mini-coil::before,
+body.night-mode .static-book-spiral .mini-coil::after {
+  background: linear-gradient(90deg, #5C4327 0%, #B89363 48%, #D8B785 60%, #7A5A37 100%);
+}
+
+/* ==========================================================================
+   SCRAPBOOK RESPONSIVE FRAMING & DETAIL POLISH (ZERO SHORT-SCREEN BREAKAGE)
+   ========================================================================== */
+
+/* 1. Fix Top Bar Pill Ellipsis (Extra Room Now That Only Play + Theme Sit on Right!) */
+.scrapbook-top-bar {
+  gap: 8px;
+}
+.scrapbook-title-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 118px);
+}
+#date-quick-badge {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 2. Anchor Brass Paperclip Directly to Photo Top-Center (Never Floats in Margin!) */
+.brass-paperclip-pin {
+  top: -12px !important;
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) rotate(-8deg) !important;
+}
+
+/* 3. Keep Cover Title & Cute Sticker Clear of Overhanging Twin-Wire Coils */
+#scrapbook-book.mobile-single .cover-overlay-header,
+#scrapbook-book.is-single-cover-view .cover-overlay-header {
+  padding-left: 26px !important;
+}
+#scrapbook-book.mobile-single .scrapbook-cute-sticker {
+  left: 34px !important;
+}
+
+/* 4. Slim Light-Oak Ledge Beneath Mini Page Filmstrip (Only 5px — Safe on ALL Heights!) */
+.scrapbook-mini-filmstrip-wrap {
+  width: 100%;
+  max-width: 94vw;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.scrapbook-mini-filmstrip {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  touch-action: pan-x;
+}
+.scrapbook-oak-ledge {
+  width: min(320px, 84vw);
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #E4C392 0%, #D3AC76 52%, #BA8F56 100%);
+  box-shadow: 0 4px 10px rgba(45, 30, 15, 0.14);
+  flex-shrink: 0;
+}
+body.night-mode .scrapbook-oak-ledge {
+  background: linear-gradient(180deg, #7A5C3D 0%, #634930 55%, #4B3622 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+/* 5. Always-Visible Bottom Chapter Neighbor Links (Single Unified Chapter Nav!)
+   Editorial Header stays Tall-Mobile Only (>= 770px) so short screens stay uncramped! */
+.scrapbook-editorial-header {
+  display: none;
+}
+
+.scrapbook-chapter-neighbors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 14px 0 14px;
+  flex-shrink: 0;
+  z-index: 20;
+  max-width: 94vw;
+  margin: 0 auto;
+}
+.sb-neighbor-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6B5D51;
+  cursor: pointer;
+  max-width: 42vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.sb-neighbor-btn:hover {
+  color: #B45242;
+}
+.sb-neighbor-dot {
+  font-size: 0.65rem;
+  color: rgba(145, 118, 92, 0.55);
+  user-select: none;
+}
+body.night-mode .sb-neighbor-btn {
+  color: rgba(242, 235, 225, 0.68);
+}
+body.night-mode .sb-neighbor-btn:hover {
+  color: #FFE4B5;
+}
+
+/* ONLY Activate Editorial Chapter Header When Tall Mobile / Fullscreen PWA Has Extra Space (>= 770px!) */
+@media (max-width: 768px) and (min-height: 770px) {
+  /* Hide duplicate middle pill in top bar when the full Editorial Chapter Header is shown */
+  .scrapbook-title-pill {
+    display: none !important;
+  }
+
+  .scrapbook-editorial-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 3px;
+    padding: 4px 16px 2px 16px;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .sb-editorial-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #B45848;
+  }
+  .sb-editorial-title {
+    font-family: var(--font-serif, 'Playfair Display', serif);
+    font-style: italic;
+    font-size: clamp(1.32rem, 5.2vw, 1.72rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #26201D;
+    margin: 0;
+    max-width: 90vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sb-editorial-rule {
+    width: 38px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #E4C392, #BA8F56);
+    margin-top: 4px;
+  }
+  body.night-mode .sb-editorial-eyebrow {
+    color: #E2BE89;
+  }
+  body.night-mode .sb-editorial-title {
+    color: #F4EDE4;
+  }
+}
+
+/* ==========================================================================
+   SUBTLE HIDDEN SCRAPBOOK MARGIN EASTER EGG LINK (e.g. Valentine's Day v-2026)
+   ========================================================================== */
+.scrapbook-easter-egg {
+  position: absolute;
+  bottom: 5px;
+  left: 34px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 8px;
+  text-decoration: none;
+  color: #9E5650;
+  opacity: 0.34;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  transform: rotate(-4deg);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.scrapbook-easter-egg .easter-egg-heart {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.scrapbook-easter-egg:hover,
+.scrapbook-easter-egg:focus-visible,
+.scrapbook-easter-egg:active {
+  opacity: 0.94;
+  color: #C23B4B;
+  transform: rotate(-1deg) scale(1.12);
+  outline: none;
+}
+
+/* Keep clear of right-spine when placed on desktop left-hand page */
+.book-page.page-left .scrapbook-easter-egg {
+  left: 14px;
+}
+
+body.night-mode .scrapbook-easter-egg {
+  color: #9A554F;
+  opacity: 0.36;
+}
+
+body.night-mode .scrapbook-easter-egg:hover,
+body.night-mode .scrapbook-easter-egg:focus-visible,
+body.night-mode .scrapbook-easter-egg:active {
+  opacity: 0.95;
+  color: #D84B5B;
+}
+
+/* ==========================================================================
+   SCRAPBOOK POLAROID VIDEO FRAME (Ultra-Fast Poster + Tap-to-Play H.264)
+   ========================================================================== */
+.single-video-box {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 96%;
+  max-height: 82%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.video-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  padding: 6px;
+  border-radius: 2px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scrapbook-video {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+  border-radius: 1px;
+  background: #1A1715;
+  object-fit: contain;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 6px;
+  border: none;
+  background: rgba(20, 16, 14, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.24s ease, background 0.24s ease;
+  padding: 0;
+}
+
+.video-play-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 252, 247, 0.88);
+  color: #3A2B22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.video-frame-wrap:hover .video-play-circle {
+  transform: scale(1.08);
+  background: #FFFFFF;
+}
+
+.video-frame-wrap.is-playing .video-play-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-mute-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(24, 20, 18, 0.62);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.2s ease;
+  padding: 0;
+}
+
+.video-frame-wrap.is-playing .video-mute-btn {
+  opacity: 0.92;
+  pointer-events: auto;
+}
+
+.video-mute-btn:active {
+  transform: scale(0.92);
+}
+
+.video-progress-track {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.video-frame-wrap.is-playing .video-progress-track {
+  opacity: 1;
+}
+
+.video-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #E2BE89, #C86A58);
+  transition: width 0.18s linear;
+}
+
+/* Miniature filmstrip video badge */
+.micro-video .micro-polaroid {
+  position: relative;
+}
+
+.micro-video-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(24, 20, 18, 0.72);
+  color: #FFFFFF;
+  font-size: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   AUTHENTIC THERMAL PAPER RECEIPT SCRAPBOOK PAGE (layout: "thermal-bill")
+   ========================================================================== */
+.thermal-bill-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vh, 18px);
+  padding: 6px 4px 10px 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.scrapbook-bill-holder {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 92%;
+}
+
+.scrapbook-thermal-bill {
+  --bill-paper: #FAF9F4;
+  position: relative;
+  width: clamp(202px, 56vw, 246px);
+  max-width: 100%;
+  background: var(--bill-paper);
+  color: #2A2927;
+  padding: 14px 11px 16px 11px;
+  font-family: 'Inconsolata', monospace;
+  font-variation-settings: 'wdth' 68, 'wght' 500;
+  font-size: clamp(12.2px, 3.1vw, 14.5px);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 10px 18px rgba(42, 30, 18, 0.18)) drop-shadow(0 2px 4px rgba(42, 30, 18, 0.09));
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.022) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(242, 238, 228, 0.4) 100%);
+  background-size: 9px 9px, 100% 100%;
+  user-select: text;
+}
+
+/* Serrated Zigzag Tear Edges (Top & Bottom) */
+.scrapbook-thermal-bill::before,
+.scrapbook-thermal-bill::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-size: 12px 7px;
+  background-repeat: repeat-x;
+}
+.scrapbook-thermal-bill::before {
+  top: -7px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, var(--bill-paper) 50%),
+    linear-gradient(225deg, transparent 50%, var(--bill-paper) 50%);
+}
+.scrapbook-thermal-bill::after {
+  bottom: -7px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--bill-paper) 50%),
+    linear-gradient(315deg, transparent 50%, var(--bill-paper) 50%);
+}
+
+.scrapbook-thermal-bill.is-faded-ink {
+  color: #3C3A36;
+}
+.scrapbook-thermal-bill.is-faded-ink .t-header {
+  color: #2B2926;
+}
+.scrapbook-thermal-bill.is-80mm {
+  width: clamp(216px, 60vw, 266px);
+}
+.scrapbook-thermal-bill.is-80mm-wide {
+  width: clamp(224px, 62vw, 278px);
+  font-size: clamp(11px, 2.8vw, 13px);
+}
+
+.scrapbook-thermal-bill .t-header {
+  font-family: 'Inconsolata', monospace;
+  font-variation-settings: 'wdth' 96, 'wght' 700;
+  font-weight: 700;
+  font-size: 1.15em;
+  letter-spacing: 0.03em;
+  color: #1F1E1C;
+}
+.scrapbook-thermal-bill .t-normal {
+  font-family: 'Inconsolata', monospace;
+  font-variation-settings: 'wdth' 68, 'wght' 500;
+  font-weight: 500;
+  color: #4A4844;
+}
+.scrapbook-thermal-bill .t-center { text-align: center; display: block; }
+.scrapbook-thermal-bill .t-left { text-align: left; display: block; }
+.scrapbook-thermal-bill .t-gap-xs { margin-top: 2px; }
+.scrapbook-thermal-bill .t-gap-sm { margin-top: 5px; }
+.scrapbook-thermal-bill .t-gap-md { margin-top: 8px; }
+
+.scrapbook-thermal-bill .t-dot-hr {
+  border: none;
+  border-top: 1.5px dotted #4B4945;
+  margin: 5px 0;
+  width: 100%;
+}
+.scrapbook-thermal-bill .t-dash-hr {
+  border: none;
+  border-top: 1.5px dashed #4B4945;
+  margin: 4px 0;
+  width: 100%;
+}
+
+.scrapbook-thermal-bill .t-row-justify {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.scrapbook-thermal-bill .t-grid-4 {
+  display: grid;
+  grid-template-columns: 1.65fr 0.75fr 0.85fr 0.95fr;
+  align-items: baseline;
+  width: 100%;
+  gap: 3px;
+  white-space: nowrap;
+}
+.scrapbook-thermal-bill .t-grid-4.is-cafe {
+  grid-template-columns: 2.05fr 0.45fr 0.78fr 0.82fr;
+}
+.scrapbook-thermal-bill .t-grid-4.is-taipo {
+  grid-template-columns: 2.35fr 0.42fr 0.78fr 0.85fr;
+}
+.scrapbook-thermal-bill .t-grid-4.is-subtot {
+  grid-template-columns: 1.15fr 0.55fr 1.25fr 0.85fr;
+}
+.scrapbook-thermal-bill .t-grid-4 > :nth-child(1) { text-align: left; }
+.scrapbook-thermal-bill .t-grid-4 > :nth-child(2) { text-align: right; }
+.scrapbook-thermal-bill .t-grid-4 > :nth-child(3) { text-align: right; }
+.scrapbook-thermal-bill .t-grid-4 > :nth-child(4) { text-align: right; }
+.scrapbook-thermal-bill .t-grid-4.is-subtot > :nth-child(2) { text-align: left; }
+
+.scrapbook-thermal-bill .t-grid-tax {
+  display: grid;
+  grid-template-columns: 1.8fr 0.25fr 0.95fr;
+  align-items: baseline;
+  width: 100%;
+  gap: 3px;
+  white-space: nowrap;
+}
+.scrapbook-thermal-bill .t-grid-tax > :nth-child(1) { text-align: left; }
+.scrapbook-thermal-bill .t-grid-tax > :nth-child(2) { text-align: center; }
+.scrapbook-thermal-bill .t-grid-tax > :nth-child(3) { text-align: right; }
+
+.scrapbook-thermal-bill .t-row-right-summary {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 0.95fr;
+  align-items: baseline;
+  width: 100%;
+  gap: 3px;
+  white-space: nowrap;
+}
+.scrapbook-thermal-bill .t-row-right-summary > :nth-child(2) { text-align: right; }
+.scrapbook-thermal-bill .t-row-right-summary > :nth-child(3) { text-align: right; }
+
+.bill-handwritten-caption {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: clamp(1.05rem, 3.4vw, 1.32rem);
+  font-weight: 600;
+  color: #4A382E;
+  text-align: center;
+  line-height: 1.2;
+  margin: 0;
+  padding: 2px 10px;
+  transform: rotate(-1.2deg);
+}
+
+/* Playful Bold Highlighted Joke Line Item Inside a Receipt */
+.scrapbook-thermal-bill .t-bill-highlight {
+  font-family: 'Inconsolata', monospace;
+  font-variation-settings: 'wdth' 76, 'wght' 800;
+  font-weight: 800;
+  color: #B4323F;
+  background: linear-gradient(90deg, rgba(255, 224, 140, 0.55), rgba(255, 206, 178, 0.52));
+  margin: 3px -5px 1px -5px;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+/* Miniature Filmstrip Thermal Receipt Preview */
+.micro-thermal-bill {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.micro-bill-slip {
+  width: 68%;
+  height: 78%;
+  background: #FAF9F4;
+  border: 0.8px solid rgba(110, 95, 78, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5px;
+  padding: 3px;
+}
+.micro-bill-head {
+  height: 2.5px;
+  width: 72%;
+  margin: 0 auto 1px auto;
+  background: #4A443E;
+  border-radius: 1px;
+}
+.micro-bill-line {
+  height: 1.4px;
+  width: 100%;
+  background: rgba(74, 68, 62, 0.45);
+}
+.micro-bill-line.is-short {
+  width: 70%;
+}
+.micro-bill-total {
+  height: 2px;
+  width: 85%;
+  margin-top: 1px;
+  background: #4A443E;
+}

@@ -198,6 +198,11 @@
   const slideshowIconPause = document.getElementById('slideshow-icon-pause');
   const btnScrapbookMusic = document.getElementById('btn-scrapbook-music');
   const btnScrapbookLamp = document.getElementById('btn-scrapbook-lamp');
+  const sbEditorialEyebrow = document.getElementById('sb-editorial-eyebrow');
+  const sbEditorialTitle = document.getElementById('sb-editorial-title');
+  const sbNeighborPrev = document.getElementById('sb-neighbor-prev');
+  const sbNeighborNext = document.getElementById('sb-neighbor-next');
+  const sbNeighborDot = document.querySelector('#scrapbook-chapter-neighbors .sb-neighbor-dot');
   const scrapbookBook = document.getElementById('scrapbook-book');
   const pageLeft = document.getElementById('page-left');
   const pageRight = document.getElementById('page-right');
@@ -677,11 +682,17 @@
         : '';
 
       btn.innerHTML = `
-        ${photosHtml}
-        <div class="static-book-scrim" aria-hidden="true"></div>
-        <div class="static-book-header">
-          <span class="static-book-date">${escapeAttr(stampTxt)}</span>
-          <strong class="static-book-title">${escapeAttr(title)}</strong>
+        <div class="static-book-spiral" aria-hidden="true">
+          <span class="mini-coil"></span><span class="mini-coil"></span><span class="mini-coil"></span>
+          <span class="mini-coil"></span><span class="mini-coil"></span><span class="mini-coil"></span>
+        </div>
+        <div class="static-book-cover-clip">
+          ${photosHtml}
+          <div class="static-book-scrim" aria-hidden="true"></div>
+          <div class="static-book-header">
+            <span class="static-book-date">${escapeAttr(stampTxt)}</span>
+            <strong class="static-book-title">${escapeAttr(title)}</strong>
+          </div>
         </div>
       `;
 
@@ -1380,14 +1391,9 @@
     ];
   }
 
-  function getRandomSticker(idx) {
-    const st = CUTE_STICKERS[(idx * 3 + 1) % CUTE_STICKERS.length];
-    return `
-      <div class="scrapbook-cute-sticker sticker-accent-${(idx % 4) + 1}">
-        <span class="sticker-icon">${st.icon}</span>
-        <span class="sticker-label">${st.text}</span>
-      </div>
-    `;
+  function getRandomSticker() {
+    // Removed generic random stickers ("Core Memory", "Cutie", etc.) in favor of personalized notes!
+    return '';
   }
 
   function renderSongBadge(song) {
@@ -1581,6 +1587,200 @@
     return `translate(${tx}px, ${ty}px) rotate(${deg}deg)`;
   }
 
+  // Preserved Authentic Thermal Receipt Templates (from bills.html archive)
+  const THERMAL_BILLS = {
+    'horror-house': {
+      cls: 'is-faded-ink',
+      html: `
+        <div class="t-center t-header">SRIYA TRADERS</div>
+        <div class="t-center t-normal">POLO CENTRAL MALL</div>
+        <div class="t-center t-normal">AGARTALA</div>
+        <div class="t-center t-normal">ONLY ONE PERSON</div>
+        <div class="t-center t-normal">HORROR HOUSE</div>
+        <div class="t-center t-header t-gap-xs">CASH BILL</div>
+        <div class="t-row-justify t-normal t-gap-sm">
+          <span>NO. 004257</span>
+          <span>0</span>
+          <span>SLM- 0</span>
+          <span>31-05-26</span>
+        </div>
+        <hr class="t-dot-hr" />
+        <div class="t-grid-4 t-normal">
+          <span>DESCRIPTION</span>
+          <span>QTY</span>
+          <span>RATE</span>
+          <span>AMOUNT</span>
+        </div>
+        <hr class="t-dot-hr" />
+        <div class="t-grid-4 t-normal">
+          <span>HORROR HOUSE</span>
+          <span>2.00</span>
+          <span>100.00</span>
+          <span>200.00</span>
+        </div>
+        <hr class="t-dot-hr" />
+        <div class="t-grid-4 t-normal">
+          <span>SUB TOT</span>
+          <span>NUM=1</span>
+          <span>Q=2.00</span>
+          <span>200.00</span>
+        </div>
+        <hr class="t-dot-hr" />
+        <div class="t-row-justify t-header">
+          <span>CASH</span>
+          <span>200.00</span>
+        </div>
+        <div class="t-center t-normal t-gap-sm">THANK YOU VISIT AGAIN</div>
+        <div class="t-row-justify t-normal t-gap-xs">
+          <span>C6</span>
+          <span>19:01:55 M/C NO</span>
+          <span>1</span>
+        </div>
+      `
+    },
+    'bikaner-express': {
+      cls: 'is-80mm-wide',
+      html: `
+        <div class="t-center t-header">BIKANER EXPRESS</div>
+        <div class="t-center t-normal">Near Orient Chowmuhani Akhaura</div>
+        <div class="t-center t-normal">Road Agartala, Tripura</div>
+        <hr class="t-dash-hr" />
+        <div class="t-row-justify t-normal">
+          <span>Date: 14/10/26</span>
+          <span>Dine In: 5</span>
+        </div>
+        <div class="t-left t-normal">18:13</div>
+        <div class="t-row-justify t-normal">
+          <span>Cashier: biller</span>
+          <span>Bill No.: 82300</span>
+        </div>
+        <div class="t-left t-normal">Token No.: 222</div>
+        <hr class="t-dash-hr" />
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Item</span>
+          <span>Qty.</span>
+          <span>Price</span>
+          <span>Amount</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Idly Sambar (4 Pcs)</span>
+          <span>1.00</span>
+          <span>125.00</span>
+          <span>125.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Masala Dosa</span>
+          <span>1.00</span>
+          <span>160.00</span>
+          <span>160.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Mineral Water (on MRP)</span>
+          <span>1.00</span>
+          <span>20.00</span>
+          <span>20.00</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-grid-4 is-subtot t-normal">
+          <span>Total Qty:</span>
+          <span>3</span>
+          <span>Sub Total</span>
+          <span>305.00</span>
+        </div>
+        <div class="t-left t-normal t-gap-xs">Net Total inclusive of GST</div>
+        <div class="t-row-justify t-normal">
+          <span>285.00@ CGST 2.5%</span>
+          <span>7.13</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>285.00@ SGST 2.5%</span>
+          <span>7.13</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-row-justify t-header">
+          <span>Grand Total</span>
+          <span>&#8377;319.00</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-center t-normal t-gap-xs">Thanks Please Visit Again.</div>
+      `
+    },
+    'sippin-stories': {
+      cls: 'is-80mm',
+      html: `
+        <div class="t-center t-header">Sippin' Stories</div>
+        <div class="t-center t-normal">Gandhighat, Agartala</div>
+        <hr class="t-dash-hr" />
+        <div class="t-row-justify t-normal">
+          <span>Date: 23/10/26</span>
+          <span>Dine In: Table 3</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>Cashier: Biller</span>
+          <span>Bill No.: 13382</span>
+        </div>
+        <div class="t-left t-normal">Token No.: 12</div>
+        <hr class="t-dash-hr" />
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>No. Item</span>
+          <span>Qty.</span>
+          <span>Price</span>
+          <span>Amount</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>1 Cafe Mocha</span>
+          <span>1</span>
+          <span>160.00</span>
+          <span>160.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>2 Veg Loaded</span>
+          <span>1</span>
+          <span>280.00</span>
+          <span>280.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>3 Tulsi Ginger Tea</span>
+          <span>1</span>
+          <span>65.00</span>
+          <span>65.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-bill-highlight">
+          <span>4 Selfie</span>
+          <span>0</span>
+          <span>0.00</span>
+          <span>Forgot 😅</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-grid-4 is-subtot t-normal">
+          <span>Total Qty:</span>
+          <span>3</span>
+          <span>Sub Total</span>
+          <span>505.00</span>
+        </div>
+        <div class="t-left t-normal t-gap-xs">Net Total inclusive of GST</div>
+        <div class="t-row-justify t-normal">
+          <span>505.00@ CGST 2.5%</span>
+          <span>12.63</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>505.00@ SGST 2.5%</span>
+          <span>12.63</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-row-justify t-header">
+          <span>Grand Total</span>
+          <span>&#8377;531.00</span>
+        </div>
+        <hr class="t-dash-hr" />
+        <div class="t-center t-normal t-gap-xs">Thank you for visiting us!</div>
+        <div class="t-center t-normal">We were glad to have you.</div>
+      `
+    }
+  };
+
   function renderPageHTML(pageData, pageNumber) {
     if (!pageData) {
       const chapTitle = (currentMemory && ((currentMemory.cover && currentMemory.cover.title) || currentMemory.title)) || 'Our Story';
@@ -1589,7 +1789,7 @@
         <div class="page-inner endpaper-pattern">
           <div class="endpaper-monogram-card">
             <span class="endpaper-ornament-top">✦ ─── ♥ ─── ✦</span>
-            <div class="endpaper-monogram">M <span class="endpaper-heart">♥</span> C</div>
+            <div class="endpaper-monogram">C <span class="endpaper-heart">♥</span> M</div>
             <div class="endpaper-chapter-name">${escapeAttr(chapTitle)}</div>
             ${chapDate ? `<div class="endpaper-chapter-date">${escapeAttr(chapDate)}</div>` : ''}
             <span class="endpaper-ornament-bot">End of Chapter • Flip for next memory ➔</span>
@@ -1695,7 +1895,49 @@
     const pageIdx = pageData.pageIndex || pageNumber;
     let contentHtml = '';
 
-    if (layout === 'single-photo' || layout === 'single-photo-fill' || layout === 'single-photo-layered') {
+    if (layout === 'single-video') {
+      const v = pageData.video || {};
+      const posterAttr = v.poster ? ` poster="${escapeAttr(v.poster)}"` : '';
+      contentHtml = `
+        <div class="page-header-banner">${pageData.pageHeader || ''}</div>
+        <div class="single-video-box polaroid-print" style="transform: ${getRandomPhotoTransform(2.6, 5)};">
+          ${renderPhotoAttachment(pageIdx, 'top')}
+          <div class="video-frame-wrap">
+            <video class="scrapbook-video" src="${escapeAttr(v.src || '')}"${posterAttr} playsinline webkit-playsinline preload="none"></video>
+            <button type="button" class="video-play-overlay" aria-label="Play memory video">
+              <span class="video-play-circle">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5z"/>
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="video-mute-btn" aria-label="Toggle sound" title="Mute / Unmute">🔊</button>
+            <div class="video-progress-track" aria-hidden="true"><div class="video-progress-fill"></div></div>
+          </div>
+          ${v.caption ? `<p class="polaroid-caption">${v.caption}</p>` : ''}
+        </div>
+        ${renderPaperCutDoodles(pageIdx, 'single')}
+        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
+        ${renderSongBadge(pageData.song)}
+      `;
+    }
+    else if (layout === 'thermal-bill') {
+      const bill = THERMAL_BILLS[pageData.billId] || { cls: '', html: '' };
+      contentHtml = `
+        <div class="page-header-banner">${pageData.pageHeader || ''}</div>
+        <div class="thermal-bill-stage">
+          <div class="scrapbook-bill-holder" style="transform: ${getRandomPhotoTransform(2.2, 4)};">
+            ${renderPhotoAttachment(pageIdx, 'top')}
+            <article class="scrapbook-thermal-bill ${bill.cls || ''}">
+              ${bill.html}
+            </article>
+          </div>
+          ${pageData.caption ? `<p class="bill-handwritten-caption">${pageData.caption}</p>` : ''}
+        </div>
+        ${renderSongBadge(pageData.song)}
+      `;
+    }
+    else if (layout === 'single-photo' || layout === 'single-photo-fill' || layout === 'single-photo-layered') {
       const p = pageData.photo || {};
       const isFill = layout === 'single-photo-fill' || pageData.fill === true || pageData.fit === 'fill';
       const isLayered = layout === 'single-photo-layered' || pageData.style === 'paste-over-print';
@@ -1739,7 +1981,7 @@
             <img src="${escapeAttr(p.src)}" class="${focusClass(p)}" alt="Photo" loading="lazy" />
             ${p.caption ? `<p class="polaroid-caption">${p.caption}</p>` : ''}
           </div>
-          ${renderPaperCutDoodles(pageIdx, 'single')}
+          ${pageData.easterEgg ? renderPaperCutDoodles(2, 'single') : renderPaperCutDoodles(pageIdx, 'single')}
           ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
           ${renderSongBadge(pageData.song)}
         `;
@@ -2023,10 +2265,18 @@
       (layout === 'single-photo' && (pageData.fill === true || pageData.fit === 'fill' || pageData.style === 'paste-over-print'));
     const paperStockCls = isPrintedFillPage ? '' : ` ${getPaperStockClass(pageIdx)}`;
 
+    const easterEggHtml = (pageData.easterEgg && pageData.easterEgg.href)
+      ? `<a class="scrapbook-easter-egg" href="${escapeAttr(pageData.easterEgg.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(pageData.easterEgg.title || 'Secret note')}" title="${escapeAttr(pageData.easterEgg.title || '')}">
+          <span class="easter-egg-heart" aria-hidden="true">♡</span>
+          ${pageData.easterEgg.text ? `<span class="easter-egg-mark">${escapeAttr(pageData.easterEgg.text)}</span>` : ''}
+        </a>`
+      : '';
+
     return `
       <div class="page-inner inside-page-layout layout-${layout}${isPrintedFillPage ? ' is-printed-fill-page' : ''}${paperStockCls}">
         <div class="page-color-header-block"></div>
         ${contentHtml}
+        ${easterEggHtml}
         <div class="page-corner-number">${pageNumber}</div>
       </div>
     `;
@@ -2078,7 +2328,29 @@
         `;
       } else {
         const layout = pData.layout || 'single-photo';
-        if (layout === 'single-photo' || layout === 'single-photo-fill' || layout === 'single-photo-layered') {
+        if (layout === 'single-video') {
+          const posterSrc = (pData.video && pData.video.poster) || '';
+          microContent = `
+            <div class="micro-sketch micro-single micro-video">
+              <div class="micro-polaroid">
+                ${posterSrc ? `<img src="${escapeAttr(posterSrc)}" class="micro-img" alt="" loading="lazy" />` : ''}
+                <span class="micro-video-play" aria-hidden="true">▶</span>
+              </div>
+            </div>
+          `;
+        } else if (layout === 'thermal-bill') {
+          microContent = `
+            <div class="micro-sketch micro-thermal-bill">
+              <div class="micro-bill-slip">
+                <span class="micro-bill-head"></span>
+                <span class="micro-bill-line"></span>
+                <span class="micro-bill-line is-short"></span>
+                <span class="micro-bill-line"></span>
+                <span class="micro-bill-total"></span>
+              </div>
+            </div>
+          `;
+        } else if (layout === 'single-photo' || layout === 'single-photo-fill' || layout === 'single-photo-layered') {
           const imgSrc = pData.photo ? pData.photo.src : '';
           const isFill = layout === 'single-photo-fill' || pData.fill === true || pData.fit === 'fill';
           const isLayered = layout === 'single-photo-layered' || pData.style === 'paste-over-print';
@@ -2356,6 +2628,7 @@
       const srcs = [];
       getCoverPhotos(p.cover).forEach(ph => srcs.push(ph.src));
       if (p.photo) srcs.push(p.photo.src);
+      if (p.video && p.video.poster) srcs.push(p.video.poster);
       if (p.topPhoto) srcs.push(p.topPhoto.src);
       if (p.bottomPhoto) srcs.push(p.bottomPhoto.src);
       if (Array.isArray(p.photos)) p.photos.forEach(ph => ph.src && srcs.push(ph.src));
@@ -2364,8 +2637,18 @@
     }
   }
 
+  function pauseAllScrapbookVideos() {
+    if (!scrapbookBook) return;
+    scrapbookBook.querySelectorAll('video.scrapbook-video').forEach(vid => {
+      try { vid.pause(); } catch (_) {}
+      const wrap = vid.closest('.video-frame-wrap');
+      if (wrap) wrap.classList.remove('is-playing');
+    });
+  }
+
   function renderBookView(animateDirection = null) {
     if (!bookPagesList.length) return;
+    pauseAllScrapbookVideos();
     const isCoverOnly = bookPagesList.length === 1;
     const isDesktop = isDesktopMode() && !isCoverOnly;
 
@@ -2615,6 +2898,66 @@
 
   // Delegated Clicks inside Scrapbook (Polaroid Stack Peel, Lightbox, Closing Buttons)
   scrapbookBook.addEventListener('click', (e) => {
+    // Scrapbook Video Mute/Unmute Toggle
+    const muteBtn = e.target.closest('.video-mute-btn');
+    if (muteBtn) {
+      e.stopPropagation();
+      const wrap = muteBtn.closest('.video-frame-wrap');
+      const vid = wrap && wrap.querySelector('video.scrapbook-video');
+      if (vid) {
+        vid.muted = !vid.muted;
+        muteBtn.textContent = vid.muted ? '🔇' : '🔊';
+      }
+      return;
+    }
+
+    // Scrapbook Video Play/Pause Toggle
+    const videoWrap = e.target.closest('.video-frame-wrap');
+    if (videoWrap) {
+      e.stopPropagation();
+      const vid = videoWrap.querySelector('video.scrapbook-video');
+      if (!vid) return;
+      if (!vid.dataset.boundEvents) {
+        vid.dataset.boundEvents = '1';
+        const progressEl = videoWrap.querySelector('.video-progress-fill');
+        vid.addEventListener('timeupdate', () => {
+          if (progressEl && vid.duration > 0) {
+            progressEl.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
+          }
+        });
+        vid.addEventListener('play', () => videoWrap.classList.add('is-playing'));
+        vid.addEventListener('pause', () => videoWrap.classList.remove('is-playing'));
+        vid.addEventListener('ended', () => {
+          videoWrap.classList.remove('is-playing');
+          if (progressEl) progressEl.style.width = '100%';
+        });
+      }
+      if (vid.paused) {
+        stopSlideshow();
+        pauseAllScrapbookVideos();
+        const playPromise = vid.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            // Fallback for strict autoplay policies: retry muted
+            vid.muted = true;
+            const mb = videoWrap.querySelector('.video-mute-btn');
+            if (mb) mb.textContent = '🔇';
+            vid.play().catch(() => {});
+          });
+        }
+      } else {
+        vid.pause();
+      }
+      return;
+    }
+
+    const easterEggLink = e.target.closest('.scrapbook-easter-egg');
+    if (easterEggLink) {
+      e.stopPropagation();
+      playChimeSound(659.25);
+      return;
+    }
+
     const nextDateBtn = e.target.closest('[data-next-date]');
     if (nextDateBtn) {
       stopSlideshow();
@@ -2939,39 +3282,88 @@
     const dObj = new Date(memory.date + 'T00:00:00');
     const formattedShort = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     const location = (memory.cover && memory.cover.location) || memory.location || '';
+    const title = (memory.cover && memory.cover.title) || memory.title || 'Our Memory';
+    const stampTxt = (memory.cover && memory.cover.stamp) || formattedShort;
+    const vibePlain = ((memory.cover && memory.cover.vibe) || '').replace(/[^\p{L}\p{N}\s&'’-]/gu, '').trim();
+    const metaSub = location || vibePlain;
+
     dateQuickBadge.textContent = `${formattedShort}${location ? ' • ' + location : ''}`;
+    if (sbEditorialEyebrow) sbEditorialEyebrow.textContent = `${stampTxt}${metaSub ? ' • ' + metaSub : ''}`;
+    if (sbEditorialTitle) sbEditorialTitle.textContent = title;
 
     const currentIndex = sortedMemories.findIndex(m => m.date === dateStr);
-    btnPrevMemory.style.visibility = currentIndex > 0 ? 'visible' : 'hidden';
-    btnNextMemory.style.visibility = 'visible'; // Always leads to next date OR Year Rewind!
+    if (btnPrevMemory) btnPrevMemory.style.visibility = currentIndex > 0 ? 'visible' : 'hidden';
+    if (btnNextMemory) btnNextMemory.style.visibility = 'visible'; // Always leads to next date OR Year Rewind!
 
     if (currentIndex > 0) {
-      btnPrevMemory.onclick = () => {
-        pendingEntryEdge = 'start';
-        navigateToDate(sortedMemories[currentIndex - 1].date);
-      };
-      btnPrevMemory.title = `Previous: ${sortedMemories[currentIndex - 1].cover ? sortedMemories[currentIndex - 1].cover.title : sortedMemories[currentIndex - 1].title}`;
+      const prevMem = sortedMemories[currentIndex - 1];
+      const prevTitle = (prevMem.cover && prevMem.cover.title) || prevMem.title;
+      if (btnPrevMemory) {
+        btnPrevMemory.onclick = () => {
+          pendingEntryEdge = 'start';
+          navigateToDate(prevMem.date);
+        };
+        btnPrevMemory.title = `Previous: ${prevTitle}`;
+      }
+      if (sbNeighborPrev) {
+        sbNeighborPrev.textContent = `← ${prevTitle}`;
+        sbNeighborPrev.style.display = 'inline-flex';
+        sbNeighborPrev.onclick = () => {
+          pendingEntryEdge = 'start';
+          playPaperFlipSound();
+          navigateToDate(prevMem.date);
+        };
+      }
+    } else if (sbNeighborPrev) {
+      sbNeighborPrev.style.display = 'none';
+      sbNeighborPrev.onclick = null;
     }
 
     if (currentIndex < sortedMemories.length - 1) {
-      btnNextMemory.onclick = () => {
-        pendingEntryEdge = 'start';
-        navigateToDate(sortedMemories[currentIndex + 1].date);
-      };
-      btnNextMemory.title = `Next: ${sortedMemories[currentIndex + 1].cover ? sortedMemories[currentIndex + 1].cover.title : sortedMemories[currentIndex + 1].title}`;
+      const nextMem = sortedMemories[currentIndex + 1];
+      const nextTitle = (nextMem.cover && nextMem.cover.title) || nextMem.title;
+      if (btnNextMemory) {
+        btnNextMemory.onclick = () => {
+          pendingEntryEdge = 'start';
+          navigateToDate(nextMem.date);
+        };
+        btnNextMemory.title = `Next: ${nextTitle}`;
+      }
+      if (sbNeighborNext) {
+        sbNeighborNext.textContent = `${nextTitle} →`;
+        sbNeighborNext.style.display = 'inline-flex';
+        sbNeighborNext.onclick = () => {
+          pendingEntryEdge = 'start';
+          playPaperFlipSound();
+          navigateToDate(nextMem.date);
+        };
+      }
     } else {
-      btnNextMemory.onclick = () => {
-        pendingEntryEdge = 'start';
-        navigateToRewind();
-      };
-      btnNextMemory.title = 'Next: ✨ Year Rewind & Anniversary Letter';
+      if (btnNextMemory) {
+        btnNextMemory.onclick = () => {
+          pendingEntryEdge = 'start';
+          navigateToRewind();
+        };
+        btnNextMemory.title = 'Next: ✨ Year Rewind & Anniversary Letter';
+      }
+      if (sbNeighborNext) {
+        sbNeighborNext.textContent = 'Year Rewind →';
+        sbNeighborNext.style.display = 'inline-flex';
+        sbNeighborNext.onclick = () => {
+          pendingEntryEdge = 'start';
+          playChimeSound(523.25);
+          navigateToRewind();
+        };
+      }
+    }
+    if (sbNeighborDot) {
+      sbNeighborDot.style.display = (currentIndex > 0) ? 'inline' : 'none';
     }
 
     renderSpiralRings();
     renderBookView();
     renderMiniFilmstrip();
 
-    const title = (memory.cover && memory.cover.title) || memory.title;
     document.title = `${title} • ${formattedShort} | Our Story`;
 
     return true;
@@ -2995,17 +3387,38 @@
     scrapbookBook.style.setProperty('--theme-tag-bg', '#FFE082');
 
     dateQuickBadge.textContent = '✨ Year Rewind • 1st Anniversary';
+    if (sbEditorialEyebrow) sbEditorialEyebrow.textContent = '1ST ANNIVERSARY • YEAR ONE';
+    if (sbEditorialTitle) sbEditorialTitle.textContent = 'Our Year Rewind';
 
-    btnPrevMemory.style.visibility = sortedMemories.length ? 'visible' : 'hidden';
-    btnNextMemory.style.visibility = 'hidden';
+    if (btnPrevMemory) btnPrevMemory.style.visibility = sortedMemories.length ? 'visible' : 'hidden';
+    if (btnNextMemory) btnNextMemory.style.visibility = 'hidden';
     if (sortedMemories.length) {
       const lastMem = sortedMemories[sortedMemories.length - 1];
-      btnPrevMemory.onclick = () => {
-        pendingEntryEdge = 'end';
-        navigateToDate(lastMem.date);
-      };
-      btnPrevMemory.title = `Back to: ${lastMem.cover ? lastMem.cover.title : lastMem.title}`;
+      const lastTitle = (lastMem.cover && lastMem.cover.title) || lastMem.title;
+      if (btnPrevMemory) {
+        btnPrevMemory.onclick = () => {
+          pendingEntryEdge = 'end';
+          navigateToDate(lastMem.date);
+        };
+        btnPrevMemory.title = `Back to: ${lastTitle}`;
+      }
+      if (sbNeighborPrev) {
+        sbNeighborPrev.textContent = `← ${lastTitle}`;
+        sbNeighborPrev.style.display = 'inline-flex';
+        sbNeighborPrev.onclick = () => {
+          pendingEntryEdge = 'end';
+          playPaperFlipSound();
+          navigateToDate(lastMem.date);
+        };
+      }
+    } else if (sbNeighborPrev) {
+      sbNeighborPrev.style.display = 'none';
     }
+    if (sbNeighborNext) {
+      sbNeighborNext.style.display = 'none';
+      sbNeighborNext.onclick = null;
+    }
+    if (sbNeighborDot) sbNeighborDot.style.display = 'none';
 
     renderSpiralRings();
     renderBookView('next');
@@ -3025,6 +3438,7 @@
   }
 
   function navigateToCalendar() {
+    pauseAllScrapbookVideos();
     stopSlideshow();
     stopRewindPetals();
     window.location.hash = '';

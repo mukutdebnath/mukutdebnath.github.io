@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story • Preserved Bills & Receipts Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wdth,wght@50..100,400..800&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F5F1EA;
+      --paper-thermal: #FAF9F4;
+      --ink-thermal: #2A2927;
+      --ink-faint: #4A4844;
+      --oak-accent: #C79F67;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #F8F5F0 0%, #EFEAE1 100%);
+      color: #2B2420;
+      font-family: 'Outfit', sans-serif;
+      padding: 28px 18px 56px 18px;
+    }
+
+    .archive-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .archive-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #B45848;
+      margin-bottom: 4px;
+    }
+    .archive-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: #26201D;
+    }
+
+    .bills-gallery {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 34px;
+    }
+
+    .bill-card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .bill-meta-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7D6B5A;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(186, 152, 114, 0.35);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    /* Authentic 58mm Thermal Paper Receipt */
+    .thermal-bill {
+      position: relative;
+      width: 264px;
+      max-width: 92vw;
+      background: var(--paper-thermal);
+      color: var(--ink-thermal);
+      padding: 18px 12px 20px 12px;
+      font-family: 'Inconsolata', monospace;
+      font-variation-settings: 'wdth' 68, 'wght' 500;
+      font-size: 16px;
+      line-height: 1.32;
+      letter-spacing: 0.01em;
+      filter: drop-shadow(0 12px 24px rgba(42, 30, 18, 0.15)) drop-shadow(0 2px 5px rgba(42, 30, 18, 0.08));
+      /* Subtle faded thermal paper grain */
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.022) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(242, 238, 228, 0.35) 100%);
+      background-size: 10px 10px, 100% 100%;
+    }
+
+    /* Serrated Zigzag Tear Edges (Top & Bottom) */
+    .thermal-bill::before,
+    .thermal-bill::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-size: 14px 8px;
+      background-repeat: repeat-x;
+    }
+    .thermal-bill::before {
+      top: -8px;
+      background-image:
+        linear-gradient(135deg, transparent 50%, var(--paper-thermal) 50%),
+        linear-gradient(225deg, transparent 50%, var(--paper-thermal) 50%);
+    }
+    .thermal-bill::after {
+      bottom: -8px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--paper-thermal) 50%),
+        linear-gradient(315deg, transparent 50%, var(--paper-thermal) 50%);
+    }
+
+    /* Monospace Bold Header vs Ultra-Narrow Thermal Monospace Body */
+    .t-header {
+      font-family: 'Inconsolata', monospace;
+      font-variation-settings: 'wdth' 96, 'wght' 700;
+      font-weight: 700;
+      font-size: 18.5px;
+      letter-spacing: 0.03em;
+      color: #1F1E1C;
+    }
+    .t-normal {
+      font-family: 'Inconsolata', monospace;
+      font-variation-settings: 'wdth' 68, 'wght' 500;
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--ink-faint);
+    }
+    .t-center {
+      text-align: center;
+      display: block;
+    }
+    .t-gap-xs { margin-top: 2px; }
+    .t-gap-sm { margin-top: 6px; }
+    .t-gap-md { margin-top: 10px; }
+
+    /* Full-width Dotted & Dashed Thermal Rules */
+    .t-dot-hr {
+      border: none;
+      border-top: 1.5px dotted #4B4945;
+      margin: 6px 0;
+      width: 100%;
+    }
+    .t-dash-hr {
+      border: none;
+      border-top: 1.5px dashed #4B4945;
+      margin: 5px 0;
+      width: 100%;
+    }
+    .t-dash-hr-double {
+      border: none;
+      border-top: 1.5px dashed #4B4945;
+      border-bottom: 1.5px dashed #4B4945;
+      height: 5px;
+      margin: 6px 0;
+      width: 100%;
+    }
+
+    /* 80mm Wider POS Roll (e.g. Cafe / Restaurant Petpooja Bills) */
+    .thermal-bill.is-80mm {
+      width: 294px;
+      padding: 18px 13px 20px 13px;
+    }
+
+    .t-left {
+      text-align: left;
+      display: block;
+    }
+
+    /* Justified Full-Width Flex Row */
+    .t-row-justify {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* 4-Column Itemized Grid (Description | Qty | Rate | Amount) */
+    .t-grid-4 {
+      display: grid;
+      grid-template-columns: 1.65fr 0.75fr 0.85fr 0.95fr;
+      align-items: baseline;
+      width: 100%;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .t-grid-4.is-cafe {
+      grid-template-columns: 2.05fr 0.45fr 0.78fr 0.82fr;
+    }
+    .t-grid-4.is-taipo {
+      grid-template-columns: 2.35fr 0.42fr 0.78fr 0.85fr;
+    }
+    .thermal-bill.is-80mm-wide {
+      width: 314px;
+      padding: 18px 13px 20px 13px;
+    }
+    .t-grid-4.is-subtot {
+      grid-template-columns: 1.15fr 0.55fr 1.25fr 0.85fr;
+    }
+    .t-grid-4 > :nth-child(1) { text-align: left; }
+    .t-grid-4 > :nth-child(2) { text-align: right; }
+    .t-grid-4 > :nth-child(3) { text-align: right; }
+    .t-grid-4 > :nth-child(4) { text-align: right; }
+    .t-grid-4.is-subtot > :nth-child(2) { text-align: left; }
+
+    /* 3-Column Tax / Subtotal Row (Label | : | Amount) */
+    .t-grid-tax {
+      display: grid;
+      grid-template-columns: 1.8fr 0.25fr 0.95fr;
+      align-items: baseline;
+      width: 100%;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .t-grid-tax > :nth-child(1) { text-align: left; }
+    .t-grid-tax > :nth-child(2) { text-align: center; }
+    .t-grid-tax > :nth-child(3) { text-align: right; }
+
+    /* Right-Indented Summary Row (for -- Sub Total -- 480.00) */
+    .t-row-right-summary {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.95fr;
+      align-items: baseline;
+      width: 100%;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .t-row-right-summary > :nth-child(2) { text-align: right; }
+    .t-row-right-summary > :nth-child(3) { text-align: right; }
+
+    /* Subtle Vintage Faded-Ink Pass for Heavily Faded Originals */
+    .thermal-bill.is-faded-ink {
+      color: #3C3A36;
+    }
+    .thermal-bill.is-faded-ink .t-header {
+      color: #2B2926;
+    }
+  </style>
+</head>
+<body>
+  <header class="archive-header">
+    <p class="archive-eyebrow">Chandrima &amp; Mukut • Keepsake Archive</p>
+    <h1 class="archive-title">Preserved Bills &amp; Receipts</h1>
+  </header>
+
+  <main class="bills-gallery" id="bills-gallery">
+
+    <!-- ====================================================== -->
+    <!-- BILL #1: 31 MAY 2026 — SRIYA TRADERS (HORROR HOUSE)    -->
+    <!-- ====================================================== -->
+    <div class="bill-card-wrap">
+      <span class="bill-meta-tag">#1 • 31 May 2026 • Polo Central Mall</span>
+      <article class="thermal-bill is-faded-ink" data-bill-id="bill-1" data-date="2026-05-31">
+        <div class="t-center t-header">SRIYA TRADERS</div>
+        <div class="t-center t-normal">POLO CENTRAL MALL</div>
+        <div class="t-center t-normal">AGARTALA</div>
+        <div class="t-center t-normal">ONLY ONE PERSON</div>
+        <div class="t-center t-normal">HORROR HOUSE</div>
+        <div class="t-center t-header t-gap-xs">CASH BILL</div>
+
+        <div class="t-row-justify t-normal t-gap-sm">
+          <span>NO. 004257</span>
+          <span>0</span>
+          <span>SLM- 0</span>
+          <span>31-05-26</span>
+        </div>
+
+        <hr class="t-dot-hr" />
+
+        <div class="t-grid-4 t-normal">
+          <span>DESCRIPTION</span>
+          <span>QTY</span>
+          <span>RATE</span>
+          <span>AMOUNT</span>
+        </div>
+
+        <hr class="t-dot-hr" />
+
+        <div class="t-grid-4 t-normal">
+          <span>HORROR HOUSE</span>
+          <span>2.00</span>
+          <span>100.00</span>
+          <span>200.00</span>
+        </div>
+
+        <hr class="t-dot-hr" />
+
+        <div class="t-grid-4 t-normal">
+          <span>SUB TOT</span>
+          <span>NUM=1</span>
+          <span>Q=2.00</span>
+          <span>200.00</span>
+        </div>
+
+        <hr class="t-dot-hr" />
+
+        <div class="t-row-justify t-header">
+          <span>CASH</span>
+          <span>200.00</span>
+        </div>
+
+        <div class="t-center t-normal t-gap-sm">THANK YOU VISIT AGAIN</div>
+
+        <div class="t-row-justify t-normal t-gap-xs">
+          <span>C6</span>
+          <span>19:01:55 M/C NO</span>
+          <span>1</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- BILL #2: 23 OCT 2026 — SIPPIN' STORIES (GANDHIGHAT)    -->
+    <!-- ====================================================== -->
+    <div class="bill-card-wrap">
+      <span class="bill-meta-tag">#2 • 23 Oct 2026 • Sippin' Stories</span>
+      <article class="thermal-bill is-80mm" data-bill-id="bill-2" data-date="2026-10-23">
+        <div class="t-center t-header">Sippin' Stories</div>
+        <div class="t-center t-normal">Gandhighat, Agartala</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-normal">
+          <span>Date: 23/10/26</span>
+          <span>Dine In: Table 3</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>Cashier: Biller</span>
+          <span>Bill No.: 13382</span>
+        </div>
+        <div class="t-left t-normal">Token No.: 12</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>No. Item</span>
+          <span>Qty.</span>
+          <span>Price</span>
+          <span>Amount</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>1 Cafe Mocha</span>
+          <span>1</span>
+          <span>160.00</span>
+          <span>160.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>2 Veg Loaded</span>
+          <span>1</span>
+          <span>280.00</span>
+          <span>280.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>3 Tulsi Ginger Tea</span>
+          <span>1</span>
+          <span>65.00</span>
+          <span>65.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-subtot t-normal">
+          <span>Total Qty:</span>
+          <span>3</span>
+          <span>Sub Total</span>
+          <span>505.00</span>
+        </div>
+        <div class="t-left t-normal t-gap-xs">Net Total inclusive of GST</div>
+        <div class="t-row-justify t-normal">
+          <span>505.00@ CGST 2.5%</span>
+          <span>12.63</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>505.00@ SGST 2.5%</span>
+          <span>12.63</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-header">
+          <span>Grand Total</span>
+          <span>&#8377;531.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-center t-normal t-gap-xs">Thank you for visiting us!</div>
+        <div class="t-center t-normal">We were glad to have you.</div>
+      </article>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- BILL #3: 20 OCT 2026 — TAIPO (NAVAMI LATE-NIGHT FEAST) -->
+    <!-- ====================================================== -->
+    <div class="bill-card-wrap">
+      <span class="bill-meta-tag">#3 • 20 Oct 2026 • Taipo (Navami)</span>
+      <article class="thermal-bill is-80mm-wide" data-bill-id="bill-3" data-date="2026-10-20">
+        <div class="t-center t-header">Taipo</div>
+        <div class="t-center t-normal">Bhagaban Thakur Chowmuhani</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-normal">
+          <span>Date: 20/10/26</span>
+          <span>Dine In: 1</span>
+        </div>
+        <div class="t-left t-normal">23:46</div>
+        <div class="t-row-justify t-normal">
+          <span>Cashier: biller</span>
+          <span>Bill No.: 7470</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Item</span>
+          <span>Qty.</span>
+          <span>Price</span>
+          <span>Amount</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Mixed Fried Rice</span>
+          <span>1</span>
+          <span>300.00</span>
+          <span>300.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Chicken Schezwan Rice</span>
+          <span>2</span>
+          <span>280.00</span>
+          <span>560.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Butter Naan</span>
+          <span>4</span>
+          <span>60.00</span>
+          <span>240.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Chicken Tikka Lababdar</span>
+          <span>2</span>
+          <span>380.00</span>
+          <span>760.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Cheese Garlic Naan</span>
+          <span>1</span>
+          <span>110.00</span>
+          <span>110.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Kadhai Murgh</span>
+          <span>1</span>
+          <span>380.00</span>
+          <span>380.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Chicken Tikka Masala</span>
+          <span>1</span>
+          <span>380.00</span>
+          <span>380.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Diet Coke</span>
+          <span>4</span>
+          <span>70.00</span>
+          <span>280.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Fresh Lime Soda</span>
+          <span>1</span>
+          <span>150.00</span>
+          <span>150.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Water</span>
+          <span>2</span>
+          <span>20.00</span>
+          <span>40.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-subtot t-normal">
+          <span>Total Qty.:</span>
+          <span>19</span>
+          <span>Sub Total</span>
+          <span>3200.00</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>Container Charge</span>
+          <span>30.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-header">
+          <span>Grand Total</span>
+          <span>&#8377;3230.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-center t-normal t-gap-xs">The Menu Prices are Inclusive of 5%</div>
+        <div class="t-center t-normal">GST Fee. Thank you &amp; Visit Again.</div>
+      </article>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- BILL #4: 15 OCT 2026 — THE SOCIAL KLUB                 -->
+    <!-- ====================================================== -->
+    <div class="bill-card-wrap">
+      <span class="bill-meta-tag">#4 • 15 Oct 2026 • The Social Klub</span>
+      <article class="thermal-bill is-80mm-wide" data-bill-id="bill-4" data-date="2026-10-15">
+        <div class="t-center t-header">THE SOCIAL KLUB</div>
+        <div class="t-center t-normal">H.G. Basak Road, Agartala</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-normal">
+          <span>Bill Date: 15/10/26</span>
+          <span>Bill No.: 12163</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>Bill Time: 20:14</span>
+          <span>Covers: 2</span>
+        </div>
+        <div class="t-left t-normal">Table No.: 8</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>Item Name</span>
+          <span>Qty</span>
+          <span>Rate</span>
+          <span>Value</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>BLUE OCEAN FIZZ</span>
+          <span>1.00</span>
+          <span>195.00</span>
+          <span>195.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>PACKAGE WATER</span>
+          <span>1.00</span>
+          <span>20.00</span>
+          <span>20.00</span>
+        </div>
+        <div class="t-grid-4 is-cafe t-normal">
+          <span>VEG NOODLES</span>
+          <span>1.00</span>
+          <span>265.00</span>
+          <span>265.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-right-summary t-normal">
+          <span></span>
+          <span>Sub Total</span>
+          <span>480.00</span>
+        </div>
+        <div class="t-grid-tax t-normal">
+          <span>CGST @ 2.50%</span>
+          <span>:</span>
+          <span>12.01</span>
+        </div>
+        <div class="t-grid-tax t-normal">
+          <span>SGST @ 2.50%</span>
+          <span>:</span>
+          <span>12.01</span>
+        </div>
+        <div class="t-row-right-summary t-normal">
+          <span></span>
+          <span>Round Off</span>
+          <span>-0.02</span>
+        </div>
+        <div class="t-row-right-summary t-header t-gap-xs">
+          <span></span>
+          <span>Net Amount</span>
+          <span>504.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+      </article>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- BILL #5: 14 OCT 2026 — BIKANER EXPRESS                 -->
+    <!-- ====================================================== -->
+    <div class="bill-card-wrap">
+      <span class="bill-meta-tag">#5 • 14 Oct 2026 • Bikaner Express</span>
+      <article class="thermal-bill is-80mm-wide" data-bill-id="bill-5" data-date="2026-10-14">
+        <div class="t-center t-header">BIKANER EXPRESS</div>
+        <div class="t-center t-normal">Near Orient Chowmuhani Akhaura</div>
+        <div class="t-center t-normal">Road Agartala, Tripura</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-normal">
+          <span>Date: 14/10/26</span>
+          <span>Dine In: 5</span>
+        </div>
+        <div class="t-left t-normal">18:13</div>
+        <div class="t-row-justify t-normal">
+          <span>Cashier: biller</span>
+          <span>Bill No.: 82300</span>
+        </div>
+        <div class="t-left t-normal">Token No.: 222</div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Item</span>
+          <span>Qty.</span>
+          <span>Price</span>
+          <span>Amount</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Idly Sambar (4 Pcs)</span>
+          <span>1.00</span>
+          <span>125.00</span>
+          <span>125.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Masala Dosa</span>
+          <span>1.00</span>
+          <span>160.00</span>
+          <span>160.00</span>
+        </div>
+        <div class="t-grid-4 is-taipo t-normal">
+          <span>Mineral Water (on MRP)</span>
+          <span>1.00</span>
+          <span>20.00</span>
+          <span>20.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-grid-4 is-subtot t-normal">
+          <span>Total Qty:</span>
+          <span>3</span>
+          <span>Sub Total</span>
+          <span>305.00</span>
+        </div>
+        <div class="t-left t-normal t-gap-xs">Net Total inclusive of GST</div>
+        <div class="t-row-justify t-normal">
+          <span>285.00@ CGST 2.5%</span>
+          <span>7.13</span>
+        </div>
+        <div class="t-row-justify t-normal">
+          <span>285.00@ SGST 2.5%</span>
+          <span>7.13</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-row-justify t-header">
+          <span>Grand Total</span>
+          <span>&#8377;319.00</span>
+        </div>
+
+        <hr class="t-dash-hr" />
+
+        <div class="t-center t-normal t-gap-xs">Thanks Please Visit Again.</div>
+      </article>
+    </div>
+
+  </main>
+</body>
+</html>

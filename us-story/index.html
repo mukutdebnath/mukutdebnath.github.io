@@ -15,10 +15,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
 
-  <!-- Google Fonts: Editorial Serif + Warm Handwriting + Modern Sans -->
+  <!-- Google Fonts: Editorial Serif + Warm Handwriting + Modern Sans + Thermal Receipt Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inconsolata:wdth,wght@50..100,400..800&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Permanent+Marker&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -67,7 +67,7 @@
       <header class="studio-top-bar">
         <div class="studio-brand-mark">
           <span class="heart-icon">♥</span>
-          <span id="config-couple-names">Mukut &amp; Chandrima</span>
+          <span id="config-couple-names">Chandrima &amp; Mukut</span>
           <span class="days-together-sep" id="days-together-sep">•</span>
           <span class="days-together-badge" id="days-together-badge">Day 1</span>
         </div>
@@ -175,15 +175,16 @@
           <svg id="slideshow-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           <svg id="slideshow-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
         </button>
-        <button id="btn-scrapbook-lamp" class="nav-arrow-btn" title="Toggle Day / Night Mode" aria-label="Toggle Day or Night Mode">🕯️</button>
-        <button id="btn-prev-memory" class="nav-arrow-btn" title="Previous Date" aria-label="Previous Date">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <button id="btn-next-memory" class="nav-arrow-btn" title="Next Date" aria-label="Next Date">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
+        <button id="btn-scrapbook-lamp" class="nav-arrow-btn" title="Toggle Day / Night Mode" aria-label="Toggle Day or Night Mode">🌙</button>
       </div>
     </header>
+
+    <!-- Tall-Mobile Editorial Chapter Header (Auto-hides on shorter screens <= 769px!) -->
+    <div class="scrapbook-editorial-header" id="scrapbook-editorial-header">
+      <span class="sb-editorial-eyebrow" id="sb-editorial-eyebrow">11 FEB 2026 • CAFE TEA &amp; ME</span>
+      <h2 class="sb-editorial-title" id="sb-editorial-title">Promise Day</h2>
+      <span class="sb-editorial-rule" aria-hidden="true"></span>
+    </div>
 
     <!-- The 3D Spiral Book Stage -->
     <div class="book-viewport" id="book-viewport">
@@ -227,7 +228,14 @@
 
     </div>
 
-    <!-- Bottom Scrapbook Bar: Miniature Pages Filmstrip & Turn Hint -->
+    <!-- Tall-Mobile Chapter Neighbor Links (Auto-hides on shorter screens <= 769px!) -->
+    <div class="scrapbook-chapter-neighbors" id="scrapbook-chapter-neighbors">
+      <button type="button" class="sb-neighbor-btn is-prev" id="sb-neighbor-prev" aria-label="Previous chapter"></button>
+      <span class="sb-neighbor-dot" aria-hidden="true">•</span>
+      <button type="button" class="sb-neighbor-btn is-next" id="sb-neighbor-next" aria-label="Next chapter"></button>
+    </div>
+
+    <!-- Bottom Scrapbook Bar: Miniature Pages Filmstrip on Slim Light-Oak Ledge -->
     <footer class="scrapbook-bottom-bar">
       <!-- Miniature Page Filmstrip View -->
       <div class="scrapbook-mini-filmstrip-wrap">
@@ -235,6 +243,7 @@
         <div class="scrapbook-mini-filmstrip" id="scrapbook-mini-filmstrip">
           <!-- Miniature page micro-cards dynamically injected by app.js -->
         </div>
+        <div class="scrapbook-oak-ledge" aria-hidden="true"></div>
       </div>
 
       <div class="page-turn-hint">

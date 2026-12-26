@@ -17,7 +17,7 @@
  */
 
 const STORY_CONFIG = {
-  coupleNames: "Mukut & Chandrima",
+  coupleNames: "Chandrima & Mukut",
   pageTitle: "Our Story • Through the Days",
   pageSubtitle: "A collection of days we've shared, one memory at a time.",
   anniversaryDate: "2026-01-01",
@@ -212,7 +212,7 @@ const MEMORIES = [
     id: "2026-02-11",
     date: "2026-02-11",
 
-    // PAGE 0: FRONT COVER (Full-Bleed Thumb Heart Photo)
+    // PAGE 0: FRONT COVER (Vertical Selfie 3:4)
     cover: {
       title: "Promise Day",
       subtitle: "",
@@ -221,21 +221,13 @@ const MEMORIES = [
       tag: "Promise Day",
       location: "Cafe Tea & Me",
       heroPhoto: {
-        src: "images/2026-02-11/PXL_20260211_090611541.jpg",
+        src: "images/2026-02-11/PXL_20260211_101125843.jpg",
         focus: "center"
       }
     },
 
-    // INSIDE PAGES
+    // INSIDE PAGES (4 inside pages = 5 total, even spreads!)
     pages: [
-      {
-        layout: "2-photo-vertical",
-        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
-        photos: [
-          { src: "images/2026-02-11/PXL_20260211_101125843.jpg" },
-          { src: "images/2026-02-11/PXL_20260211_101008627.jpg" }
-        ]
-      },
       {
         layout: "2-photo-side",
         pageHeader: "Cafe Tea & Me • 11 Feb 2026",
@@ -243,6 +235,23 @@ const MEMORIES = [
           { src: "images/2026-02-11/PXL_20260211_091215845.jpg" },
           { src: "images/2026-02-11/PXL_20260211_092751855.jpg" }
         ]
+      },
+      {
+        layout: "2-photo-vertical",
+        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        photos: [
+          { src: "images/2026-02-11/PXL_20260211_100946010.jpg" },
+          { src: "images/2026-02-11/PXL_20260211_101008627.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        photo: {
+          src: "images/2026-02-11/PXL_20260211_090611541.jpg",
+          focus: "center"
+        }
       },
       {
         layout: "single-photo",
@@ -280,7 +289,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES
+    // INSIDE PAGES (6 inside pages = 7 total, even spreads!)
     pages: [
       {
         layout: "single-photo",
@@ -297,6 +306,13 @@ const MEMORIES = [
         }
       },
       {
+        layout: "single-photo",
+        pageHeader: "The Elite • 13 Feb 2026",
+        photo: {
+          src: "images/2026-02-13/PXL_20260213_110402946.jpg"
+        }
+      },
+      {
         layout: "2-photo-fill-vertical",
         pageHeader: "The Elite • 13 Feb 2026",
         photos: [
@@ -309,6 +325,18 @@ const MEMORIES = [
         pageHeader: "The Elite • 13 Feb 2026",
         photo: {
           src: "images/2026-02-13/PXL_20260213_113200520.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "The Elite • 13 Feb 2026",
+        photo: {
+          src: "images/2026-02-13/collage.jpg"
+        },
+        easterEgg: {
+          href: "../v-2026/",
+          text: "14·02",
+          title: "14 Feb"
         }
       }
     ]
@@ -333,7 +361,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES
+    // INSIDE PAGES (8 inside pages = 9 total, even spreads!)
     pages: [
       {
         layout: "single-photo",
@@ -363,6 +391,14 @@ const MEMORIES = [
         ]
       },
       {
+        layout: "single-video",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        video: {
+          src: "images/2026-05-28/PXL_20260528_111124015.mp4",
+          poster: "images/2026-05-28/PXL_20260528_111124015.poster.jpg"
+        }
+      },
+      {
         layout: "2-photo-diagonal",
         pageHeader: "BR & Eco Park • 28 May 2026",
         photos: [
@@ -377,6 +413,23 @@ const MEMORIES = [
           { src: "images/2026-05-28/PXL_20260528_121522274.jpg" },
           { src: "images/2026-05-28/PXL_20260528_122647023.jpg" }
         ]
+      },
+      {
+        layout: "2-photo-diagonal",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photos: [
+          { src: "images/2026-05-28/PXL_20260528_125954616.jpg" },
+          { src: "images/2026-05-28/PXL_20260528_120843210.PORTRAIT.jpg" }
+        ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photo: {
+          src: "images/2026-05-28/PXL_20260528_120352757.jpg",
+          focus: "center"
+        }
       }
     ]
   },
@@ -494,6 +547,12 @@ const MEMORIES = [
         photo: {
           src: "images/2026-05-31/PXL_20260531_134951678.jpg"
         }
+      },
+      {
+        layout: "thermal-bill",
+        pageHeader: "Polo Central Mall • 31 May 2026",
+        billId: "horror-house",
+        caption: "Remember this horror experience? 🌚"
       }
     ]
   },
@@ -502,7 +561,7 @@ const MEMORIES = [
     id: "2026-06-01",
     date: "2026-06-01",
 
-    // PAGE 0: FRONT COVER (2-Row Hard-Printed Close-Up Selfies)
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Boba Teas 3:4)
     cover: {
       title: "5 Months Anniversary Date",
       subtitle: "",
@@ -510,20 +569,30 @@ const MEMORIES = [
       vibe: "🧋 Sippin' Stories",
       tag: "June '26",
       location: "Sippin' Stories",
-      heroPhotos: [
-        { src: "images/2026-06-01/PXL_20260601_142607026.jpg", focus: "center" },
-        { src: "images/2026-06-01/PXL_20260601_142636404.jpg", focus: "center" }
-      ]
+      heroPhoto: {
+        src: "images/2026-06-01/PXL_20260601_135625450.jpg",
+        focus: "center"
+      }
     },
 
-    // INSIDE PAGES
+    // INSIDE PAGES (4 inside pages = 5 total, even spreads!)
     pages: [
       {
         layout: "single-photo",
         style: "paste-over-print",
         pageHeader: "Sippin' Stories • 01 Jun 2026",
         photo: {
-          src: "images/2026-06-01/PXL_20260601_135625450.jpg"
+          src: "images/2026-06-01/PXL_20260601_142607026.jpg",
+          focus: "center"
+        }
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Sippin' Stories • 01 Jun 2026",
+        photo: {
+          src: "images/2026-06-01/PXL_20260601_142636404.jpg",
+          focus: "center"
         }
       },
       {
@@ -693,7 +762,7 @@ const MEMORIES = [
     id: "2026-06-03",
     date: "2026-06-03",
 
-    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Building & Sunset)
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Portrait 3:4)
     cover: {
       title: "Evening Walk",
       subtitle: "",
@@ -702,8 +771,8 @@ const MEMORIES = [
       tag: "June '26",
       location: "Tripura University",
       heroPhoto: {
-        src: "images/2026-06-03/PXL_20260603_121058274.jpg",
-        focus: "center"
+        src: "images/2026-06-03/PXL_20260603_120603540.jpg",
+        focus: "top"
       }
     },
 
@@ -713,7 +782,7 @@ const MEMORIES = [
         layout: "single-photo",
         pageHeader: "Tripura University • 03 Jun 2026",
         photo: {
-          src: "images/2026-06-03/PXL_20260603_120603540.jpg"
+          src: "images/2026-06-03/PXL_20260603_121058274.jpg"
         }
       },
       {
@@ -823,7 +892,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (5 Pages — All 12 Photos)
+    // INSIDE PAGES (6 Pages = 7 total, even spreads!)
     pages: [
       {
         layout: "2-photo-diagonal",
@@ -843,12 +912,22 @@ const MEMORIES = [
         }
       },
       {
-        layout: "2-photo-diagonal",
+        layout: "single-photo",
+        fill: true,
         pageHeader: "Chhaya Cafe • 05 Jun 2026",
-        photos: [
-          { src: "images/2026-06-05/PXL_20260605_140355947.jpg" },
-          { src: "images/2026-06-05/PXL_20260605_141446870.PORTRAIT.jpg" }
-        ]
+        photo: {
+          src: "images/2026-06-05/PXL_20260605_140355947.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Chhaya Cafe • 05 Jun 2026",
+        photo: {
+          src: "images/2026-06-05/PXL_20260605_141446870.PORTRAIT.jpg",
+          focus: "top"
+        }
       },
       {
         layout: "2x2-grid",
@@ -978,7 +1057,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES
+    // INSIDE PAGES (2 inside pages = 3 total, even spreads!)
     pages: [
       {
         layout: "single-photo",
@@ -987,6 +1066,11 @@ const MEMORIES = [
         photo: {
           src: "images/2026-10-14/PXL_20261014_124628342.jpg"
         }
+      },
+      {
+        layout: "thermal-bill",
+        pageHeader: "Bikaner • 14 Oct 2026",
+        billId: "bikaner-express"
       }
     ]
   },
@@ -1009,14 +1093,15 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (5 Pages — All 12 Photos)
+    // INSIDE PAGES (6 inside pages = 7 total, even spreads!)
     pages: [
       {
-        layout: "single-photo",
+        layout: "2-photo-vertical",
         pageHeader: "The Social Klub • 15 Oct 2026",
-        photo: {
-          src: "images/2026-10-15/PXL_20261015_110239708.jpg"
-        }
+        photos: [
+          { src: "images/2026-10-15/PXL_20261015_110239708.jpg" },
+          { src: "images/2026-10-15/PXL_20261015_133531072.jpg" }
+        ]
       },
       {
         layout: "2-photo-diagonal",
@@ -1030,9 +1115,18 @@ const MEMORIES = [
         layout: "2-photo-diagonal",
         pageHeader: "The Social Klub • 15 Oct 2026",
         photos: [
-          { src: "images/2026-10-15/PXL_20261015_145352965.jpg" },
+          { src: "images/2026-10-15/PXL_20261015_145520715.jpg" },
           { src: "images/2026-10-15/PXL_20261015_145903368.jpg" }
         ]
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "The Social Klub • 15 Oct 2026",
+        photo: {
+          src: "images/2026-10-15/PXL_20261015_145352965.jpg",
+          focus: "top"
+        }
       },
       {
         layout: "2-photo-vertical",
@@ -1135,7 +1229,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (3 Pages — All 5 Photos)
+    // INSIDE PAGES (4 inside pages = 5 total, even spreads!)
     pages: [
       {
         layout: "2-photo-diagonal",
@@ -1161,6 +1255,15 @@ const MEMORIES = [
           src: "images/2026-10-17/PXL_20261017_155007029.jpg",
           focus: "top"
         }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Shaptami Day 1 • 17 Oct 2026",
+        photo: {
+          src: "images/2026-10-17/PXL_20261017_145103348.jpg",
+          focus: "top"
+        }
       }
     ]
   },
@@ -1183,7 +1286,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (3 Pages — All 6 Photos)
+    // INSIDE PAGES (4 inside pages = 5 total, even spreads!)
     pages: [
       {
         layout: "2-photo-vertical",
@@ -1208,6 +1311,14 @@ const MEMORIES = [
         photo: {
           src: "images/2026-10-18/PXL_20261018_141945634.jpg"
         }
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Shaptami Day 2 • 18 Oct 2026",
+        photo: {
+          src: "images/2026-10-18/PXL_20261018_142141735.PORTRAIT.jpg"
+        }
       }
     ]
   },
@@ -1230,15 +1341,21 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (5 Pages — All 10 Photos)
+    // INSIDE PAGES (6 inside pages = 7 total, even spreads!)
     pages: [
       {
-        layout: "2-photo-side",
+        layout: "single-photo",
         pageHeader: "Ashtami • 19 Oct 2026",
-        photos: [
-          { src: "images/2026-10-19/PXL_20261019_152046957.jpg" },
-          { src: "images/2026-10-19/PXL_20261019_152143493.jpg" }
-        ]
+        photo: {
+          src: "images/2026-10-19/PXL_20261019_152143493.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        pageHeader: "Ashtami • 19 Oct 2026",
+        photo: {
+          src: "images/2026-10-19/PXL_20261019_152046957.jpg"
+        }
       },
       {
         layout: "single-photo",
@@ -1279,7 +1396,7 @@ const MEMORIES = [
     id: "2026-10-20",
     date: "2026-10-20",
 
-    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Navami Selfie 9880)
+    // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Navami Selfie 9880 3:4)
     cover: {
       title: "Navami",
       subtitle: "",
@@ -1293,7 +1410,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (9 Pages — All 16 Photos)
+    // INSIDE PAGES (12 inside pages = 13 total, even spreads!)
     pages: [
       {
         layout: "2x2-grid",
@@ -1306,11 +1423,29 @@ const MEMORIES = [
         ]
       },
       {
+        layout: "2-photo-diagonal",
+        pageHeader: "Navami • 20 Oct 2026",
+        photos: [
+          { src: "images/2026-10-20/PXL_20261020_125324176.jpg" },
+          { src: "images/2026-10-20/PXL_20261020_125347971.jpg" }
+        ]
+      },
+      {
         layout: "single-photo",
-        style: "paste-over-print",
+        fill: true,
         pageHeader: "Navami • 20 Oct 2026",
         photo: {
-          src: "images/2026-10-20/PXL_20261020_121605807.PORTRAIT.jpg"
+          src: "images/2026-10-20/PXL_20261020_124501021.jpg",
+          focus: "top"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_124548317.PORTRAIT.ORIGINAL.jpg",
+          focus: "top"
         }
       },
       {
@@ -1327,26 +1462,9 @@ const MEMORIES = [
         fill: true,
         pageHeader: "Navami • 20 Oct 2026",
         photo: {
-          src: "images/2026-10-20/PXL_20261020_124651198.PORTRAIT.ORIGINAL.jpg",
+          src: "images/2026-10-20/PXL_20261020_125041946.PORTRAIT.jpg",
           focus: "top"
         }
-      },
-      {
-        layout: "single-photo",
-        fill: true,
-        pageHeader: "Navami • 20 Oct 2026",
-        photo: {
-          src: "images/2026-10-20/PXL_20261020_124025056.PORTRAIT.jpg",
-          focus: "top"
-        }
-      },
-      {
-        layout: "2-photo-diagonal",
-        pageHeader: "Navami • 20 Oct 2026",
-        photos: [
-          { src: "images/2026-10-20/PXL_20261020_125324176.jpg" },
-          { src: "images/2026-10-20/PXL_20261020_125347971.jpg" }
-        ]
       },
       {
         layout: "single-photo",
@@ -1364,12 +1482,36 @@ const MEMORIES = [
         ]
       },
       {
+        layout: "single-photo",
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_154905425.jpg"
+        }
+      },
+      {
         layout: "2-photo-vertical",
         pageHeader: "Navami • 20 Oct 2026",
         photos: [
           { src: "images/2026-10-20/PXL_20261020_125238519.jpg" },
-          { src: "images/2026-10-20/PXL_20261020_154905425.jpg" }
+          { src: "images/2026-10-20/PXL_20261020_125216913.jpg" }
         ]
+      },
+      {
+        layout: "single-photo",
+        style: "paste-over-print",
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_121605807.PORTRAIT.jpg"
+        }
+      },
+      {
+        layout: "single-photo",
+        fill: true,
+        pageHeader: "Navami • 20 Oct 2026",
+        photo: {
+          src: "images/2026-10-20/PXL_20261020_124025056.PORTRAIT.jpg",
+          focus: "top"
+        }
       }
     ]
   },
@@ -1392,24 +1534,19 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (1 Café Ticket-Stub Memory Page)
+    // INSIDE PAGES (2 inside pages = 3 total, even spreads!)
     pages: [
       {
-        layout: "ticket-stub",
+        layout: "single-photo",
         pageHeader: "Sippin' Stories • 23 Oct 2026",
         photo: {
           src: "images/2026-10-23/PXL_20261023_134342454.jpg"
-        },
-        ticket: {
-          venue: "SIPPIN' STORIES • CARNIVAL EVENING",
-          date: "23 OCT 2026",
-          items: [
-            { name: "Latte & Warm Tea", price: "× 2" },
-            { name: "Cheesy Corn Pizza", price: "× 1" },
-            { name: "Couple Selfie", price: "Forgot 😅" }
-          ],
-          footer: "STORIES OVER COFFEE • ADMIT TWO ♥"
         }
+      },
+      {
+        layout: "thermal-bill",
+        pageHeader: "Sippin' Stories • 23 Oct 2026",
+        billId: "sippin-stories"
       }
     ]
   },
