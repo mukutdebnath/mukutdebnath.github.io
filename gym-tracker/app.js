@@ -610,7 +610,7 @@
         const ph = ex.perHand ? ' (×2)' : '';
         const setsTxt =
           ex.kind === 'bodyweight'
-            ? ex.sets.map((s) => (ex.name === 'Plank' ? `${s.reps}s` : s.reps)).join(', ')
+            ? ex.sets.map((s) => (String(ex.name || '').includes('Plank') ? `${s.reps}s` : s.reps)).join(', ')
             : ex.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, unit)}${unit}${ph}`).join(', ');
         const varTxt = ex.variation ? ` (${ex.variation})` : '';
         rows.push(`
@@ -1283,7 +1283,7 @@
             }
             subLine = `${C.formatWeight(item.totalEffKg, unit)} eff. • ${item.totalReps} reps`;
           } else {
-            const isPlank = item.baseName === 'Plank';
+            const isPlank = String(item.baseName || '').includes('Plank');
             const u = isPlank ? 'sec' : 'reps';
             const diff = item.totalReps - item.prevReps;
             if (item.prevReps > 0) {
@@ -1297,7 +1297,7 @@
               const ph = sess.perHand ? ' (×2)' : '';
               const setItems =
                 item.kind === 'bodyweight'
-                  ? sess.sets.map((s) => `<div class="detail-set-row">${item.baseName === 'Plank' ? `${s.reps}s` : `×${s.reps}`}</div>`).join('')
+                  ? sess.sets.map((s) => `<div class="detail-set-row">${String(item.baseName || '').includes('Plank') ? `${s.reps}s` : `×${s.reps}`}</div>`).join('')
                   : sess.sets.map((s) => `<div class="detail-set-row">${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}</div>`).join('');
               return `<div class="detail-date-col"><div class="detail-col-date">${sess.date.slice(5)}</div>${setItems}</div>`;
             })
@@ -1352,7 +1352,7 @@
           const setLines = (ex.sets || [])
             .map((s, i) => {
               if (ex.kind === 'bodyweight') {
-                return `<div class="hist-set-line">Set ${i + 1}: ${ex.name === 'Plank' ? `${s.reps}s` : `×${s.reps}`}</div>`;
+                return `<div class="hist-set-line">Set ${i + 1}: ${String(ex.name || '').includes('Plank') ? `${s.reps}s` : `×${s.reps}`}</div>`;
               }
               return `<div class="hist-set-line">Set ${i + 1}: ${C.kgToDisplay(s.weightKg, unit)}${unit}${ph} ×${s.reps}</div>`;
             })
@@ -1369,7 +1369,7 @@
               return sum + (Number(s.reps) || 0) * Math.max(0, bw - (Number(s.weightKg) || 0));
             }, 0);
             exMetric = effKg > 0 ? C.formatWeight(effKg, unit) : `${C.calcExerciseReps(ex)} reps`;
-          } else if (ex.name === 'Plank') {
+          } else if (String(ex.name || '').includes('Plank')) {
             exMetric = `${C.calcExerciseReps(ex)}s`;
           } else {
             exMetric = `${C.calcExerciseReps(ex)} reps`;

@@ -254,7 +254,7 @@ window.GymCharts = (() => {
       let secs = 0;
       sessionsInRange.forEach((sess) => {
         (sess.exercises || []).forEach((ex) => {
-          if (ex.name.toLowerCase() === card.exerciseName.toLowerCase()) {
+          if (String(ex.name || '').toLowerCase().includes('plank')) {
             secs += calcExerciseReps(ex);
           }
         });
@@ -266,7 +266,7 @@ window.GymCharts = (() => {
       let reps = 0;
       sessionsInRange.forEach((sess) => {
         (sess.exercises || []).forEach((ex) => {
-          if (ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank') {
+          if (ex.muscle === 'Core' && !String(ex.name || '').toLowerCase().includes('plank')) {
             reps += calcExerciseReps(ex);
           }
         });
@@ -446,9 +446,10 @@ window.GymCharts = (() => {
             let match = false;
             if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
             else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
-            else if (card.mode === 'core_reps') match = ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank';
+            else if (card.mode === 'core_reps') match = ex.muscle === 'Core' && !String(ex.name || '').toLowerCase().includes('plank');
+            else if (card.mode === 'ex_secs') match = String(ex.name || '').toLowerCase().includes('plank');
             else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
-            else if (card.mode === 'ex_reps' || card.mode === 'ex_secs' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+            else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
               match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();
             }
             if (!match) return;
@@ -571,9 +572,10 @@ window.GymCharts = (() => {
         let match = false;
         if (card.mode === 'muscle_vol') match = ex.muscle === card.id && ex.kind === 'weighted';
         else if (card.mode === 'muscle_sets') match = ex.muscle === card.id;
-        else if (card.mode === 'core_reps') match = ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank';
+        else if (card.mode === 'core_reps') match = ex.muscle === 'Core' && !String(ex.name || '').toLowerCase().includes('plank');
+        else if (card.mode === 'ex_secs') match = String(ex.name || '').toLowerCase().includes('plank');
         else if (card.mode === 'total_vol') match = ex.kind === 'weighted';
-        else if (card.mode === 'ex_reps' || card.mode === 'ex_secs' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+        else if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
           match = ex.name.toLowerCase() === card.exerciseName.toLowerCase();
         }
         if (!match) return;
@@ -1022,9 +1024,10 @@ window.GymCharts = (() => {
     const matches = (ex) => {
       if (card.mode === 'muscle_vol') return ex.muscle === card.id && ex.kind === 'weighted';
       if (card.mode === 'muscle_sets') return ex.muscle === card.id;
-      if (card.mode === 'core_reps') return ex.muscle === 'Core' && ex.name.toLowerCase() !== 'plank';
+      if (card.mode === 'core_reps') return ex.muscle === 'Core' && !String(ex.name || '').toLowerCase().includes('plank');
+      if (card.mode === 'ex_secs') return String(ex.name || '').toLowerCase().includes('plank');
       if (card.mode === 'total_vol') return ex.kind === 'weighted';
-      if (card.mode === 'ex_reps' || card.mode === 'ex_secs' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
+      if (card.mode === 'ex_reps' || card.mode === 'ex_min_assist' || card.mode === 'ex_pullup_vol') {
         return ex.name.toLowerCase() === card.exerciseName.toLowerCase();
       }
       return false;
