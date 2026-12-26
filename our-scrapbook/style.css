@@ -43,6 +43,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 html, body {
@@ -53,17 +57,16 @@ html, body {
 }
 
 body {
-  background-color: var(--bg-table);
-  background-image: 
-    radial-gradient(ellipse at 50% 45%, rgba(182, 126, 78, 0.55) 0%, rgba(68, 36, 15, 0.94) 100%),
-    repeating-radial-gradient(circle at 20% 30%, rgba(0,0,0,0.035) 0, rgba(0,0,0,0.035) 3px, transparent 3px, transparent 6px),
-    repeating-linear-gradient(45deg, rgba(60, 30, 10, 0.06) 0, rgba(60, 30, 10, 0.06) 2px, transparent 2px, transparent 8px);
-  box-shadow: inset 0 0 140px var(--table-vignette);
-  color: #FFFFFF;
+  background: linear-gradient(180deg, #F8F5F0 0%, #EFEAE1 100%);
+  color: #26201D;
   font-family: var(--font-sans);
   line-height: 1.5;
   user-select: none;
   -webkit-font-smoothing: antialiased;
+}
+body.night-mode {
+  background: linear-gradient(180deg, #1B1816 0%, #131110 100%);
+  color: #F2EBE1;
 }
 
 /* Ambient Room Glow */
@@ -1949,6 +1952,7 @@ body.night-mode .book-page {
   border-radius: 6px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   z-index: 2;
+  pointer-events: none;
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s ease;
   overflow: hidden;
   border: 1px solid #EFE4D2;
@@ -1957,6 +1961,7 @@ body.night-mode .book-page {
   transform: translateY(-155px);
   height: 330px;
   z-index: 6;
+  pointer-events: auto;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
 
@@ -7246,11 +7251,12 @@ body.night-mode .mini-page-num {
    HEIRLOOM WAX-SEALED ANNIVERSARY ENVELOPE UPGRADE (DAY & NIGHT HARMONIZED)
    ========================================================================== */
 .intro-overlay {
-  background: rgba(246, 242, 235, 0.94);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, #F8F5F0 0%, #EFEAE1 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 body.night-mode .intro-overlay {
-  background: rgba(20, 17, 15, 0.94);
+  background: linear-gradient(180deg, #1B1816 0%, #131110 100%);
 }
 
 .envelope-back {
@@ -7273,7 +7279,7 @@ body.night-mode .envelope-back {
 
 /* Clean Matte Crimson Wax Seal (No Infinite Neon Pulse!) */
 .wax-seal-btn {
-  animation: none !important;
+  animation: none;
   background: radial-gradient(circle at 34% 30%, #C83E46 0%, #96222A 68%, #6D141B 100%);
   border: 2.5px solid #B53139;
   outline: 1.5px solid rgba(244, 212, 162, 0.42);
@@ -7379,12 +7385,12 @@ body.night-mode .skip-intro-btn:hover {
   outline: 1px solid rgba(182, 152, 118, 0.22);
   outline-offset: -6px;
   border-radius: 4px;
-  padding: 20px 18px 18px 18px;
+  padding: clamp(12px, 2dvh, 18px) clamp(11px, 2.5vw, 16px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: clamp(12px, 2.2dvh, 20px);
+  gap: clamp(8px, 1.5dvh, 14px);
   text-align: center;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(60, 42, 24, 0.05);
@@ -7392,7 +7398,7 @@ body.night-mode .skip-intro-btn:hover {
 
 .rewind-eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -7403,7 +7409,7 @@ body.night-mode .skip-intro-btn:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -7411,33 +7417,33 @@ body.night-mode .skip-intro-btn:hover {
 .rewind-letter-heading {
   font-family: var(--font-serif, 'Playfair Display', serif);
   font-style: italic;
-  font-size: clamp(1.22rem, 2.3vw, 1.58rem);
+  font-size: clamp(1.15rem, 2.3vw, 1.52rem);
   font-weight: 600;
   color: #26201D;
-  line-height: 1.18;
+  line-height: 1.16;
   margin: 0;
 }
 .rewind-title-rule {
   display: block;
-  width: 38px;
+  width: 36px;
   height: 1px;
   background: rgba(180, 88, 72, 0.45);
-  margin: 4px auto 0 auto;
+  margin: 3px auto 0 auto;
 }
 
 .rewind-book-stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   flex: 0 0 auto;
-  padding: 4px 2px;
+  padding: 2px;
 }
 .rewind-book-stat {
   background: #FAF6EE;
   border: 1px solid rgba(186, 158, 126, 0.34);
   border-radius: 8px;
-  padding: clamp(14px, 2.4dvh, 22px) 10px;
+  padding: clamp(9px, 1.5dvh, 16px) 8px;
   box-shadow: 0 2px 6px rgba(60, 42, 24, 0.04);
   cursor: pointer;
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
@@ -7454,19 +7460,19 @@ body.night-mode .skip-intro-btn:hover {
 }
 .rewind-book-stat .rewind-stat-num {
   font-family: var(--font-serif, 'Playfair Display', serif);
-  font-size: clamp(1.7rem, 3.1vw, 2.25rem);
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
   font-weight: 600;
   color: #B85242;
   line-height: 1;
 }
 .rewind-book-stat .rewind-stat-label {
   font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #6E6157;
-  margin-top: 7px;
+  margin-top: 5px;
 }
 
 .rewind-places-wrap {
@@ -7480,40 +7486,40 @@ body.night-mode .skip-intro-btn:hover {
   background: #FAF6EE;
   border: 1px solid rgba(186, 158, 126, 0.28);
   border-radius: 8px;
-  padding: clamp(12px, 2dvh, 18px) 12px;
+  padding: clamp(8px, 1.4dvh, 14px) 8px;
 }
 .rewind-places-heading {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.6rem;
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #8C7A6B;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
   flex-shrink: 0;
 }
 .rewind-places-strip {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-content: center;
-  gap: 6px;
+  align-content: flex-start;
+  gap: 5px;
   width: 100%;
-  overflow-y: auto;
-  scrollbar-width: none;
+  overflow: visible;
 }
 .rewind-places-strip::-webkit-scrollbar {
   display: none;
 }
 .rewind-place-chip {
   font-family: var(--font-sans);
-  font-size: clamp(0.64rem, 1.05vw, 0.74rem);
+  font-size: clamp(0.58rem, 2.3vw, 0.72rem);
   font-weight: 500;
+  line-height: 1.2;
   color: #4D4138;
   background: #FFFDF8;
   border: 1px solid rgba(182, 152, 118, 0.38);
-  padding: 4px 11px;
+  padding: 3px 8px;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
@@ -8826,6 +8832,252 @@ body.night-mode .photo-wall-tile {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* ==========================================================================
+   UNIFIED 31 DEC ENVELOPE COUNTDOWN & SEAMLESS MIDNIGHT UNLOCK TRANSITION
+   ========================================================================== */
+.intro-overlay.is-countdown-locked .envelope-stage {
+  position: relative;
+}
+
+.envelope-countdown-top,
+.envelope-countdown-bottom {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(90vw, 400px);
+  position: absolute;
+  left: 50%;
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.is-countdown-locked .envelope-countdown-top {
+  display: flex;
+  gap: 6px;
+  bottom: calc(100% + 22px);
+  transform: translateX(-50%);
+}
+.intro-overlay.is-countdown-locked .envelope-countdown-bottom {
+  display: flex;
+  gap: 8px;
+  top: calc(100% + 22px);
+  transform: translateX(-50%);
+}
+
+/* Dissolve top & bottom cleanly at exact midnight while envelope stays 0px-shifted! */
+.intro-overlay.is-countdown-fading .envelope-countdown-top {
+  opacity: 0;
+  transform: translate(-50%, -18px);
+  pointer-events: none;
+}
+.intro-overlay.is-countdown-fading .envelope-countdown-bottom {
+  opacity: 0;
+  transform: translate(-50%, 18px);
+  pointer-events: none;
+}
+
+.countdown-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #B45848;
+}
+body.night-mode .countdown-eyebrow {
+  color: #E2BE89;
+}
+
+.countdown-heading {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-style: italic;
+  font-size: clamp(1.48rem, 5.6vw, 2.05rem);
+  font-weight: 600;
+  color: #26201D;
+  line-height: 1.15;
+  margin: 0;
+}
+body.night-mode .countdown-heading {
+  color: #F4EDE4;
+}
+
+.countdown-rule {
+  display: block;
+  width: 40px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #E4C392, #B45848);
+  margin: 2px 0;
+}
+
+.countdown-subcopy {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: #6B5E54;
+  margin: 0;
+}
+body.night-mode .countdown-subcopy {
+  color: rgba(242, 235, 225, 0.72);
+}
+
+.countdown-clock-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.countdown-unit {
+  flex: 1;
+  max-width: 78px;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(186, 158, 126, 0.38);
+  border-radius: 8px;
+  padding: 10px 6px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 6px 18px rgba(48, 34, 20, 0.08);
+}
+body.night-mode .countdown-unit {
+  background: rgba(44, 39, 35, 0.9);
+  border-color: rgba(226, 190, 137, 0.24);
+}
+
+.countdown-num {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: clamp(1.5rem, 5.6vw, 2rem);
+  font-weight: 600;
+  color: #B45242;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.night-mode .countdown-num {
+  color: #E2BE89;
+}
+
+.countdown-label {
+  font-family: var(--font-sans);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A796B;
+}
+body.night-mode .countdown-label {
+  color: rgba(242, 235, 225, 0.58);
+}
+
+.countdown-colon {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: rgba(180, 140, 92, 0.72);
+  margin-bottom: 12px;
+}
+
+.countdown-footer {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: clamp(1.25rem, 4.4vw, 1.48rem);
+  font-weight: 600;
+  color: #9A5848;
+  margin: 2px 0 0 0;
+  transition: transform 0.22s ease;
+}
+body.night-mode .countdown-footer {
+  color: #E2BE89;
+}
+.countdown-footer.is-nudge {
+  animation: footerNudge 0.42s ease;
+}
+@keyframes footerNudge {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.1); }
+}
+
+/* Playful "Not Yet!" Locked Wax Seal Wiggle if Tapped Before Midnight */
+.wax-seal-btn.is-locked-shake {
+  animation: lockedSealShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes lockedSealShake {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  20% { transform: translateX(calc(-50% - 5px)) rotate(-7deg); }
+  45% { transform: translateX(calc(-50% + 5px)) rotate(7deg); }
+  70% { transform: translateX(calc(-50% - 3px)) rotate(-4deg); }
+}
+
+/* One-Time Celebratory Golden Unlock Halo & Pulse Right at Midnight! */
+.wax-seal-btn.is-midnight-unlocked {
+  animation: midnightSealUnlock 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes midnightSealUnlock {
+  0% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 8px 20px rgba(70, 20, 18, 0.35), 0 0 0 0 rgba(230, 191, 122, 0.85);
+  }
+  45% {
+    transform: translateX(-50%) scale(1.18);
+    box-shadow: 0 12px 28px rgba(180, 62, 70, 0.5), 0 0 0 26px rgba(230, 191, 122, 0);
+  }
+  75% {
+    transform: translateX(-50%) scale(0.98);
+    box-shadow: 0 8px 20px rgba(70, 20, 18, 0.35), 0 0 0 0 rgba(230, 191, 122, 0);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 8px 22px rgba(180, 62, 70, 0.4), 0 0 18px rgba(230, 191, 122, 0.45);
+  }
+}
+
+/* Compact short-phone sizing so Top + Envelope + Timer fit 100dvh with zero scroll */
+@media (max-height: 700px) {
+  .intro-overlay.is-countdown-locked .envelope-countdown-top {
+    bottom: calc(100% + 14px);
+    gap: 4px;
+  }
+  .intro-overlay.is-countdown-locked .envelope-countdown-bottom {
+    top: calc(100% + 14px);
+    gap: 5px;
+  }
+}
+
+/* ==========================================================================
+   WAX-SEAL ROSE & GOLD PETAL BURST (Chef's Kiss First-Open Effect!)
+   ========================================================================== */
+.seal-burst-particle {
+  position: fixed;
+  z-index: 2500;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: sealPetalBurst 1.15s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+.seal-burst-particle.is-petal {
+  width: 9px;
+  height: 13px;
+  border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+  box-shadow: 0 2px 5px rgba(60, 20, 16, 0.16);
+}
+.seal-burst-particle.is-heart {
+  font-size: 0.9rem;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(60, 20, 16, 0.18);
+}
+
+@keyframes sealPetalBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.05) rotate(var(--br));
+  }
 }
 
 /* Miniature Filmstrip Thermal Receipt Preview */

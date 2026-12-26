@@ -1079,6 +1079,7 @@ const MEMORIES = [
       vibe: "🍽️ The Social Klub",
       tag: "Oct '26",
       location: "The Social Klub",
+      locations: ["Rupashi Theatre", "The Social Klub"],
       heroPhoto: {
         src: "images/2026-10-15/PXL_20261015_110145113.jpg",
         focus: "top"

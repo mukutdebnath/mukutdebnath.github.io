@@ -29,10 +29,18 @@
   <div class="ambient-dust" id="ambient-dust" aria-hidden="true"></div>
 
   <!-- ============================================== -->
-  <!-- WAX-SEALED ANNIVERSARY ENVELOPE INTRO OVERLAY  -->
+  <!-- WAX-SEALED ANNIVERSARY ENVELOPE & 31 DEC COUNTDOWN -->
   <!-- ============================================== -->
   <div id="intro-envelope-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="envelope-stage">
+      <!-- Shown ONLY during 31 Dec Countdown (dissolves cleanly at midnight!) -->
+      <div class="envelope-countdown-top" id="envelope-countdown-top" aria-hidden="true">
+        <span class="countdown-eyebrow">CHANDRIMA &amp; MUKUT • 1 JANUARY 2027</span>
+        <h1 class="countdown-heading">First Year Anniversary Gift</h1>
+        <span class="countdown-rule" aria-hidden="true"></span>
+        <p class="countdown-subcopy">Unlocks only at midnight 😉</p>
+      </div>
+
       <div class="envelope-wrapper" id="envelope-wrapper">
         <div class="envelope-back"></div>
         <div class="envelope-letter" id="envelope-letter">
@@ -49,6 +57,32 @@
           <span class="wax-seal-heart">♥</span>
           <span class="wax-seal-date" id="intro-seal-date">1 JAN</span>
         </button>
+      </div>
+
+      <!-- Shown ONLY during 31 Dec Countdown (dissolves cleanly at midnight!) -->
+      <div class="envelope-countdown-bottom" id="envelope-countdown-bottom" aria-hidden="true">
+        <div class="countdown-clock-grid" id="countdown-clock-grid">
+          <div class="countdown-unit" id="cd-days-wrap" style="display:none;">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <span class="countdown-colon" id="cd-days-colon" style="display:none;" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <span class="countdown-colon" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <span class="countdown-colon" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
+        <p class="countdown-footer" id="countdown-footer">Patience Madam Ji 😘</p>
       </div>
     </div>
   </div>

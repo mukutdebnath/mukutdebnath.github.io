@@ -450,15 +450,22 @@
     if (titleEl && STORY_CONFIG.pageTitle) titleEl.textContent = STORY_CONFIG.pageTitle;
     if (subtitleEl && STORY_CONFIG.pageSubtitle) subtitleEl.textContent = STORY_CONFIG.pageSubtitle;
 
-    // Live Days Together Counter
+    // Live Days Together Counter (Compact on Jan 1 Anniversary Day so mobile top bar never wraps!)
     if (daysTogetherBadge && STORY_CONFIG.anniversaryDate) {
       const start = new Date(STORY_CONFIG.anniversaryDate + 'T00:00:00');
       const now = new Date();
+      const urlParams = new URLSearchParams(window.location.search);
+      const forceJan1 = urlParams.get('test') === 'jan1';
       const diffDays = Math.max(1, Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1);
-      const isAnniversaryDay = (now.getMonth() === start.getMonth() && now.getDate() === start.getDate());
-      daysTogetherBadge.textContent = isAnniversaryDay
-        ? `Happy Anniversary! Day ${diffDays} 🎉`
-        : `Day ${diffDays} Together`;
+      const isAnniversaryDay = forceJan1 || (now.getMonth() === start.getMonth() && now.getDate() === start.getDate());
+      if (isAnniversaryDay) {
+        const years = Math.max(1, now.getFullYear() - start.getFullYear());
+        daysTogetherBadge.textContent = years === 1
+          ? '1 Year Together 🎉'
+          : `${years} Years Together 🎉`;
+      } else {
+        daysTogetherBadge.textContent = `Day ${diffDays} Together`;
+      }
     }
   }
 
@@ -541,7 +548,11 @@
 
   function closeIntroEnvelopeOverlay() {
     if (!introOverlay) return;
-    try { sessionStorage.setItem('us_story_intro_seen', '1'); } catch (_) {}
+    try {
+      const yr = String(new Date().getFullYear());
+      localStorage.setItem('our_scrapbook_intro_seen', '1');
+      localStorage.setItem('our_scrapbook_intro_jan1_year', yr);
+    } catch (_) {}
     introOverlay.classList.add('closing');
     setTimeout(() => {
       introOverlay.classList.remove('active', 'closing');
@@ -549,15 +560,64 @@
     }, 450);
   }
 
+  function triggerWaxSealPetalBurst(originEl) {
+    if (!originEl) return;
+    const rect = originEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const palette = ['#D96B73', '#F2B5B9', '#E6BF7A', '#C8524A', '#F7D9A8'];
+    const total = 18;
+    for (let i = 0; i < total; i++) {
+      const el = document.createElement('span');
+      const isHeart = i % 4 === 0;
+      el.className = isHeart ? 'seal-burst-particle is-heart' : 'seal-burst-particle is-petal';
+      if (isHeart) el.textContent = '♥';
+      else el.style.background = palette[i % palette.length];
+      el.style.color = palette[i % palette.length];
+      const angle = (Math.PI * 2 * i) / total + (Math.random() * 0.35 - 0.175);
+      const dist = 56 + Math.random() * 92;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 24;
+      const rot = Math.round(Math.random() * 320 - 160);
+      el.style.left = `${cx}px`;
+      el.style.top = `${cy}px`;
+      el.style.setProperty('--bx', `${dx.toFixed(1)}px`);
+      el.style.setProperty('--by', `${dy.toFixed(1)}px`);
+      el.style.setProperty('--br', `${rot}deg`);
+      el.style.animationDelay = `${Math.round(Math.random() * 90)}ms`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1350);
+    }
+  }
+
   if (btnWaxSeal) {
     btnWaxSeal.addEventListener('click', () => {
+      if (introOverlay && introOverlay.classList.contains('is-countdown-locked')) {
+        // Playful gentle "not yet!" shake if she taps before midnight
+        btnWaxSeal.classList.remove('is-locked-shake');
+        void btnWaxSeal.offsetWidth;
+        btnWaxSeal.classList.add('is-locked-shake');
+        const footerEl = document.getElementById('countdown-footer');
+        if (footerEl) {
+          footerEl.classList.remove('is-nudge');
+          void footerEl.offsetWidth;
+          footerEl.classList.add('is-nudge');
+        }
+        setTimeout(() => btnWaxSeal.classList.remove('is-locked-shake'), 480);
+        return;
+      }
       ensureAudioCtx();
       playChimeSound(523.25);
+      btnWaxSeal.classList.remove('is-midnight-unlocked');
+      triggerWaxSealPetalBurst(btnWaxSeal);
       envelopeWrapper.classList.add('is-open');
     });
   }
   if (btnEnterStory) {
     btnEnterStory.addEventListener('click', () => {
+      if (!envelopeWrapper.classList.contains('is-open') || (introOverlay && introOverlay.classList.contains('is-countdown-locked'))) {
+        return;
+      }
       playPaperFlipSound();
       closeIntroEnvelopeOverlay();
     });
@@ -2985,7 +3045,7 @@
         </section>
       `;
     }).join('');
-    openRewindDrawer(`${sortedMemories.length} SCRAPBOOKS • YEAR ONE`, 'Our Library', `<div class="library-shelves-wrap">${groupsHtml}</div>`, false);
+    openRewindDrawer(`${sortedMemories.length} SCRAPBOOKS • YEAR ONE`, 'Our Scrapbook Library', `<div class="library-shelves-wrap">${groupsHtml}</div>`, false);
   }
 
   function openPhotoWallOverlay() {
@@ -3011,7 +3071,7 @@
         </section>
       `;
     }).join('');
-    openRewindDrawer(`${totalCount} MOMENTS • YEAR ONE`, 'Every Photograph', `<div class="photo-wall-wrap">${sectionsHtml}</div>`, false);
+    openRewindDrawer(`${totalCount} PHOTOS • YEAR ONE`, 'Our Photo Album', `<div class="photo-wall-wrap">${sectionsHtml}</div>`, false);
   }
 
   function handleRewindLocationClick(locationName) {
@@ -3684,7 +3744,7 @@
     if (e.key === 'Escape') {
       if (rewindDrawerOverlay && rewindDrawerOverlay.classList.contains('active')) closeRewindDrawer();
       else if (lightbox.classList.contains('active')) closeLightbox();
-      else if (introOverlay && introOverlay.classList.contains('active')) closeIntroEnvelopeOverlay();
+      else if (introOverlay && introOverlay.classList.contains('active') && !introOverlay.classList.contains('is-countdown-locked')) closeIntroEnvelopeOverlay();
       else if (dateView.style.display === 'flex') navigateToCalendar();
     } else if (lightbox.classList.contains('active')) {
       if (e.key === 'ArrowRight') stepLightbox(1);
@@ -3704,22 +3764,125 @@
     }
   });
 
-  // --- 16. BOOTSTRAP ---
-  applyConfig();
-  initAmbientDust();
-  initNightMode();
-  populateIntroEnvelope();
-  initDeskProps();
-  renderTentTopSpiral();
-  renderMiniMonthStrip();
-  renderTentCalendar(0);
-  handleRoute();
+  // --- 16. BOOTSTRAP & UNIFIED 31 DEC ENVELOPE COUNTDOWN GATE ---
+  const appShellEl = document.getElementById('app');
+  const cdDaysWrap = document.getElementById('cd-days-wrap');
+  const cdDaysColon = document.getElementById('cd-days-colon');
+  const cdDaysEl = document.getElementById('cd-days');
+  const cdHoursEl = document.getElementById('cd-hours');
+  const cdMinsEl = document.getElementById('cd-mins');
+  const cdSecsEl = document.getElementById('cd-secs');
 
-  // Show Wax-Sealed Anniversary Envelope once per session on calendar landing
-  let introSeen = false;
-  try { introSeen = sessionStorage.getItem('us_story_intro_seen') === '1'; } catch (_) {}
-  if (!introSeen && !window.location.hash) {
-    openIntroEnvelopeOverlay();
+  let appBooted = false;
+  function bootScrapbookApp(forceShowEnvelope = false, keepExistingEnvelope = false) {
+    if (appBooted) return;
+    appBooted = true;
+    if (appShellEl) appShellEl.style.display = '';
+
+    applyConfig();
+    initAmbientDust();
+    populateIntroEnvelope();
+    initDeskProps();
+    renderTentTopSpiral();
+    renderMiniMonthStrip();
+    renderTentCalendar(0);
+    handleRoute();
+
+    if (keepExistingEnvelope) return;
+
+    const now = new Date();
+    const urlParams = new URLSearchParams(window.location.search);
+    const forceJan1 = urlParams.get('test') === 'jan1';
+    const isJan1 = forceJan1 || (now.getMonth() === 0 && now.getDate() === 1);
+    const yrStr = String(now.getFullYear());
+
+    let introSeenEver = false;
+    let seenThisJan1 = false;
+    try {
+      introSeenEver = localStorage.getItem('our_scrapbook_intro_seen') === '1';
+      seenThisJan1 = localStorage.getItem('our_scrapbook_intro_jan1_year') === yrStr;
+    } catch (_) {}
+
+    const shouldAutoOpenEnvelope =
+      forceShowEnvelope ||
+      forceJan1 ||
+      (isJan1 && !seenThisJan1) ||
+      (!introSeenEver && !window.location.hash);
+
+    if (shouldAutoOpenEnvelope) {
+      openIntroEnvelopeOverlay();
+    }
+  }
+
+  function startDec31CountdownLock(targetMs) {
+    if (!introOverlay) {
+      bootScrapbookApp(true);
+      return;
+    }
+    // Hide main app completely until midnight; show the EXACT same wax-sealed envelope locked with countdown!
+    if (appShellEl) appShellEl.style.display = 'none';
+    populateIntroEnvelope();
+    envelopeWrapper.classList.remove('is-open');
+    introOverlay.classList.remove('closing', 'is-countdown-fading');
+    introOverlay.classList.add('active', 'is-countdown-locked');
+    introOverlay.setAttribute('aria-hidden', 'false');
+    document.title = 'Our Scrapbook • Unlocking at Midnight';
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+    let timerId = null;
+
+    const tick = () => {
+      const rem = targetMs - Date.now();
+      if (rem <= 0) {
+        if (timerId) clearInterval(timerId);
+        // Seamless one-time midnight unlock transition: envelope stays anchored while countdown dissolves!
+        introOverlay.classList.add('is-countdown-fading');
+        playChimeSound(523.25);
+        setTimeout(() => playChimeSound(659.25), 140);
+        setTimeout(() => playChimeSound(783.99), 280);
+        if (btnWaxSeal) btnWaxSeal.classList.add('is-midnight-unlocked');
+
+        setTimeout(() => {
+          introOverlay.classList.remove('is-countdown-locked', 'is-countdown-fading');
+          // Boot the calendar quietly behind the exact same open envelope (zero page flash!)
+          bootScrapbookApp(false, true);
+        }, 680);
+        return;
+      }
+      const totalSecs = Math.ceil(rem / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      if (cdDaysWrap) {
+        cdDaysWrap.style.display = days > 0 ? 'flex' : 'none';
+        if (cdDaysColon) cdDaysColon.style.display = days > 0 ? 'inline' : 'none';
+        if (cdDaysEl) cdDaysEl.textContent = pad(days);
+      }
+      if (cdHoursEl) cdHoursEl.textContent = pad(hours);
+      if (cdMinsEl) cdMinsEl.textContent = pad(mins);
+      if (cdSecsEl) cdSecsEl.textContent = pad(secs);
+    };
+
+    tick();
+    timerId = setInterval(tick, 500);
+  }
+
+  // Always init theme first so even the Countdown Lock respects Day/Night mode!
+  initNightMode();
+
+  const bootParams = new URLSearchParams(window.location.search);
+  const testMode = bootParams.get('test');
+  const bypassLock = bootParams.get('preview') === '1' || testMode === 'open' || testMode === 'jan1';
+  const unlockAt = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+  const isBeforeAnniversary = Date.now() < unlockAt;
+
+  if (testMode === 'countdown10') {
+    startDec31CountdownLock(Date.now() + 10000);
+  } else if (testMode === 'countdown' || (isBeforeAnniversary && !bypassLock)) {
+    startDec31CountdownLock(unlockAt);
+  } else {
+    bootScrapbookApp(false);
   }
 
   // Register lightweight offline Service Worker for Installable PWA mode
