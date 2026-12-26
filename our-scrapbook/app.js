@@ -1821,32 +1821,24 @@
 
     if (pageData.pageType === 'rewind-stats') {
       const s = pageData.stats;
-      const coupleNames = (typeof STORY_CONFIG !== 'undefined' && STORY_CONFIG.coupleNames) ? STORY_CONFIG.coupleNames : 'Our Story';
+      const coupleNames = (typeof STORY_CONFIG !== 'undefined' && STORY_CONFIG.coupleNames) ? STORY_CONFIG.coupleNames : 'Our Scrapbook';
       return `
         <div class="page-inner rewind-page-layout rewind-stats-page">
           <div class="rewind-editorial-frame">
             <div class="rewind-page-header">
               <span class="rewind-eyebrow">${escapeAttr(coupleNames)} • YEAR ONE</span>
-              <h2 class="rewind-page-title">Our Year in Numbers</h2>
+              <h2 class="rewind-page-title">Year in Review</h2>
               <span class="rewind-title-rule" aria-hidden="true"></span>
             </div>
 
             <div class="rewind-book-stats-grid">
-              <div class="rewind-book-stat">
+              <div class="rewind-book-stat" data-rewind-stat="scrapbooks">
                 <span class="rewind-stat-num">${s.totalDates}</span>
-                <span class="rewind-stat-label">Special Dates</span>
+                <span class="rewind-stat-label">Scrapbooks</span>
               </div>
-              <div class="rewind-book-stat">
+              <div class="rewind-book-stat" data-rewind-stat="photos">
                 <span class="rewind-stat-num">${s.totalPhotos}</span>
-                <span class="rewind-stat-label">Moments Kept</span>
-              </div>
-              <div class="rewind-book-stat">
-                <span class="rewind-stat-num">${s.totalPages}</span>
-                <span class="rewind-stat-label">Pages Filled</span>
-              </div>
-              <div class="rewind-book-stat">
-                <span class="rewind-stat-num">${s.daysTogether}</span>
-                <span class="rewind-stat-label">Days Together</span>
+                <span class="rewind-stat-label">Photos</span>
               </div>
             </div>
 
@@ -1854,7 +1846,7 @@
               <div class="rewind-places-wrap">
                 <span class="rewind-places-heading">Places We Made Ours</span>
                 <div class="rewind-places-strip">
-                  ${s.locations.map(loc => `<span class="rewind-place-chip">${escapeAttr(loc)}</span>`).join('')}
+                  ${s.locations.map(loc => `<span class="rewind-place-chip" data-location="${escapeAttr(loc)}">${escapeAttr(loc)}</span>`).join('')}
                 </div>
               </div>
             ` : ''}
@@ -1869,8 +1861,8 @@
         <div class="page-inner rewind-page-layout rewind-letter-page">
           <div class="rewind-letter-stationery">
             <div class="letter-wax-emblem" aria-hidden="true">♥</div>
-            <span class="rewind-eyebrow">${escapeAttr(fl.badge || 'HAPPY 1ST ANNIVERSARY • 1 JANUARY')}</span>
-            <h2 class="rewind-letter-heading">${escapeAttr(fl.heading || "Here's to Every Chapter Ahead")}</h2>
+            <span class="rewind-eyebrow">${escapeAttr(fl.badge || 'HAPPY 1ST ANNIVERSARY • 1 JANUARY 2027')}</span>
+            <h2 class="rewind-letter-heading">${escapeAttr(fl.heading || "Here's to Us Ahead")}</h2>
             <span class="rewind-title-rule" aria-hidden="true"></span>
             <div class="rewind-book-letter-body">${fl.body ? '<p>' + fl.body.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>') + '</p>' : ''}</div>
             <p class="rewind-book-letter-signoff">${fl.signOff || 'Forever yours ❤️'}</p>
@@ -2253,8 +2245,8 @@
     const paperStockCls = ` ${getPaperStockClass()}`;
 
     const easterEggHtml = (pageData.easterEgg && pageData.easterEgg.href)
-      ? `<a class="scrapbook-easter-egg" href="${escapeAttr(pageData.easterEgg.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(pageData.easterEgg.title || 'Secret note')}" title="${escapeAttr(pageData.easterEgg.title || '')}">
-          <span class="easter-egg-heart" aria-hidden="true">♡</span>
+      ? `<a class="scrapbook-easter-egg" href="${escapeAttr(pageData.easterEgg.href)}"${pageData.easterEgg.sameTab ? '' : ' target="_blank" rel="noopener noreferrer"'} aria-label="${escapeAttr(pageData.easterEgg.title || 'Secret note')}" title="${escapeAttr(pageData.easterEgg.title || '')}">
+          <span class="easter-egg-heart" aria-hidden="true">${escapeAttr(pageData.easterEgg.icon || '♡')}</span>
           ${pageData.easterEgg.text ? `<span class="easter-egg-mark">${escapeAttr(pageData.easterEgg.text)}</span>` : ''}
         </a>`
       : '';
@@ -2925,8 +2917,176 @@
     }, { passive: false });
   }
 
+  // --- YEAR IN REVIEW INTERACTIVE OVERLAYS (LIBRARY SHELF, PHOTO WALL, PLACE SHELF) ---
+  const rewindDrawerOverlay = document.getElementById('rewind-drawer-overlay');
+  const rewindDrawerPanel = document.getElementById('rewind-drawer-panel');
+  const rewindDrawerEyebrow = document.getElementById('rewind-drawer-eyebrow');
+  const rewindDrawerTitle = document.getElementById('rewind-drawer-title');
+  const rewindDrawerBody = document.getElementById('rewind-drawer-body');
+  const rewindDrawerClose = document.getElementById('rewind-drawer-close');
+  const rewindDrawerCalendar = document.getElementById('rewind-drawer-calendar');
+
+  function buildShelfBookHTML(memory) {
+    const c = memory.cover || {};
+    const coverPhotos = getCoverPhotos(c);
+    const isDual = coverPhotos.length >= 2;
+    const title = c.title || memory.title || 'Our Memory';
+    const dObj = new Date(memory.date + 'T00:00:00');
+    const shortDate = dObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const stampTxt = c.stamp || shortDate;
+    const photosHtml = coverPhotos.length
+      ? `<div class="static-book-bg ${isDual ? 'is-dual' : ''}">
+          ${coverPhotos.slice(0, 2).map(ph => `<img src="${escapeAttr(ph.src)}" class="${focusClass(ph)}" alt="" loading="lazy" decoding="async" />`).join('')}
+        </div>`
+      : '';
+    return `
+      <button type="button" class="static-shelf-book drawer-shelf-book" data-open-date="${escapeAttr(memory.date)}" title="${escapeAttr(title)} (${escapeAttr(shortDate)})" aria-label="Open scrapbook ${escapeAttr(title)}">
+        <div class="static-book-spiral" aria-hidden="true">
+          <span class="mini-coil"></span><span class="mini-coil"></span><span class="mini-coil"></span>
+          <span class="mini-coil"></span><span class="mini-coil"></span><span class="mini-coil"></span>
+        </div>
+        <div class="static-book-cover-clip">
+          ${photosHtml}
+          <div class="static-book-scrim" aria-hidden="true"></div>
+          <div class="static-book-header">
+            <span class="static-book-date">${escapeAttr(stampTxt)}</span>
+            <strong class="static-book-title">${escapeAttr(title)}</strong>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  function closeRewindDrawer() {
+    if (!rewindDrawerOverlay) return;
+    rewindDrawerOverlay.classList.remove('active', 'is-compact');
+    rewindDrawerOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function openRewindDrawer(eyebrow, title, bodyHTML, isCompact = false) {
+    if (!rewindDrawerOverlay || !rewindDrawerBody) return;
+    if (rewindDrawerEyebrow) rewindDrawerEyebrow.textContent = eyebrow;
+    if (rewindDrawerTitle) rewindDrawerTitle.textContent = title;
+    rewindDrawerBody.innerHTML = bodyHTML;
+    rewindDrawerBody.scrollTop = 0;
+    rewindDrawerOverlay.classList.toggle('is-compact', isCompact);
+    rewindDrawerOverlay.classList.add('active');
+    rewindDrawerOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function openLibraryShelfOverlay() {
+    const groupsHtml = monthsData.map(m => {
+      const books = (m.memories || []).map(buildShelfBookHTML).join('');
+      return `
+        <section class="library-tier">
+          <h3 class="library-tier-label">${escapeAttr(m.monthName)}</h3>
+          <div class="library-tier-books">${books}</div>
+          <div class="library-oak-ledge" aria-hidden="true"></div>
+        </section>
+      `;
+    }).join('');
+    openRewindDrawer(`${sortedMemories.length} SCRAPBOOKS • YEAR ONE`, 'Our Library', `<div class="library-shelves-wrap">${groupsHtml}</div>`, false);
+  }
+
+  function openPhotoWallOverlay() {
+    let totalCount = 0;
+    const sectionsHtml = sortedMemories.map(mem => {
+      const photos = collectMemoryPhotos(mem);
+      if (!photos.length) return '';
+      totalCount += photos.length;
+      const title = (mem.cover && mem.cover.title) || mem.title || 'Memory';
+      const stamp = (mem.cover && mem.cover.stamp) || mem.date;
+      const tiles = photos.map(ph => `
+        <div class="photo-wall-tile">
+          <img src="${escapeAttr(ph.src)}" class="${focusClass(ph)}" alt="" loading="lazy" decoding="async" />
+        </div>
+      `).join('');
+      return `
+        <section class="photo-wall-group">
+          <div class="photo-wall-group-head">
+            <span class="photo-wall-date">${escapeAttr(stamp)}</span>
+            <span class="photo-wall-title">${escapeAttr(title)}</span>
+          </div>
+          <div class="photo-wall-grid">${tiles}</div>
+        </section>
+      `;
+    }).join('');
+    openRewindDrawer(`${totalCount} MOMENTS • YEAR ONE`, 'Every Photograph', `<div class="photo-wall-wrap">${sectionsHtml}</div>`, false);
+  }
+
+  function handleRewindLocationClick(locationName) {
+    if (!locationName) return;
+    const matches = sortedMemories.filter(mem => {
+      const locList = (mem.cover && Array.isArray(mem.cover.locations))
+        ? mem.cover.locations
+        : ((mem.cover && mem.cover.location) || mem.location ? [(mem.cover && mem.cover.location) || mem.location] : []);
+      return locList.includes(locationName);
+    });
+    if (!matches.length) return;
+    playPaperFlipSound();
+    if (matches.length === 1) {
+      closeRewindDrawer();
+      navigateToDate(matches[0].date);
+      return;
+    }
+    const booksHtml = matches.map(buildShelfBookHTML).join('');
+    openRewindDrawer(
+      `${matches.length} SCRAPBOOKS HERE`,
+      locationName,
+      `<div class="place-shelf-wrap">
+        <div class="library-tier-books is-centered">${booksHtml}</div>
+        <div class="library-oak-ledge" aria-hidden="true"></div>
+      </div>`,
+      true
+    );
+  }
+
+  if (rewindDrawerClose) {
+    rewindDrawerClose.addEventListener('click', closeRewindDrawer);
+  }
+  if (rewindDrawerCalendar) {
+    rewindDrawerCalendar.addEventListener('click', () => {
+      closeRewindDrawer();
+      navigateToCalendar();
+    });
+  }
+  if (rewindDrawerOverlay) {
+    rewindDrawerOverlay.addEventListener('click', (e) => {
+      if (e.target === rewindDrawerOverlay) {
+        closeRewindDrawer();
+        return;
+      }
+      const bookBtn = e.target.closest('[data-open-date]');
+      if (bookBtn) {
+        const targetDate = bookBtn.getAttribute('data-open-date');
+        if (targetDate) {
+          playPaperFlipSound();
+          closeRewindDrawer();
+          navigateToDate(targetDate);
+        }
+      }
+    });
+  }
+
   // Delegated Clicks inside Scrapbook (Polaroid Stack Peel, Lightbox, Closing Buttons)
   scrapbookBook.addEventListener('click', (e) => {
+    // Year in Review interactive cards & places
+    const statCard = e.target.closest('[data-rewind-stat]');
+    if (statCard) {
+      e.stopPropagation();
+      const kind = statCard.getAttribute('data-rewind-stat');
+      playPaperFlipSound();
+      if (kind === 'scrapbooks') openLibraryShelfOverlay();
+      else if (kind === 'photos') openPhotoWallOverlay();
+      return;
+    }
+
+    const placeChip = e.target.closest('[data-location]');
+    if (placeChip) {
+      e.stopPropagation();
+      handleRewindLocationClick(placeChip.getAttribute('data-location'));
+      return;
+    }
     // Scrapbook Video Mute/Unmute Toggle
     const muteBtn = e.target.closest('.video-mute-btn');
     if (muteBtn) {
@@ -3467,6 +3627,7 @@
   }
 
   function navigateToCalendar() {
+    closeRewindDrawer();
     pauseAllScrapbookVideos();
     stopSlideshow();
     stopRewindPetals();
@@ -3521,7 +3682,8 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (lightbox.classList.contains('active')) closeLightbox();
+      if (rewindDrawerOverlay && rewindDrawerOverlay.classList.contains('active')) closeRewindDrawer();
+      else if (lightbox.classList.contains('active')) closeLightbox();
       else if (introOverlay && introOverlay.classList.contains('active')) closeIntroEnvelopeOverlay();
       else if (dateView.style.display === 'flex') navigateToCalendar();
     } else if (lightbox.classList.contains('active')) {

@@ -34,7 +34,7 @@
   /* Typography */
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-hand: 'Caveat', cursive;
-  --font-marker: 'Permanent Marker', cursive, sans-serif;
+  --font-marker: 'Playfair Display', Georgia, serif;
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -996,28 +996,31 @@ body {
 
 .rubber-stamp {
   display: inline-block;
-  border: 2px dashed #b84a39;
+  border: 1.5px dashed #b84a39;
   color: #b84a39;
-  font-family: var(--font-marker);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  padding: 3px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 9px;
   border-radius: 4px;
-  transform: rotate(-5deg);
-  opacity: 0.9;
+  transform: rotate(-1.5deg);
+  opacity: 0.94;
 }
 
 .vibe-sticker {
   display: inline-block;
   background: var(--theme-accent, var(--accent-gold));
   color: #FFFFFF;
-  font-family: var(--font-hand);
-  font-size: 1rem;
-  font-weight: 700;
-  padding: 2px 9px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 11px;
   border-radius: 999px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-  transform: rotate(3deg);
+  transform: none;
 }
 
 /* Cute Floating Scrapbook Stickers */
@@ -1057,10 +1060,12 @@ body {
   z-index: 5;
 }
 .cover-title {
-  font-family: var(--font-marker);
-  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.9vw, 2.15rem);
   color: #261f1b;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.01em;
   z-index: 5;
 }
@@ -6082,12 +6087,12 @@ body.night-mode .pinned-polaroid-deck {
 }
 
 body.night-mode .studio-home-scene {
-  --oak-light: #7A5C3D;
-  --oak-mid: #634930;
-  --oak-dark: #4B3622;
-  --oak-edge: rgba(0, 0, 0, 0.52);
-  --cork-base: #362B22;
-  --cork-deep: #2B221B;
+  --oak-light: #9E7952;
+  --oak-mid: #805F3D;
+  --oak-dark: #61452A;
+  --oak-edge: rgba(0, 0, 0, 0.45);
+  --cork-base: #6B523B;
+  --cork-deep: #543E2B;
   background: linear-gradient(180deg, #1B1816 0%, #131110 100%);
   color: #F2EBE1;
 }
@@ -6269,13 +6274,13 @@ body.night-mode .studio-icon-btn:hover {
 }
 body.night-mode .pinned-polaroids-row {
   background-image:
-    radial-gradient(rgba(0, 0, 0, 0.24) 1px, transparent 1px),
-    radial-gradient(rgba(255, 224, 185, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(36, 22, 10, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(255, 226, 186, 0.11) 1px, transparent 1px),
     linear-gradient(165deg, var(--cork-base) 0%, var(--cork-deep) 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 228, 186, 0.08),
-    inset 0 5px 14px rgba(0, 0, 0, 0.48),
-    0 16px 32px rgba(0, 0, 0, 0.5);
+    inset 0 0 0 1px rgba(255, 228, 186, 0.14),
+    inset 0 4px 12px rgba(24, 14, 6, 0.34),
+    0 16px 32px rgba(0, 0, 0, 0.45);
 }
 
 .studio-polaroid {
@@ -7374,11 +7379,12 @@ body.night-mode .skip-intro-btn:hover {
   outline: 1px solid rgba(182, 152, 118, 0.22);
   outline-offset: -6px;
   border-radius: 4px;
-  padding: 18px 16px 16px 16px;
+  padding: 20px 18px 18px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: clamp(12px, 2.2dvh, 20px);
   text-align: center;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(60, 42, 24, 0.05);
@@ -7399,12 +7405,13 @@ body.night-mode .skip-intro-btn:hover {
   align-items: center;
   gap: 5px;
   margin-top: 2px;
+  flex-shrink: 0;
 }
 .rewind-page-title,
 .rewind-letter-heading {
   font-family: var(--font-serif, 'Playfair Display', serif);
   font-style: italic;
-  font-size: clamp(1.18rem, 2.2vw, 1.52rem);
+  font-size: clamp(1.22rem, 2.3vw, 1.58rem);
   font-weight: 600;
   color: #26201D;
   line-height: 1.18;
@@ -7421,57 +7428,78 @@ body.night-mode .skip-intro-btn:hover {
 .rewind-book-stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  flex: 1;
-  min-height: 0;
-  align-content: center;
-  padding: 6px 2px;
+  flex: 0 0 auto;
+  padding: 4px 2px;
 }
 .rewind-book-stat {
   background: #FAF6EE;
-  border: 1px solid rgba(186, 158, 126, 0.3);
-  border-radius: 6px;
-  padding: 12px 6px;
-  box-shadow: none;
+  border: 1px solid rgba(186, 158, 126, 0.34);
+  border-radius: 8px;
+  padding: clamp(14px, 2.4dvh, 22px) 10px;
+  box-shadow: 0 2px 6px rgba(60, 42, 24, 0.04);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.rewind-book-stat:hover {
+  transform: translateY(-2px);
+  background: #FFFDF8;
+  border-color: rgba(184, 82, 66, 0.55);
+  box-shadow: 0 6px 14px rgba(60, 42, 24, 0.09);
+}
+.rewind-book-stat:active {
+  transform: scale(0.98);
 }
 .rewind-book-stat .rewind-stat-num {
   font-family: var(--font-serif, 'Playfair Display', serif);
-  font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+  font-size: clamp(1.7rem, 3.1vw, 2.25rem);
   font-weight: 600;
   color: #B85242;
   line-height: 1;
 }
 .rewind-book-stat .rewind-stat-label {
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #6E6157;
-  margin-top: 5px;
+  margin-top: 7px;
 }
 
 .rewind-places-wrap {
   width: 100%;
-  margin-bottom: 2px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FAF6EE;
+  border: 1px solid rgba(186, 158, 126, 0.28);
+  border-radius: 8px;
+  padding: clamp(12px, 2dvh, 18px) 12px;
 }
 .rewind-places-heading {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.56rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #8C7A6B;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
 }
 .rewind-places-strip {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
-  max-height: 76px;
+  align-content: center;
+  gap: 6px;
+  width: 100%;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -7480,13 +7508,25 @@ body.night-mode .skip-intro-btn:hover {
 }
 .rewind-place-chip {
   font-family: var(--font-sans);
-  font-size: 0.6rem;
+  font-size: clamp(0.64rem, 1.05vw, 0.74rem);
   font-weight: 500;
   color: #4D4138;
-  background: #F4EDE1;
-  border: 1px solid rgba(182, 152, 118, 0.32);
-  padding: 2px 8px;
+  background: #FFFDF8;
+  border: 1px solid rgba(182, 152, 118, 0.38);
+  padding: 4px 11px;
   border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.rewind-place-chip:hover {
+  background: #F4E6D6;
+  border-color: rgba(184, 82, 66, 0.55);
+  color: #B45242;
+  transform: translateY(-1px);
+}
+.rewind-place-chip:active {
+  transform: scale(0.96);
 }
 
 /* Love Letter Stationery Page */
@@ -8111,7 +8151,7 @@ body.night-mode .sb-neighbor-btn:hover {
   padding: 5px 8px;
   text-decoration: none;
   color: #9E5650;
-  opacity: 0.34;
+  opacity: 0.28;
   font-family: var(--font-hand, 'Caveat', cursive);
   font-size: 0.72rem;
   font-weight: 600;
@@ -8506,6 +8546,286 @@ body.night-mode .scrapbook-easter-egg:active {
   margin: 3px -5px 1px -5px;
   padding: 2px 5px;
   border-radius: 3px;
+}
+
+/* ==========================================================================
+   YEAR IN REVIEW OVERLAYS (LIBRARY SHELF, NON-CLICKABLE PHOTO WALL, PLACE SHELF)
+   ========================================================================== */
+.rewind-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(26, 21, 18, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.rewind-drawer-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rewind-drawer-panel {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #F8F5F0 0%, #EFEAE1 100%);
+  color: #26201D;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rewind-drawer-overlay.active .rewind-drawer-panel {
+  transform: translateY(0);
+}
+body.night-mode .rewind-drawer-panel {
+  background: linear-gradient(180deg, #1B1816 0%, #131110 100%);
+  color: #F4EDE4;
+}
+
+/* Compact Centered Sheet for Multi-Visit Place Shelf */
+.rewind-drawer-overlay.is-compact {
+  padding: 18px;
+}
+.rewind-drawer-overlay.is-compact .rewind-drawer-panel {
+  width: min(94vw, 560px);
+  height: auto;
+  max-height: 82dvh;
+  border-radius: 14px;
+  border: 1px solid rgba(186, 152, 114, 0.35);
+  box-shadow: 0 24px 60px rgba(24, 16, 10, 0.36);
+}
+body.night-mode .rewind-drawer-overlay.is-compact .rewind-drawer-panel {
+  border-color: rgba(226, 190, 137, 0.22);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.rewind-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(145, 118, 92, 0.16);
+}
+body.night-mode .rewind-drawer-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.rewind-drawer-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.rewind-drawer-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B45848;
+}
+body.night-mode .rewind-drawer-eyebrow {
+  color: #E2BE89;
+}
+.rewind-drawer-title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-style: italic;
+  font-size: clamp(1.18rem, 3.2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 2px 0 0 0;
+  color: #26201D;
+}
+body.night-mode .rewind-drawer-title {
+  color: #F4EDE4;
+}
+
+.rewind-drawer-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 92, 76, 0.18);
+  background: rgba(255, 255, 255, 0.86);
+  color: #3D322C;
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(42, 30, 18, 0.08);
+  transition: transform 0.18s ease, background 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.rewind-drawer-icon-btn:hover {
+  transform: translateY(-1px);
+  background: #FFFFFF;
+}
+body.night-mode .rewind-drawer-icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F2EBE1;
+}
+body.night-mode .rewind-drawer-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rewind-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 16px 36px 16px;
+}
+
+/* 1. Multi-Tier Wooden Library Bookshelf & Place Shelf */
+.library-shelves-wrap,
+.place-shelf-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.place-shelf-wrap {
+  padding: 10px 4px 4px 4px;
+  gap: 0;
+}
+
+.library-tier {
+  display: flex;
+  flex-direction: column;
+}
+.library-tier-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8C7560;
+  margin: 0 0 12px 6px;
+}
+body.night-mode .library-tier-label {
+  color: #D8BA8E;
+}
+
+.library-tier-books {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(12px, 2vw, 20px);
+  padding: 4px 10px 6px 10px;
+}
+.library-tier-books.is-centered {
+  justify-content: center;
+}
+
+.drawer-shelf-book {
+  height: clamp(148px, 24vw, 188px) !important;
+  width: auto !important;
+  aspect-ratio: 3 / 4;
+}
+
+.library-oak-ledge {
+  width: 100%;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #E4C392 0%, #D3AC76 52%, #BA8F56 100%);
+  box-shadow: 0 7px 16px rgba(45, 30, 15, 0.16);
+}
+body.night-mode .library-oak-ledge {
+  background: linear-gradient(180deg, #9E7952 0%, #805F3D 52%, #61452A 100%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48);
+}
+
+/* 2. Pure Non-Clickable Vertical Photo Wall (Option B — Zero Misclick Distractions!) */
+.photo-wall-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.photo-wall-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(145, 118, 92, 0.18);
+}
+body.night-mode .photo-wall-group-head {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.photo-wall-date {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B45848;
+}
+body.night-mode .photo-wall-date {
+  color: #E2BE89;
+}
+.photo-wall-title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #26201D;
+}
+body.night-mode .photo-wall-title {
+  color: #F4EDE4;
+}
+
+.photo-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 769px) {
+  .photo-wall-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.photo-wall-tile {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #EAE4DC;
+  box-shadow: 0 2px 8px rgba(42, 30, 18, 0.1);
+}
+body.night-mode .photo-wall-tile {
+  background: #2A2521;
+}
+.photo-wall-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Miniature Filmstrip Thermal Receipt Preview */

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'our-scrapbook-v1';
+const CACHE_NAME = 'our-scrapbook-v2';
 const CORE_ASSETS = [
   './',
   './index.html',

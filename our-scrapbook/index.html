@@ -18,7 +18,7 @@
   <!-- Google Fonts: Editorial Serif + Warm Handwriting + Modern Sans + Thermal Receipt Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inconsolata:wdth,wght@50..100,400..800&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inconsolata:wdth,wght@50..100,400..800&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -50,8 +50,6 @@
           <span class="wax-seal-date" id="intro-seal-date">1 JAN</span>
         </button>
       </div>
-      <p class="envelope-prompt" id="envelope-prompt">Tap the wax seal to open your anniversary letter ✨</p>
-      <button id="btn-skip-intro" class="skip-intro-btn">Skip to Desk Calendar →</button>
     </div>
   </div>
 
@@ -271,6 +269,30 @@
     <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- YEAR IN REVIEW OVERLAY (Library / Photo Wall / Place Shelf) -->
+  <!-- ============================================== -->
+  <div id="rewind-drawer-overlay" class="rewind-drawer-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="rewind-drawer-panel" id="rewind-drawer-panel">
+      <header class="rewind-drawer-header">
+        <button type="button" id="rewind-drawer-calendar" class="rewind-drawer-icon-btn" title="Back to Calendar" aria-label="Back to Calendar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+            <line x1="16" x2="16" y1="2" y2="6"/>
+            <line x1="8" x2="8" y1="2" y2="6"/>
+            <line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+        </button>
+        <div class="rewind-drawer-titles">
+          <span class="rewind-drawer-eyebrow" id="rewind-drawer-eyebrow">OUR SCRAPBOOK</span>
+          <h2 class="rewind-drawer-title" id="rewind-drawer-title">Library</h2>
+        </div>
+        <button type="button" id="rewind-drawer-close" class="rewind-drawer-icon-btn" title="Close" aria-label="Close">✕</button>
+      </header>
+      <div class="rewind-drawer-body" id="rewind-drawer-body"></div>
+    </div>
   </div>
 
   <!-- Optional Custom MP3 Audio Element -->

@@ -64,9 +64,9 @@ const STORY_CONFIG = {
 
   // Grand Finale Year Rewind Love Letter
   finaleLetter: {
-    badge: "HAPPY 1ST ANNIVERSARY • 1 JANUARY",
-    heading: "Here's to Every Chapter Ahead",
-    body: "Looking back at all these dates and moments from our very first year together reminds me just how lucky I am to walk through life with you.\n\nWhether we're sharing warm coffees at Cafe Tea & Me or wandering under fairy lights at Saras Mela — home is wherever you are.\n\nThank you for being my quiet peace, my biggest smile, and my favorite story to write.",
+    badge: "HAPPY 1ST ANNIVERSARY • 1 JANUARY 2027",
+    heading: "Here's to Us Ahead",
+    body: "Looking back at all these dates and moments from our very first year together reminds me just how lucky I am to walk through life with you.\n\nWhether we're sharing warm coffees at Cafe Tea & Me or wandering under fairy lights at Banijjo Mela — home is wherever you are.\n\nThank you for being my quiet peace, my biggest smile, and my favorite story to write.",
     signOff: "Forever yours, Mukut ❤️"
   }
 };
@@ -128,9 +128,9 @@ const MEMORIES = [
       title: "Chocolate Day",
       subtitle: "",
       stamp: "08 FEB 2026",
-      vibe: "🎡 Saras Mela",
+      vibe: "🎡 Banijjo Mela",
       tag: "Chocolate Day",
-      location: "Saras Mela",
+      location: "Banijjo Mela",
       heroPhoto: {
         src: "images/2026-02-08/PXL_20260208_120538766.jpg"
       }
@@ -140,7 +140,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "2x2-grid",
-        pageHeader: "Saras Mela • 08 Feb 2026",
+        pageHeader: "Banijjo Mela • 08 Feb 2026",
         items: [
           { type: "photo", src: "images/2026-02-08/PXL_20260208_114652768.PORTRAIT.jpg" },
           { type: "photo", src: "images/2026-02-08/PXL_20260208_114943058.PORTRAIT.jpg" },
@@ -151,14 +151,14 @@ const MEMORIES = [
       },
       {
         layout: "single-photo",
-        pageHeader: "Saras Mela • 08 Feb 2026",
+        pageHeader: "Banijjo Mela • 08 Feb 2026",
         photo: {
           src: "images/2026-02-08/PXL_20260208_114423836.jpg"
         }
       },
       {
         layout: "polaroid-stack",
-        pageHeader: "Saras Mela • 08 Feb 2026",
+        pageHeader: "Banijjo Mela • 08 Feb 2026",
         photos: [
           { src: "images/2026-02-08/PXL_20260208_120158982.jpg" },
           { src: "images/2026-02-08/PXL_20260208_121659937.NIGHT.jpg" }
@@ -167,7 +167,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-diagonal",
-        pageHeader: "Saras Mela • 08 Feb 2026",
+        pageHeader: "Banijjo Mela • 08 Feb 2026",
         photos: [
           { src: "images/2026-02-08/PXL_20260208_120648041.jpg" },
           { src: "images/2026-02-08/PXL_20260208_120839345.PORTRAIT.webp" }
@@ -175,14 +175,14 @@ const MEMORIES = [
       },
       {
         layout: "single-photo",
-        pageHeader: "Saras Mela • 08 Feb 2026",
+        pageHeader: "Banijjo Mela • 08 Feb 2026",
         photo: {
           src: "images/2026-02-08/PXL_20260208_144300596.jpg"
         }
       },
       {
         layout: "2-photo-side",
-        pageHeader: "Saras Mela • 08 Feb 2026",
+        pageHeader: "Banijjo Mela • 08 Feb 2026",
         photos: [
           { src: "images/2026-02-08/PXL_20260208_152605370.PORTRAIT.webp" },
           { src: "images/2026-02-08/PXL_20260208_153304993.PORTRAIT.jpg" }
@@ -1136,7 +1136,14 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-10-15/PXL_20261015_150443720.jpg" },
           { type: "photo", src: "images/2026-10-15/PXL_20261015_150520861.jpg" },
           { type: "photo", src: "images/2026-10-15/PXL_20261015_150530805.jpg" }
-        ]
+        ],
+        easterEgg: {
+          href: "./bills.html",
+          icon: "₹",
+          text: "",
+          title: "Saved bills",
+          sameTab: true
+        }
       }
     ]
   },
@@ -1478,6 +1485,13 @@ const MEMORIES = [
         pageHeader: "Navami • 20 Oct 2026",
         photo: {
           src: "images/2026-10-20/PXL_20261020_154905425.jpg"
+        },
+        easterEgg: {
+          href: "./bills.html",
+          icon: "₹",
+          text: "",
+          title: "Saved bills",
+          sameTab: true
         }
       },
       {
@@ -1538,7 +1552,14 @@ const MEMORIES = [
       {
         layout: "thermal-bill",
         pageHeader: "Sippin' Stories • 23 Oct 2026",
-        billId: "sippin-stories"
+        billId: "sippin-stories",
+        easterEgg: {
+          href: "./bills.html",
+          icon: "₹",
+          text: "",
+          title: "Saved bills",
+          sameTab: true
+        }
       }
     ]
   },
