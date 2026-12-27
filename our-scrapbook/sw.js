@@ -1,4 +1,4 @@
-const CACHE_NAME = 'our-scrapbook-v3';
+const CACHE_NAME = 'our-scrapbook-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,15 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(
+        CORE_ASSETS.map((url) =>
+          fetch(url, { cache: 'no-cache' })
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -49,9 +57,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First for HTML/CSS/JS/data so new dates & updates appear automatically!
+  // Network-First (with ETag revalidation) for HTML/CSS/JS/data so pushes appear immediately!
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.ok) {
           const clone = res.clone();

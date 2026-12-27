@@ -1206,6 +1206,21 @@ body.night-mode {
   border-radius: 6px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
 }
+.scrapbook-sticky-note.single-layered-note {
+  position: absolute;
+  bottom: 10px;
+  left: 22px;
+  right: 34px;
+  z-index: 6;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 6px;
+  text-shadow: 0 1px 8px rgba(255, 252, 246, 0.92), 0 0 2px rgba(255, 252, 246, 0.8);
+}
 
 /* --- INSIDE LAYOUT 2: 2-PHOTO VERTICAL (FIXED FULL COVERAGE GRID!) --- */
 .two-photo-vertical-wrap {
@@ -1988,12 +2003,20 @@ body.night-mode .book-page {
 }
 .letter-body {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  line-height: 1.48;
-  color: #51463E;
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: #4A4039;
   text-align: left;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  overflow: hidden;
   margin: 4px 0 8px 0;
+}
+.letter-body p {
+  margin: 0;
 }
 .letter-enter-btn {
   background: linear-gradient(135deg, var(--accent-rose), #D47A58);
@@ -3154,6 +3177,35 @@ body.night-mode .book-page {
   width: 72%;
   height: 100%;
 }
+.three-photo-bottom-row.has-corner-note {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.three-photo-bottom-row.has-corner-note .polaroid-print {
+  width: 100%;
+  height: 100%;
+}
+.three-photo-corner-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  text-align: center;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: clamp(1rem, 2.05vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: #4A382E;
+  transform: rotate(-1.6deg);
+}
+.three-photo-corner-note p {
+  margin: 0;
+}
+body.night-mode .three-photo-corner-note {
+  color: #3E2F26;
+}
 
 /* Multi-photo top row inside Ticket Stub */
 .ticket-photos-row {
@@ -3962,6 +4014,42 @@ body.night-mode .book-page {
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30), 0 3px 8px rgba(0, 0, 0, 0.16);
 }
 
+/* Handwritten caption tucked cleanly into the open anti-diagonal pocket on 2-photo-diagonal */
+.diag-corner-note {
+  position: absolute;
+  width: 40%;
+  min-height: 24%;
+  max-height: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  z-index: 6;
+  pointer-events: none;
+  text-align: center;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: clamp(1rem, 2.15vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.28;
+  color: #4A382E;
+}
+.diag-corner-note p {
+  margin: 0;
+}
+.diag-corner-note.diag-note-bl {
+  bottom: 5%;
+  left: 1.5%;
+  transform: rotate(-3.2deg);
+}
+.diag-corner-note.diag-note-tr {
+  top: 5%;
+  right: 1.5%;
+  transform: rotate(3.2deg);
+}
+body.night-mode .diag-corner-note {
+  color: #3E2F26;
+}
+
 /* Playful Paper-Cut Sticker Doodles (pasted OVER the photos & tappable!) */
 .papercut-doodle {
   position: absolute;
@@ -4159,6 +4247,9 @@ body.night-mode .book-page {
   padding: 18px 20px 22px 20px;
   overflow: hidden;
   z-index: 2;
+}
+.single-layered-stage.has-layered-note {
+  padding-bottom: 38px;
 }
 .single-layered-bg {
   position: absolute;

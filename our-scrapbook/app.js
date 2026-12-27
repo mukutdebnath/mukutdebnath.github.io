@@ -531,9 +531,21 @@
     const titleEl = document.getElementById('intro-letter-title');
     const bodyEl = document.getElementById('intro-letter-body');
     const sealEl = document.getElementById('intro-seal-date');
-    if (toEl && intro.to) toEl.textContent = intro.to;
+    if (toEl) {
+      if (intro.to) {
+        toEl.textContent = intro.to;
+        toEl.style.display = '';
+      } else {
+        toEl.style.display = 'none';
+      }
+    }
     if (titleEl && intro.title) titleEl.textContent = intro.title;
-    if (bodyEl && intro.message) bodyEl.innerHTML = intro.message.replace(/\n/g, '<br>');
+    if (bodyEl && intro.message) {
+      bodyEl.innerHTML = intro.message
+        .split(/\n\n+/)
+        .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+        .join('');
+    }
     if (sealEl && intro.sealText) sealEl.textContent = intro.sealText;
     if (btnEnterStory && intro.buttonText) btnEnterStory.textContent = intro.buttonText;
   }
@@ -808,57 +820,62 @@
     `;
 
     if (pinnedPolaroidsRow) {
-      // Pick 8 distinct initial photos for 2 rows x 4 columns
-      const poolIndices = PINNED_POLAROID_PHOTOS.map((_, i) => i);
-      for (let i = poolIndices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [poolIndices[i], poolIndices[j]] = [poolIndices[j], poolIndices[i]];
-      }
-      const activeIndices = poolIndices.slice(0, 8);
       const tilts = ['-2.6deg', '1.8deg', '-1.4deg', '2.3deg', '1.9deg', '-2.2deg', '1.5deg', '-2.4deg'];
 
-      pinnedPolaroidsRow.innerHTML = '';
-      activeIndices.forEach((photoIdx, slotIdx) => {
-        const item = PINNED_POLAROID_PHOTOS[photoIdx];
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = `studio-polaroid slot-${slotIdx}`;
-        card.style.setProperty('--p-tilt', tilts[slotIdx]);
-        card.setAttribute('title', 'Tap to swap photo');
-        card.innerHTML = `
-          ${PUSHPIN_SVG}
-          <div class="studio-polaroid-img-wrap">
-            <img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.caption)}" />
-          </div>
-          <span class="studio-polaroid-title">${escapeAttr(item.caption)}</span>
-        `;
+      refreshPinboardWall = () => {
+        // Pick 8 distinct photos for 2 rows x 4 columns on every home visit / PWA resume
+        const poolIndices = PINNED_POLAROID_PHOTOS.map((_, i) => i);
+        for (let i = poolIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [poolIndices[i], poolIndices[j]] = [poolIndices[j], poolIndices[i]];
+        }
+        const activeIndices = poolIndices.slice(0, 8);
 
-        card.addEventListener('click', () => {
-          card.blur();
-          playPaperFlipSound();
-          card.classList.add('is-swapping');
-          setTimeout(() => {
-            const candidates = PINNED_POLAROID_PHOTOS
-              .map((_, i) => i)
-              .filter(i => !activeIndices.includes(i));
-            const nextIdx = candidates.length
-              ? candidates[Math.floor(Math.random() * candidates.length)]
-              : (activeIndices[slotIdx] + 1) % PINNED_POLAROID_PHOTOS.length;
-            activeIndices[slotIdx] = nextIdx;
-            const nextItem = PINNED_POLAROID_PHOTOS[nextIdx];
-            const imgEl = card.querySelector('img');
-            const titleEl = card.querySelector('.studio-polaroid-title');
-            if (imgEl) {
-              imgEl.src = nextItem.src;
-              imgEl.alt = nextItem.caption;
-            }
-            if (titleEl) titleEl.textContent = nextItem.caption;
-            card.classList.remove('is-swapping');
-          }, 140);
+        pinnedPolaroidsRow.innerHTML = '';
+        activeIndices.forEach((photoIdx, slotIdx) => {
+          const item = PINNED_POLAROID_PHOTOS[photoIdx];
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `studio-polaroid slot-${slotIdx}`;
+          card.style.setProperty('--p-tilt', tilts[slotIdx]);
+          card.setAttribute('title', 'Tap to swap photo');
+          card.innerHTML = `
+            ${PUSHPIN_SVG}
+            <div class="studio-polaroid-img-wrap">
+              <img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.caption)}" />
+            </div>
+            <span class="studio-polaroid-title">${escapeAttr(item.caption)}</span>
+          `;
+
+          card.addEventListener('click', () => {
+            card.blur();
+            playPaperFlipSound();
+            card.classList.add('is-swapping');
+            setTimeout(() => {
+              const candidates = PINNED_POLAROID_PHOTOS
+                .map((_, i) => i)
+                .filter(i => !activeIndices.includes(i));
+              const nextIdx = candidates.length
+                ? candidates[Math.floor(Math.random() * candidates.length)]
+                : (activeIndices[slotIdx] + 1) % PINNED_POLAROID_PHOTOS.length;
+              activeIndices[slotIdx] = nextIdx;
+              const nextItem = PINNED_POLAROID_PHOTOS[nextIdx];
+              const imgEl = card.querySelector('img');
+              const titleEl = card.querySelector('.studio-polaroid-title');
+              if (imgEl) {
+                imgEl.src = nextItem.src;
+                imgEl.alt = nextItem.caption;
+              }
+              if (titleEl) titleEl.textContent = nextItem.caption;
+              card.classList.remove('is-swapping');
+            }, 140);
+          });
+
+          pinnedPolaroidsRow.appendChild(card);
         });
+      };
 
-        pinnedPolaroidsRow.appendChild(card);
-      });
+      refreshPinboardWall();
     }
   }
 
@@ -903,10 +920,10 @@
         layout: 'hero-left-4',
         hero: { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', focus: 'center' },
         subs: [
-          'images/2026-02-07/PXL_20260207_140723772.jpg',
-          'images/2026-02-08/PXL_20260208_114652768.PORTRAIT.jpg',
-          'images/2026-02-08/PXL_20260208_153304993.PORTRAIT.jpg',
-          'images/2026-02-11/PXL_20260211_101125843.jpg'
+          'images/2026-02-07/PXL_20260207_142637746.jpg',
+          'images/2026-02-08/PXL_20260208_114423836.jpg',
+          'images/2026-02-11/PXL_20260211_101125843.jpg',
+          'images/2026-02-13/PXL_20260213_110402946.jpg'
         ]
       },
       {
@@ -914,24 +931,24 @@
         hero: { src: 'images/2026-02-08/PXL_20260208_120538766.jpg', focus: 'center' },
         subs: [
           'images/2026-02-07/PXL_20260207_142637746.jpg',
-          'images/2026-02-13/PXL_20260213_105546092.jpg',
-          'images/2026-02-08/PXL_20260208_114943058.PORTRAIT.jpg',
-          'images/2026-02-07/PXL_20260207_141057455.jpg'
+          'images/2026-02-11/PXL_20260211_101125843.jpg',
+          { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', focus: 'center' },
+          'images/2026-02-13/PXL_20260213_110402946.jpg'
         ]
       },
       {
         layout: 'hero-right-4',
         hero: 'images/2026-02-07/PXL_20260207_142637746.jpg',
         subs: [
-          'images/2026-02-08/PXL_20260208_120538766.jpg',
-          'images/2026-02-08/PXL_20260208_115336799.PORTRAIT.jpg',
-          { src: 'images/2026-02-13/PXL_20260213_110125620.jpg', focus: 'center' },
-          'images/2026-02-08/PXL_20260208_115443674.PORTRAIT.jpg'
+          'images/2026-02-08/PXL_20260208_114423836.jpg',
+          { src: 'images/2026-02-08/PXL_20260208_120538766.jpg', focus: 'center' },
+          'images/2026-02-11/PXL_20260211_101125843.jpg',
+          'images/2026-02-13/PXL_20260213_110402946.jpg'
         ]
       },
       {
         layout: 'hero-left-2',
-        hero: 'images/2026-02-07/PXL_20260207_142637746.jpg',
+        hero: 'images/2026-02-13/PXL_20260213_110402946.jpg',
         subs: [
           { src: 'images/2026-02-11/PXL_20260211_101008627.jpg', focus: 'center' },
           { src: 'images/2026-02-13/PXL_20260213_105609347.jpg', focus: 'center' }
@@ -939,9 +956,9 @@
       },
       {
         layout: 'hero-right-2',
-        hero: 'images/2026-02-11/PXL_20260211_101125843.jpg',
+        hero: 'images/2026-02-08/PXL_20260208_114423836.jpg',
         subs: [
-          { src: 'images/2026-02-13/1770988268402.jpg', focus: 'center' },
+          { src: 'images/2026-02-11/PXL_20260211_100946010.jpg', focus: 'center' },
           { src: 'images/2026-02-13/PXL_20260213_105609347.jpg', focus: 'center' }
         ]
       }
@@ -973,7 +990,7 @@
         hero: 'images/2026-06-06/PXL_20260606_143425464.jpg',
         subs: [
           'images/2026-05-28/PXL_20260528_110102997.jpg',
-          'images/2026-06-05/PXL_20260605_140355947.jpg',
+          'images/2026-05-31/PXL_20260531_125805996.jpg',
           'images/2026-06-02/PXL_20260602_102441256.jpg',
           'images/2026-06-01/PXL_20260601_142513516.jpg'
         ]
@@ -1023,7 +1040,7 @@
         subs: [
           'images/2026-10-14/PXL_20261014_124628342.jpg',
           'images/2026-10-15/PXL_20261015_141507944.jpg',
-          'images/2026-10-17/PXL_20261017_142653898.jpg',
+          'images/2026-10-17/PXL_20261017_153204372.jpg',
           'images/2026-10-20/PXL_20261020_125324176.jpg'
         ]
       },
@@ -1046,8 +1063,8 @@
     ]
   };
 
-  // Cached once per page load — pure 1-way randomization among the visually verified fixed layouts!
-  const sessionMonthCollages = {};
+  // Fresh on every month flip & home return — pure 1-way randomization with anti-repeat!
+  const lastMonthCollageIdx = {};
 
   function normalizeCollageItem(item) {
     if (!item) return null;
@@ -1057,18 +1074,21 @@
 
   function getOrBuildMonthCollage(mItem) {
     const key = mItem.id || mItem.ym || 'month';
-    if (sessionMonthCollages[key]) return sessionMonthCollages[key];
 
     const curated = CURATED_MONTH_COLLAGES[key];
     if (Array.isArray(curated) && curated.length) {
-      const pick = curated[Math.floor(Math.random() * curated.length)];
-      const result = {
+      const prevIdx = lastMonthCollageIdx[key];
+      const candidates = curated.length > 1
+        ? curated.map((_, idx) => idx).filter(idx => idx !== prevIdx)
+        : [0];
+      const nextIdx = candidates[Math.floor(Math.random() * candidates.length)];
+      lastMonthCollageIdx[key] = nextIdx;
+      const pick = curated[nextIdx];
+      return {
         layout: pick.layout,
         hero: normalizeCollageItem(pick.hero),
         subs: (pick.subs || []).map(normalizeCollageItem).filter(Boolean)
       };
-      sessionMonthCollages[key] = result;
-      return result;
     }
 
     // Fallback for any future unconfigured month sheet
@@ -1082,9 +1102,7 @@
         }
       });
     });
-    const result = { layout: 'hero-left-2', hero: all[0] || null, subs: all.slice(1, 3) };
-    sessionMonthCollages[key] = result;
-    return result;
+    return { layout: 'hero-left-2', hero: all[0] || null, subs: all.slice(1, 3) };
   }
 
   function renderEditorialCollageHTML(mItem) {
@@ -1443,6 +1461,11 @@
     return '';
   }
 
+  function formatNoteHtml(text) {
+    if (!text) return '';
+    return String(text).replace(/\n/g, '<br>');
+  }
+
   function renderSongBadge(song) {
     if (!song || !song.title) return '';
     const inner = `<span class="song-icon">🎵</span><span>${escapeAttr(song.title)}${song.artist ? ' — ' + escapeAttr(song.artist) : ''}</span>`;
@@ -1460,6 +1483,10 @@
   ];
 
   let currentBookPaperStock = 'paper-stock-dotgrid';
+  let currentBookDoodleOffset = 0;
+  let lastBookPaletteIdx = -1;
+  let lastBookPaperStock = '';
+  let refreshPinboardWall = null;
 
   function getPaperStockClass() {
     return currentBookPaperStock;
@@ -1610,14 +1637,28 @@
       { tr: 'daisy', trSub: 'heart', bl: 'butterfly', blSub: 'sparkle' }
     ];
 
-    const pick = sets[Math.abs(seed) % sets.length];
+    const pick = sets[Math.abs(seed + currentBookDoodleOffset) % sets.length];
 
-    if (mode === 'single') {
-      // Single dainty paper-cut doodle on pasted single-photo pages (alternates corner)
-      const isTopRight = Math.abs(seed) % 2 === 0;
+    if (mode === 'single' || mode === 'single-tr') {
+      // Single dainty paper-cut doodle on pasted single-photo/video pages
+      // Keep top-right whenever a bottom caption or Easter egg is present so stickers never overlap text!
+      const isTopRight = mode === 'single-tr' || (Math.abs(seed) % 2 === 0);
       const stickerKey = isTopRight ? pick.tr : pick.bl;
       const cornerCls = isTopRight ? 'doodle-single-tr' : 'doodle-single-bl';
       return `<div class="papercut-doodle ${cornerCls}" title="Tap me! ✨">${STICKERS[stickerKey]}</div>`;
+    }
+
+    if (mode === 'diagonal-tr-only') {
+      return `
+        <div class="papercut-doodle doodle-tr" title="Tap me! ✨">${STICKERS[pick.tr]}</div>
+        <div class="papercut-doodle doodle-tr-sub" title="Tap me! ✨">${STICKERS[pick.trSub]}</div>
+      `;
+    }
+    if (mode === 'diagonal-bl-only') {
+      return `
+        <div class="papercut-doodle doodle-bl" title="Tap me! ✨">${STICKERS[pick.bl]}</div>
+        <div class="papercut-doodle doodle-bl-sub" title="Tap me! ✨">${STICKERS[pick.blSub]}</div>
+      `;
     }
 
     return `
@@ -1957,8 +1998,8 @@
           </div>
           ${v.caption ? `<p class="polaroid-caption">${v.caption}</p>` : ''}
         </div>
-        ${renderPaperCutDoodles(pageIdx, 'single')}
-        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
+        ${renderPaperCutDoodles(pageIdx, (pageData.note || pageData.easterEgg) ? 'single-tr' : 'single')}
+        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         ${renderSongBadge(pageData.song)}
       `;
     }
@@ -1990,7 +2031,7 @@
         const bgSrc = (pageData.bgPhoto && pageData.bgPhoto.src) || p.src;
         contentHtml = `
           <div class="page-header-banner">${pageData.pageHeader || ''}</div>
-          <div class="single-layered-stage">
+          <div class="single-layered-stage${pageData.note ? ' has-layered-note' : ''}">
             <div class="single-layered-bg" aria-hidden="true">
               <img src="${escapeAttr(bgSrc)}" class="${focusClass(pageData.bgPhoto || p)}" alt="" loading="lazy" />
               <div class="single-layered-veil"></div>
@@ -2000,9 +2041,9 @@
               <img src="${escapeAttr(p.src)}" class="${focusClass(p)}" alt="Photo" loading="lazy" />
               ${p.caption ? `<p class="polaroid-caption">${p.caption}</p>` : ''}
             </div>
-            ${renderPaperCutDoodles(pageIdx + 2, 'single')}
+            ${renderPaperCutDoodles(pageIdx + 2, (pageData.note || pageData.easterEgg) ? 'single-tr' : 'single')}
           </div>
-          ${pageData.note ? `<div class="scrapbook-sticky-note single-fill-note"><p>${pageData.note}</p></div>` : ''}
+          ${pageData.note ? `<div class="scrapbook-sticky-note single-layered-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
           ${renderSongBadge(pageData.song)}
         `;
       } else if (isFill) {
@@ -2011,7 +2052,7 @@
           <div class="single-photo-fill-wrap" data-lightbox-src="${escapeAttr(p.src)}" data-lightbox-caption="${escapeAttr(p.caption || '')}">
             <img src="${escapeAttr(p.src)}" class="${focusClass(p)}" alt="Photo" loading="lazy" />
           </div>
-          ${pageData.note ? `<div class="scrapbook-sticky-note single-fill-note"><p>${pageData.note}</p></div>` : ''}
+          ${pageData.note ? `<div class="scrapbook-sticky-note single-fill-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
           ${renderSongBadge(pageData.song)}
         `;
       } else {
@@ -2022,8 +2063,8 @@
             <img src="${escapeAttr(p.src)}" class="${focusClass(p)}" alt="Photo" loading="lazy" />
             ${p.caption ? `<p class="polaroid-caption">${p.caption}</p>` : ''}
           </div>
-          ${pageData.easterEgg ? renderPaperCutDoodles(2, 'single') : renderPaperCutDoodles(pageIdx, 'single')}
-          ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
+          ${renderPaperCutDoodles(pageIdx, (pageData.note || pageData.easterEgg) ? 'single-tr' : 'single')}
+          ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
           ${renderSongBadge(pageData.song)}
         `;
       }
@@ -2032,6 +2073,14 @@
       const photos = pageData.photos || [];
       const p1 = photos[0] || {};
       const p2 = photos[1] || {};
+      const hasNote = Boolean(pageData.note);
+      const noteInTopRight = hasNote && (Math.random() < 0.5);
+      const doodleMode = hasNote
+        ? (noteInTopRight ? 'diagonal-bl-only' : 'diagonal-tr-only')
+        : 'diagonal';
+      const diagNoteHtml = hasNote
+        ? `<div class="diag-corner-note ${noteInTopRight ? 'diag-note-tr' : 'diag-note-bl'}"><p>${formatNoteHtml(pageData.note)}</p></div>`
+        : '';
       contentHtml = `
         <div class="page-header-banner">${pageData.pageHeader || ''}</div>
         <div class="two-photo-diagonal-stage">
@@ -2049,7 +2098,8 @@
               ${p2.caption ? `<p class="polaroid-caption">${p2.caption}</p>` : ''}
             </div>
           ` : ''}
-          ${renderPaperCutDoodles(pageIdx, 'diagonal')}
+          ${renderPaperCutDoodles(pageIdx, doodleMode)}
+          ${diagNoteHtml}
         </div>
         ${renderSongBadge(pageData.song)}
       `;
@@ -2065,6 +2115,7 @@
             </div>
           `).join('')}
         </div>
+        ${pageData.note ? `<div class="scrapbook-sticky-note single-fill-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         ${renderSongBadge(pageData.song)}
       `;
     }
@@ -2081,6 +2132,7 @@
             </div>
           `).join('')}
         </div>
+        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         ${renderSongBadge(pageData.song)}
         ${getRandomSticker(pageIdx + 1)}
       `;
@@ -2098,6 +2150,7 @@
             </div>
           `).join('')}
         </div>
+        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         ${renderSongBadge(pageData.song)}
         ${getRandomSticker(pageIdx + 1)}
       `;
@@ -2148,7 +2201,7 @@
             `;
           }).join('')}
         </div>
-        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
+        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         ${renderSongBadge(pageData.song)}
         ${getRandomSticker(pageIdx + 3)}
       `;
@@ -2213,7 +2266,7 @@
           <div class="stack-controls">
             <span class="stack-counter">1 / ${photos.length}</span>
           </div>
-          ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
+          ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         </div>
         ${renderSongBadge(pageData.song)}
       `;
@@ -2221,12 +2274,14 @@
     else if (layout === '3-photo-collage') {
       const photos = pageData.photos || [];
       const isTopWide = pageData.variant === 'top-1-bottom-2';
+      const hasCornerNote = !isTopWide && pageData.note && pageData.notePosition === 'bottom-right';
       const renderSingleRow = (ph) => ph ? `
-        <div class="three-photo-bottom-row">
+        <div class="three-photo-bottom-row${hasCornerNote ? ' has-corner-note' : ''}">
           <div class="polaroid-print" style="transform: ${getRandomPhotoTransform(3.4, 6)};" data-lightbox-src="${escapeAttr(ph.src)}" data-lightbox-caption="${escapeAttr(ph.caption || '')}">
             <img src="${escapeAttr(ph.src)}" class="${focusClass(ph)}" alt="Photo" loading="lazy" />
             ${ph.caption ? `<p class="polaroid-caption">${ph.caption}</p>` : ''}
           </div>
+          ${hasCornerNote ? `<div class="three-photo-corner-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         </div>
       ` : '';
       const renderPairRow = (pair) => `
@@ -2248,7 +2303,7 @@
         <div class="three-photo-collage-wrap${isTopWide ? ' is-top-wide' : ''}">
           ${rowsHtml}
         </div>
-        ${pageData.note ? `<div class="scrapbook-sticky-note"><p>${pageData.note}</p></div>` : ''}
+        ${(pageData.note && !hasCornerNote) ? `<div class="scrapbook-sticky-note"><p>${formatNoteHtml(pageData.note)}</p></div>` : ''}
         ${renderSongBadge(pageData.song)}
         ${getRandomSticker(pageIdx + 2)}
       `;
@@ -2653,8 +2708,23 @@
   }
 
   function applyRandomScrapbookPalette() {
-    const pal = SCRAPBOOK_PALETTES[Math.floor(Math.random() * SCRAPBOOK_PALETTES.length)];
-    currentBookPaperStock = PAPER_STOCK_CLASSES[Math.floor(Math.random() * PAPER_STOCK_CLASSES.length)];
+    const palCandidates = SCRAPBOOK_PALETTES
+      .map((_, idx) => idx)
+      .filter(idx => idx !== lastBookPaletteIdx);
+    const nextPalIdx = palCandidates.length
+      ? palCandidates[Math.floor(Math.random() * palCandidates.length)]
+      : 0;
+    lastBookPaletteIdx = nextPalIdx;
+    const pal = SCRAPBOOK_PALETTES[nextPalIdx];
+
+    const stockCandidates = PAPER_STOCK_CLASSES.filter(cls => cls !== lastBookPaperStock);
+    currentBookPaperStock = stockCandidates.length
+      ? stockCandidates[Math.floor(Math.random() * stockCandidates.length)]
+      : PAPER_STOCK_CLASSES[0];
+    lastBookPaperStock = currentBookPaperStock;
+
+    currentBookDoodleOffset = Math.floor(Math.random() * 5);
+
     scrapbookBook.style.setProperty('--theme-light', pal.light);
     scrapbookBook.style.setProperty('--theme-medium', pal.medium);
     scrapbookBook.style.setProperty('--theme-accent', pal.accent);
@@ -3696,10 +3766,13 @@
 
   window.navigateToDate = navigateToDate;
 
+  let wasViewingBook = false;
+
   function handleRoute() {
     const hash = window.location.hash || '';
 
     if (hash === '#rewind') {
+      wasViewingBook = true;
       openRewindScrapbook();
       calendarView.style.display = 'none';
       dateView.style.display = 'flex';
@@ -3711,6 +3784,7 @@
       const dateStr = match[1];
       const success = openMemoryScrapbook(dateStr);
       if (success) {
+        wasViewingBook = true;
         calendarView.style.display = 'none';
         dateView.style.display = 'flex';
         return;
@@ -3722,6 +3796,10 @@
     isRewindMode = false;
     dateView.style.display = 'none';
     calendarView.style.display = 'flex';
+    if (wasViewingBook) {
+      wasViewingBook = false;
+      if (typeof refreshPinboardWall === 'function') refreshPinboardWall();
+    }
     renderTentCalendar(currentMonthIndex);
 
     if (typeof STORY_CONFIG !== 'undefined' && STORY_CONFIG.pageTitle) {
@@ -3885,10 +3963,44 @@
     bootScrapbookApp(false);
   }
 
-  // Register lightweight offline Service Worker for Installable PWA mode
+  // Refresh Calendar Home randomness (pinboard + month collage) when resuming PWA after >30s in background
+  let appHiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      appHiddenAt = Date.now();
+    } else if (document.visibilityState === 'visible') {
+      const hiddenMs = appHiddenAt ? (Date.now() - appHiddenAt) : 0;
+      appHiddenAt = 0;
+      const isHomeVisible = appBooted
+        && calendarView
+        && calendarView.style.display === 'flex'
+        && !(introOverlay && introOverlay.classList.contains('active'));
+      if (hiddenMs > 30000 && isHomeVisible) {
+        if (typeof refreshPinboardWall === 'function') refreshPinboardWall();
+        renderTentCalendar(currentMonthIndex);
+      }
+    }
+  });
+
+  // Register lightweight offline Service Worker with automatic instant PWA updates
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || swReloading) return;
+      swReloading = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              reg.update().catch(() => {});
+            }
+          });
+        })
+        .catch(() => {});
     });
   }
 })();

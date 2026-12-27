@@ -46,9 +46,9 @@ const STORY_CONFIG = {
   // Wax-Sealed Envelope Intro Letter
   introLetter: {
     sealText: "1 JAN",
-    to: "To my dearest Chandrima,",
-    title: "Happy 1st Anniversary, My Love ❤️",
-    message: "One whole magical year since 1st January 2026 — full of laughter, cozy coffees, evening walks, and tiny moments that turned into my favorite core memories.\n\nI put together this little desk calendar & scrapbook of our first year together so we can flip through our days, one page at a time.",
+    to: "Madam Ji,",
+    title: "Happy 1st Anniversary ❤️",
+    message: "Woohoo! 🥳\n\nOne full year since the special proposal on January 1, 2026! 🥹\n\nHere is a small gift from my side, a cute digital photo scrapbook to celebrate our first year together. 🎉",
     buttonText: "Open Our Scrapbook ✨"
   },
 
@@ -66,8 +66,8 @@ const STORY_CONFIG = {
   finaleLetter: {
     badge: "HAPPY 1ST ANNIVERSARY • 1 JANUARY 2027",
     heading: "Here's to Us Ahead",
-    body: "Looking back at all these dates and moments from our very first year together reminds me just how lucky I am to walk through life with you.\n\nWhether we're sharing warm coffees at Cafe Tea & Me or wandering under fairy lights at Banijjo Mela — home is wherever you are.\n\nThank you for being my quiet peace, my biggest smile, and my favorite story to write.",
-    signOff: "Forever yours, Mukut ❤️"
+    body: "What an amazing year we had! And these obviously are not everything, considering the endless night video calls, games, and many more precious memories.\n\nThe younger Mukut from just over a year ago could never believe who he has become today.\n\nLooking back at all the moments we have spent together, I really feel lucky and fortunate to have you in my life.\n\nThank you for being there. I love you a lot!",
+    signOff: "Mukutu"
   }
 };
 
@@ -98,7 +98,9 @@ const MEMORIES = [
           { src: "images/2026-02-07/PXL_20260207_140723772.jpg" },
           { src: "images/2026-02-07/PXL_20260207_140839677.jpg" },
           { src: "images/2026-02-07/PXL_20260207_141057455.jpg" }
-        ]
+        ],
+        notePosition: "bottom-right",
+        note: "The first date! 🥹\nPhoto tei dekha jaitase dunujon er cheharay lojja 😂"
       },
       {
         layout: "2-photo-diagonal",
@@ -147,14 +149,15 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-02-08/PXL_20260208_115336799.PORTRAIT.jpg" },
           { type: "photo", src: "images/2026-02-08/PXL_20260208_115443674.PORTRAIT.jpg" }
         ],
-        note: "Obviously matching poses"
+        note: "Ekdom matching poses"
       },
       {
         layout: "single-photo",
         pageHeader: "Banijjo Mela • 08 Feb 2026",
         photo: {
           src: "images/2026-02-08/PXL_20260208_114423836.jpg"
-        }
+        },
+        note: "Shundorest photo of the year"
       },
       {
         layout: "polaroid-stack",
@@ -186,7 +189,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-02-08/PXL_20260208_152605370.PORTRAIT.webp" },
           { src: "images/2026-02-08/PXL_20260208_153304993.PORTRAIT.jpg" }
-        ]
+        ],
+        note: "Teddy Day & Chocolate Day celebration eksathei 🎊"
       }
     ],
 
@@ -301,7 +305,8 @@ const MEMORIES = [
         pageHeader: "The Elite • 13 Feb 2026",
         photo: {
           src: "images/2026-02-13/PXL_20260213_110402946.jpg"
-        }
+        },
+        note: "Why do I look like 🌚?"
       },
       {
         layout: "2-photo-fill-vertical",
@@ -324,6 +329,7 @@ const MEMORIES = [
         photo: {
           src: "images/2026-02-13/collage.jpg"
         },
+        note: "Wait, is it already Valentine's Day? 🤔",
         easterEgg: {
           href: "../v-2026/",
           text: "14·02",
@@ -379,7 +385,8 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-05-28/PXL_20260528_110151415.jpg" },
           { type: "photo", src: "images/2026-05-28/PXL_20260528_111456946.jpg" },
           { type: "photo", src: "images/2026-05-28/PXL_20260528_111514773.jpg" }
-        ]
+        ],
+        note: "Can't get tired of these selfies!"
       },
       {
         layout: "single-video",
@@ -387,7 +394,8 @@ const MEMORIES = [
         video: {
           src: "images/2026-05-28/PXL_20260528_111124015.mp4",
           poster: "images/2026-05-28/PXL_20260528_111124015.poster.jpg"
-        }
+        },
+        note: "This video does get a special place in the scrapbook! Digital scrapbook howar full faida uthamu ami 😎"
       },
       {
         layout: "2-photo-diagonal",
@@ -395,7 +403,17 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-05-28/PXL_20260528_114758526.jpg" },
           { src: "images/2026-05-28/PXL_20260528_115203973.jpg" }
-        ]
+        ],
+        note: "Amra ekdike takaya ki bhabtasi? 🤔"
+      },
+      {
+        layout: "2-photo-side",
+        pageHeader: "BR & Eco Park • 28 May 2026",
+        photos: [
+          { src: "images/2026-05-28/PXL_20260528_120843210.PORTRAIT.jpg" },
+          { src: "images/2026-05-28/PXL_20260528_125954616.jpg" }
+        ],
+        note: "Eibar ekjon arekjon er dike takaya bhabtasi! 😏"
       },
       {
         layout: "2-photo-side",
@@ -403,15 +421,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-05-28/PXL_20260528_121522274.jpg" },
           { src: "images/2026-05-28/PXL_20260528_122647023.jpg" }
-        ]
-      },
-      {
-        layout: "2-photo-diagonal",
-        pageHeader: "BR & Eco Park • 28 May 2026",
-        photos: [
-          { src: "images/2026-05-28/PXL_20260528_125954616.jpg" },
-          { src: "images/2026-05-28/PXL_20260528_120843210.PORTRAIT.jpg" }
-        ]
+        ],
+        note: "Cuties!!!"
       },
       {
         layout: "single-photo",
@@ -452,7 +463,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-05-29/PXL_20260529_090550886.jpg" },
           { src: "images/2026-05-29/PXL_20260529_090625397.jpg" }
-        ]
+        ],
+        note: "Yes my favourite Crispy Chilli Baby Corn\nAnd yours Special Chicken Soup 🤭"
       },
       {
         layout: "2x2-grid",
@@ -462,7 +474,8 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-05-29/PXL_20260529_085844138.jpg" },
           { type: "photo", src: "images/2026-05-29/PXL_20260529_085846877.jpg" },
           { type: "photo", src: "images/2026-05-29/PXL_20260529_092654374.jpg" }
-        ]
+        ],
+        note: "Full tutorial on how to eat!"
       },
       {
         layout: "single-photo",
@@ -470,7 +483,8 @@ const MEMORIES = [
         pageHeader: "Rupashi & BR • 29 May 2026",
         photo: {
           src: "images/2026-05-29/PXL_20260529_120809867.PORTRAIT.jpg"
-        }
+        },
+        note: "Oinky special entry 🐷"
       },
       {
         layout: "single-photo",
@@ -515,7 +529,8 @@ const MEMORIES = [
         pageHeader: "Polo Central Mall • 31 May 2026",
         photo: {
           src: "images/2026-05-31/PXL_20260531_125300184.jpg"
-        }
+        },
+        note: "Mone ase ni ki shopping korsilam? 🤔"
       },
       {
         layout: "single-photo",
@@ -530,7 +545,8 @@ const MEMORIES = [
         pageHeader: "Polo Central Mall • 31 May 2026",
         photo: {
           src: "images/2026-05-31/PXL_20260531_134650385.jpg"
-        }
+        },
+        note: "Boi da pura porsos?"
       },
       {
         layout: "single-photo",
@@ -543,7 +559,7 @@ const MEMORIES = [
         layout: "thermal-bill",
         pageHeader: "Polo Central Mall • 31 May 2026",
         billId: "horror-house",
-        caption: "Remember this horror experience? 🌚"
+        caption: "Remember this special horror experience? 🌚"
       }
     ]
   },
@@ -575,7 +591,8 @@ const MEMORIES = [
         photo: {
           src: "images/2026-06-01/PXL_20260601_142607026.jpg",
           focus: "center"
-        }
+        },
+        note: "Ki dekhtasi amra camera r bhitre? 🧐"
       },
       {
         layout: "single-photo",
@@ -592,7 +609,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-06-01/PXL_20260601_135424358.jpg" },
           { src: "images/2026-06-01/PXL_20260601_135544208.jpg" }
-        ]
+        ],
+        note: "Wow ki pretty photos amrar"
       },
       {
         layout: "2x2-grid",
@@ -602,7 +620,8 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-06-01/PXL_20260601_142513516.jpg" },
           { type: "photo", src: "images/2026-06-01/PXL_20260601_142527379.jpg" },
           { type: "photo", src: "images/2026-06-01/PXL_20260601_142538510.jpg" }
-        ]
+        ],
+        note: "Yes, another set of our crazy selfies!! 😏"
       }
     ]
   },
@@ -625,7 +644,7 @@ const MEMORIES = [
       }
     },
 
-    // INSIDE PAGES (14 Pages — All 26 Photos)
+    // INSIDE PAGES (14 Pages — All 30 Photos)
     pages: [
       {
         layout: "single-photo",
@@ -633,7 +652,8 @@ const MEMORIES = [
         pageHeader: "Aquilaria • 02 Jun 2026",
         photo: {
           src: "images/2026-06-02/PXL_20260602_101050442.jpg"
-        }
+        },
+        note: "Amar first birthday celebration 😭"
       },
       {
         layout: "3-photo-collage",
@@ -643,7 +663,8 @@ const MEMORIES = [
           { src: "images/2026-06-02/PXL_20260602_095049512.jpg" },
           { src: "images/2026-06-02/PXL_20260602_102441256.jpg" },
           { src: "images/2026-06-02/PXL_20260602_124000556.jpg" }
-        ]
+        ],
+        note: "Cute selfies"
       },
       {
         layout: "2-photo-diagonal",
@@ -651,7 +672,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-06-02/IMG-20260602-WA0074.jpg" },
           { src: "images/2026-06-02/IMG-20260602-WA0159.jpg" }
-        ]
+        ],
+        note: "Cake khao Cake khawao 🎂"
       },
       {
         layout: "single-photo",
@@ -663,14 +685,19 @@ const MEMORIES = [
         }
       },
       {
-        layout: "2x2-grid",
+        layout: "polaroid-stack",
         pageHeader: "Aquilaria • 02 Jun 2026",
-        items: [
-          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0098.jpg" },
-          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0110.jpg" },
-          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0132.jpg" },
-          { type: "photo", src: "images/2026-06-02/IMG-20260602-WA0135.jpg" }
-        ]
+        photos: [
+          { src: "images/2026-06-02/IMG-20260602-WA0135.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0079.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0093.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0098.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0110.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0124.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0132.jpg" },
+          { src: "images/2026-06-02/IMG-20260602-WA0161.jpg" }
+        ],
+        note: "Best set of photos 🫶"
       },
       {
         layout: "2-photo-side",
@@ -678,7 +705,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-06-02/PXL_20260602_123240829.jpg" },
           { src: "images/2026-06-02/PXL_20260602_123247842.jpg" }
-        ]
+        ],
+        note: "Aladai level er bossy behaviour 😤"
       },
       {
         layout: "2-photo-diagonal",
@@ -686,7 +714,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-06-02/PXL_20260602_123019204.jpg" },
           { src: "images/2026-06-02/PXL_20260602_123027182.jpg" }
-        ]
+        ],
+        note: "Emne dekhis na amar dike, ami goilla jamuga 🫠"
       },
       {
         layout: "single-photo",
@@ -737,14 +766,16 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-06-02/PXL_20260602_123337191.jpg" },
           { type: "photo", src: "images/2026-06-02/PXL_20260602_123419811.jpg" },
           { type: "photo", src: "images/2026-06-02/PXL_20260602_123439448.jpg" }
-        ]
+        ],
+        note: "Monzu special page 💃"
       },
       {
         layout: "single-photo",
         pageHeader: "Aquilaria • 02 Jun 2026",
         photo: {
           src: "images/2026-06-02/PXL_20260602_123906341.jpg"
-        }
+        },
+        note: "Sesh Budday! Okay Bye 🫡"
       }
     ]
   },
@@ -860,7 +891,8 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134203637.jpg" },
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134210835.jpg" },
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134223248.jpg" }
-        ]
+        ],
+        note: "Dhuikka jaiga amar phone"
       }
     ]
   },
