@@ -72,6 +72,7 @@
     const low = String(name || '').toLowerCase();
     if (low === 'assisted pull-ups') return 'Pull-ups';
     if (low === 'tricep extension') return 'Triceps Pushdown';
+    if (low === 'dumbell rows') return 'Dumbbell Rows';
     return name;
   }
 

@@ -53,6 +53,7 @@ window.GymConfig = (() => {
 
     // Back & Biceps
     { name: 'Seated Row', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Cable', 'Machine'], formNotes: ['Chest tall, shoulders down (no shrugging)', 'Squeeze shoulder blades 1s, avoid rounding back'] },
+    { name: 'Dumbbell Rows', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 10, formNotes: ['Flat back braced on bench, pull elbow to hip', 'Pause 1s at top, slow controlled lower (×2 for both sides)'] },
     { name: 'Pulldown', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 10, defaultWeightKg: 30, variations: ['Wide Grip', 'Close Grip', 'Cable'], formNotes: ['Pull elbows down toward ribs/hips', 'Lean back ~10–15°, touch upper chest, 2s up'] },
     { name: 'Rear Delt Fly', category: 'weight', muscle: 'Back', kind: 'weighted', defaultReps: 12, defaultWeightKg: 15, variations: ['Machine', 'Dumbbell', 'Cable'], formNotes: ['Soft elbow bend, open arms like wings', 'Stop in line with back — zero swinging'] },
     { name: 'Biceps Curl', category: 'weight', muscle: 'Biceps', kind: 'weighted', defaultReps: 12, defaultWeightKg: 7.5, variations: ['Dumbbell', 'Cable', 'Machine'], formNotes: ['Palms UP (supinated) — peaks & length', 'Elbows pinned to sides, squeeze 1s, 2s down'] },
