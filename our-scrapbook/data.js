@@ -66,7 +66,7 @@ const STORY_CONFIG = {
   finaleLetter: {
     badge: "HAPPY 1ST ANNIVERSARY • 1 JANUARY 2027",
     heading: "Here's to Us Ahead",
-    body: "What an amazing year we had! And these obviously are not everything, considering the endless night video calls, games, and many more precious memories.\n\nThe younger Mukut from just over a year ago could never believe who he has become today.\n\nLooking back at all the moments we have spent together, I really feel lucky and fortunate to have you in my life.\n\nThank you for being there. I love you a lot!",
+    body: "What an amazing year we had! And these obviously are not everything, considering the endless night video calls, games, and many more precious memories.\n\nThe younger Mukutu from just over a year ago could never believe who he has become today.\n\nLooking back at all the moments we have spent together, I really feel lucky and fortunate to have you in my life.\n\nThank you for being there. I love you a lot!",
     signOff: "Mukutu"
   }
 };
