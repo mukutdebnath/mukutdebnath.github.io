@@ -2945,7 +2945,7 @@
         // Past the very last scrapbook -> seamlessly open Year Rewind & Love Letter Scrapbook!
         pendingEntryEdge = 'start';
         playChimeSound(523.25);
-        showChapterToast('✨ Our Year Rewind & Love Letter');
+        showChapterToast('Our Year Rewind & Love Letter');
         navigateToRewind();
         return true;
       }
@@ -3663,7 +3663,7 @@
           pendingEntryEdge = 'start';
           navigateToRewind();
         };
-        btnNextMemory.title = 'Next: ✨ Year Rewind & Anniversary Letter';
+        btnNextMemory.title = 'Next: Year Rewind & Anniversary Letter';
       }
       if (sbNeighborNext) {
         sbNeighborNext.textContent = 'Year Rewind →';
@@ -3705,7 +3705,7 @@
     scrapbookBook.style.setProperty('--theme-grid', '#F5DFB8');
     scrapbookBook.style.setProperty('--theme-tag-bg', '#FFE082');
 
-    dateQuickBadge.textContent = '✨ Year Rewind • 1st Anniversary';
+    dateQuickBadge.textContent = 'Year Rewind • 1st Anniversary';
     if (sbEditorialEyebrow) sbEditorialEyebrow.textContent = '1ST ANNIVERSARY • YEAR ONE';
     if (sbEditorialTitle) sbEditorialTitle.textContent = 'Our Year Rewind';
 
@@ -3744,7 +3744,7 @@
     renderMiniFilmstrip();
     startRewindPetals();
 
-    document.title = '✨ Our Year Rewind • Our Scrapbook';
+    document.title = 'Our Year Rewind • Our Scrapbook';
     return true;
   }
 

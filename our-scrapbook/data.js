@@ -386,7 +386,7 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-05-28/PXL_20260528_111456946.jpg" },
           { type: "photo", src: "images/2026-05-28/PXL_20260528_111514773.jpg" }
         ],
-        note: "Can't get tired of these selfies!"
+        note: "Can't get tired of these selfies!\nAlso first day unplanned white twinning"
       },
       {
         layout: "single-video",
@@ -601,7 +601,8 @@ const MEMORIES = [
         photo: {
           src: "images/2026-06-01/PXL_20260601_142636404.jpg",
           focus: "center"
-        }
+        },
+        note: "Accha ekhon ektu dure gesi aager thika"
       },
       {
         layout: "2-photo-diagonal",
@@ -766,8 +767,7 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-06-02/PXL_20260602_123337191.jpg" },
           { type: "photo", src: "images/2026-06-02/PXL_20260602_123419811.jpg" },
           { type: "photo", src: "images/2026-06-02/PXL_20260602_123439448.jpg" }
-        ],
-        note: "Monzu special page 💃"
+        ]
       },
       {
         layout: "single-photo",
@@ -805,7 +805,8 @@ const MEMORIES = [
         pageHeader: "Tripura University • 03 Jun 2026",
         photo: {
           src: "images/2026-06-03/PXL_20260603_121058274.jpg"
-        }
+        },
+        note: "Best peaceful evening walk I had in this year 🌅"
       },
       {
         layout: "polaroid-stack",
@@ -968,7 +969,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-06-05/IMG-20260605-WA0118.jpg" },
           { src: "images/2026-06-05/IMG-20260605-WA0119.jpg" }
-        ]
+        ],
+        note: "Wow, ekjon arekjon upre thika nojor shorei na ekdom 🫣"
       }
     ]
   },
@@ -1029,7 +1031,7 @@ const MEMORIES = [
         ]
       },
       {
-        layout: "2-photo-side",
+        layout: "2-photo-diagonal",
         pageHeader: "Frozen Gelato • 06 Jun 2026",
         photos: [
           { src: "images/2026-06-06/PXL_20260606_141142655.PORTRAIT.jpg" },
@@ -1049,7 +1051,8 @@ const MEMORIES = [
         pageHeader: "Frozen Gelato • 06 Jun 2026",
         photo: {
           src: "images/2026-06-06/PXL_20260606_143455140.jpg"
-        }
+        },
+        note: "Are baapre fida e dibo lagtase 😥"
       },
       {
         layout: "2-photo-diagonal",
@@ -1057,7 +1060,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-06-06/PXL_20260606_142917698.jpg" },
           { src: "images/2026-06-06/PXL_20260606_142905240.jpg" }
-        ]
+        ],
+        note: "Ektu crazy photos o toh laage 🤭"
       }
     ]
   },
@@ -1088,7 +1092,8 @@ const MEMORIES = [
         pageHeader: "Bikaner • 14 Oct 2026",
         photo: {
           src: "images/2026-10-14/PXL_20261014_124628342.jpg"
-        }
+        },
+        note: "I look so rugi in this photo 🥲\nAnd as always first day unplanned white twinning is mandatory!"
       },
       {
         layout: "thermal-bill",
@@ -1134,7 +1139,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-15/PXL_20261015_141507944.jpg" },
           { src: "images/2026-10-15/PXL_20261015_141643926.jpg" }
-        ]
+        ],
+        note: "Black twinning and ki shundor selfies ⚫"
       },
       {
         layout: "2-photo-diagonal",
@@ -1170,6 +1176,7 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-10-15/PXL_20261015_150520861.jpg" },
           { type: "photo", src: "images/2026-10-15/PXL_20261015_150530805.jpg" }
         ],
+        note: "Selfies aar sesh hoi na",
         easterEgg: {
           href: "./bills.html",
           icon: "₹",
@@ -1209,7 +1216,8 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-10-16/PXL_20261016_142929703.jpg" },
           { type: "photo", src: "images/2026-10-16/PXL_20261016_155136688.jpg" },
           { type: "photo", src: "images/2026-10-16/PXL_20261016_155233119.jpg" }
-        ]
+        ],
+        note: "Woohoo! Abar selfies, and blue twinning 🩵"
       },
       {
         layout: "polaroid-stack",
@@ -1223,7 +1231,8 @@ const MEMORIES = [
           { src: "images/2026-10-16/PXL_20261016_162006991.jpg" },
           { src: "images/2026-10-16/PXL_20261016_162031810 (1).jpg" },
           { src: "images/2026-10-16/PXL_20261016_162034067.jpg" }
-        ]
+        ],
+        note: "Eittooo crazy couple photos 🫶"
       },
       {
         layout: "2-photo-diagonal",
@@ -1231,14 +1240,16 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-16/PXL_20261016_164648113.jpg" },
           { src: "images/2026-10-16/PXL_20261016_164651083.jpg" }
-        ]
+        ],
+        note: "Best!! 💕"
       },
       {
         layout: "single-photo",
         pageHeader: "Shosthi • 16 Oct 2026",
         photo: {
           src: "images/2026-10-16/PXL_20261016_142858825.jpg"
-        }
+        },
+        note: "Oh! Ektu shoytani toh ami na koira pari na 🤭"
       }
     ]
   },
@@ -1269,7 +1280,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-17/PXL_20261017_153204372.jpg" },
           { src: "images/2026-10-17/PXL_20261017_153218079.jpg" }
-        ]
+        ],
+        note: "Woooo! Another day another twinning 🤎"
       },
       {
         layout: "single-photo",
@@ -1326,7 +1338,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-18/PXL_20261018_165648344.jpg" },
           { src: "images/2026-10-18/PXL_20261018_165654880.jpg" }
-        ]
+        ],
+        note: "Pout selfies 😚"
       },
       {
         layout: "2-photo-diagonal",
@@ -1350,7 +1363,8 @@ const MEMORIES = [
         pageHeader: "Shaptami Day 2 • 18 Oct 2026",
         photo: {
           src: "images/2026-10-18/PXL_20261018_142141735.PORTRAIT.jpg"
-        }
+        },
+        note: "Ei photo da ektu beshi e shundor 🩵🤍"
       }
     ]
   },
@@ -1403,7 +1417,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-19/PXL_20261019_164100648.jpg" },
           { src: "images/2026-10-19/PXL_20261019_164309409.jpg" }
-        ]
+        ],
+        note: "Planned non-twinning 🖤💙"
       },
       {
         layout: "2-photo-vertical",
@@ -1419,7 +1434,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-19/PXL_20261019_181515425.jpg" },
           { src: "images/2026-10-19/PXL_20261019_181537861.jpg" }
-        ]
+        ],
+        note: "Ohooo ki cute!! 🫣"
       }
     ]
   },
@@ -1460,7 +1476,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-20/PXL_20261020_125324176.jpg" },
           { src: "images/2026-10-20/PXL_20261020_125347971.jpg" }
-        ]
+        ],
+        note: "Selfie Selfie Selfie!!!"
       },
       {
         layout: "single-photo",
@@ -1511,7 +1528,8 @@ const MEMORIES = [
         photos: [
           { src: "images/2026-10-20/PXL_20261020_150335560.PORTRAIT.jpg" },
           { src: "images/2026-10-20/PXL_20261020_150336515.PORTRAIT.jpg" }
-        ]
+        ],
+        note: "Dayum one of the best portraits I think! 📸"
       },
       {
         layout: "single-photo",
@@ -1519,6 +1537,7 @@ const MEMORIES = [
         photo: {
           src: "images/2026-10-20/PXL_20261020_154905425.jpg"
         },
+        note: "Eitto rides 🎡, amrar relationship er most special moment! 🥹",
         easterEgg: {
           href: "./bills.html",
           icon: "₹",
@@ -1586,6 +1605,7 @@ const MEMORIES = [
         layout: "thermal-bill",
         pageHeader: "Sippin' Stories • 23 Oct 2026",
         billId: "sippin-stories",
+        caption: "Bill da dekh 😂",
         easterEgg: {
           href: "./bills.html",
           icon: "₹",
@@ -1625,14 +1645,16 @@ const MEMORIES = [
           { type: "photo", src: "images/2026-11-03/PXL_20261103_083103720.jpg" },
           { type: "photo", src: "images/2026-11-03/PXL_20261103_083405020.jpg" },
           { type: "photo", src: "images/2026-11-03/PXL_20261103_083420231.jpg" }
-        ]
+        ],
+        note: "Woohoo! Airport eo abar twinning! Ariii eto kemne twinning 🤔"
       },
       {
         layout: "single-photo",
         pageHeader: "Airport • 03 Nov 2026",
         photo: {
           src: "images/2026-11-03/PXL_20261103_083032975.jpg"
-        }
+        },
+        note: "Sesh! Tata!"
       }
     ]
   }
