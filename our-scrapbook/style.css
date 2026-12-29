@@ -9461,3 +9461,121 @@ body.night-mode .countdown-footer {
     margin-top: 32px;
   }
 }
+
+/* ==========================================================================
+   DARK MODE: WARM CANDLELIT PARCHMENT PAPER (ZERO MIDNIGHT GLARE!)
+   Softly dims white book pages, Polaroid frames, receipts, Rewind stationery,
+   mini-thumbnails, and the wax-sealed envelope under warm bedside lamp tones.
+   ========================================================================== */
+body.night-mode .book-page {
+  background-color: #DDD3C3;
+}
+body.night-mode .page-inner.paper-stock-plain {
+  background-color: #DDD3C3;
+}
+body.night-mode .page-inner.paper-stock-dotgrid {
+  background-color: #DDD3C3;
+  background-image: radial-gradient(rgba(104, 78, 52, 0.24) 1px, transparent 1px);
+}
+body.night-mode .page-inner.paper-stock-lined {
+  background-color: #DFD5C5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(110, 82, 56, 0.15) 23px,
+    rgba(110, 82, 56, 0.15) 24px
+  );
+}
+body.night-mode .page-inner.paper-stock-grid {
+  background-color: #DAD0BF;
+  background-image:
+    linear-gradient(to right, rgba(108, 80, 54, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(108, 80, 54, 0.11) 1px, transparent 1px);
+}
+body.night-mode .scrapbook-book .page-inner.is-printed-fill-page {
+  background-color: #DDD3C3 !important;
+}
+body.night-mode .page-color-header-block {
+  filter: brightness(0.84) saturate(0.82);
+  border-bottom-color: rgba(110, 82, 56, 0.24) !important;
+}
+body.night-mode .single-layered-veil {
+  background: rgba(221, 211, 195, 0.78);
+}
+body.night-mode .polaroid-print img,
+body.night-mode .single-video-box .video-frame-wrap {
+  border-color: #EFE8DC;
+  background-color: #EFE8DC;
+}
+body.night-mode .scrapbook-thermal-bill {
+  --bill-paper: #EAE4D8;
+}
+body.night-mode .scrapbook-sticky-note,
+body.night-mode .bill-handwritten-caption,
+body.night-mode .three-photo-corner-note,
+body.night-mode .diag-corner-note {
+  color: #33251D;
+}
+body.night-mode .scrapbook-sticky-note.single-fill-note {
+  background: rgba(225, 215, 200, 0.9);
+}
+body.night-mode .scrapbook-sticky-note.single-layered-note {
+  text-shadow: 0 1px 8px rgba(221, 211, 195, 0.92), 0 0 2px rgba(221, 211, 195, 0.8);
+}
+
+/* Candlelit Year in Review Stationery */
+body.night-mode .rewind-page-layout {
+  background: #DDD3C3 !important;
+}
+body.night-mode .rewind-editorial-frame,
+body.night-mode .rewind-letter-stationery {
+  background: #E5DCCD;
+  border-color: rgba(138, 108, 78, 0.42);
+  outline-color: rgba(138, 108, 78, 0.24);
+}
+body.night-mode .rewind-book-stat,
+body.night-mode .rewind-places-wrap {
+  background: #DAD0BF;
+  border-color: rgba(138, 108, 78, 0.34);
+}
+body.night-mode .rewind-book-stat:hover {
+  background: #E5DCCD;
+}
+body.night-mode .rewind-place-chip {
+  background: #E9E1D3;
+  border-color: rgba(138, 108, 78, 0.38);
+  color: #3A2E26;
+}
+body.night-mode .rewind-place-chip:hover {
+  background: #DFD2BE;
+}
+
+/* Candlelit Mini-Page Filmstrip Thumbnails */
+body.night-mode .mini-page-paper {
+  background: #D5CBB9;
+  border-color: rgba(226, 190, 137, 0.3);
+}
+body.night-mode .mini-page-card.is-active .mini-page-paper {
+  background: #E5DCCB;
+  border-color: #E2BE89;
+  box-shadow: 0 0 10px rgba(226, 190, 137, 0.65), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Candlelit Wax-Sealed Envelope & Letter (Soft on the Eyes at Midnight) */
+body.night-mode .envelope-back {
+  background: #CFC0A7;
+}
+body.night-mode .envelope-front {
+  background:
+    linear-gradient(145deg, transparent 49.5%, #DDD1BC 50%),
+    linear-gradient(215deg, transparent 49.5%, #D4C6AE 50%);
+  border-bottom-color: #B8A384;
+}
+body.night-mode .envelope-flap {
+  background: #E3D7C4;
+}
+body.night-mode .envelope-letter {
+  background: #EAE2D3;
+  border-color: #CFC0A7;
+}

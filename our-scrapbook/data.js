@@ -81,9 +81,9 @@ const MEMORIES = [
       title: "Rose Day",
       subtitle: "",
       stamp: "07 FEB 2026",
-      vibe: "☕ Cafe Tea & Me",
+      vibe: "☕ Coffee Tea & Me",
       tag: "Rose Day",
-      location: "Cafe Tea & Me",
+      location: "Coffee Tea & Me",
       heroPhoto: {
         src: "images/2026-02-07/PXL_20260207_142637746.jpg"
       }
@@ -93,7 +93,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "3-photo-collage",
-        pageHeader: "Cafe Tea & Me • 07 Feb 2026",
+        pageHeader: "Coffee Tea & Me • 07 Feb 2026",
         photos: [
           { src: "images/2026-02-07/PXL_20260207_140723772.jpg" },
           { src: "images/2026-02-07/PXL_20260207_140839677.jpg" },
@@ -104,7 +104,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-diagonal",
-        pageHeader: "Cafe Tea & Me • 07 Feb 2026",
+        pageHeader: "Coffee Tea & Me • 07 Feb 2026",
         photos: [
           { src: "images/2026-02-07/PXL_20260207_140456204.jpg" },
           { src: "images/2026-02-07/PXL_20260207_140950503.jpg" }
@@ -212,9 +212,9 @@ const MEMORIES = [
       title: "Promise Day",
       subtitle: "",
       stamp: "11 FEB 2026",
-      vibe: "☕ Cafe Tea & Me",
+      vibe: "☕ Coffee Tea & Me",
       tag: "Promise Day",
-      location: "Cafe Tea & Me",
+      location: "Coffee Tea & Me",
       heroPhoto: {
         src: "images/2026-02-11/PXL_20260211_101125843.jpg",
         focus: "center"
@@ -225,7 +225,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "2-photo-side",
-        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        pageHeader: "Coffee Tea & Me • 11 Feb 2026",
         photos: [
           { src: "images/2026-02-11/PXL_20260211_091215845.jpg" },
           { src: "images/2026-02-11/PXL_20260211_092751855.jpg" }
@@ -233,7 +233,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-vertical",
-        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        pageHeader: "Coffee Tea & Me • 11 Feb 2026",
         photos: [
           { src: "images/2026-02-11/PXL_20260211_100946010.jpg" },
           { src: "images/2026-02-11/PXL_20260211_101008627.jpg" }
@@ -242,7 +242,7 @@ const MEMORIES = [
       {
         layout: "single-photo",
         fill: true,
-        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        pageHeader: "Coffee Tea & Me • 11 Feb 2026",
         photo: {
           src: "images/2026-02-11/PXL_20260211_090611541.jpg",
           focus: "center"
@@ -250,7 +250,7 @@ const MEMORIES = [
       },
       {
         layout: "single-photo",
-        pageHeader: "Cafe Tea & Me • 11 Feb 2026",
+        pageHeader: "Coffee Tea & Me • 11 Feb 2026",
         photo: {
           src: "images/2026-02-11/Screenshot_20261127-230016~3.jpg"
         }
@@ -363,7 +363,7 @@ const MEMORIES = [
       {
         layout: "single-photo",
         fill: true,
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Baskin Robbins • 28 May 2026",
         photo: {
           src: "images/2026-05-28/PXL_20260528_105758423.jpg",
           focus: "top"
@@ -372,14 +372,14 @@ const MEMORIES = [
       {
         layout: "single-photo",
         frame: "stamp",
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Baskin Robbins • 28 May 2026",
         photo: {
           src: "images/2026-05-28/PXL_20260528_110319666.jpg"
         }
       },
       {
         layout: "2x2-grid",
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Baskin Robbins • 28 May 2026",
         items: [
           { type: "photo", src: "images/2026-05-28/PXL_20260528_110102997.jpg" },
           { type: "photo", src: "images/2026-05-28/PXL_20260528_110151415.jpg" },
@@ -390,7 +390,7 @@ const MEMORIES = [
       },
       {
         layout: "single-video",
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Baskin Robbins • 28 May 2026",
         video: {
           src: "images/2026-05-28/PXL_20260528_111124015.mp4",
           poster: "images/2026-05-28/PXL_20260528_111124015.poster.jpg"
@@ -399,7 +399,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-diagonal",
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Eco Park • 28 May 2026",
         photos: [
           { src: "images/2026-05-28/PXL_20260528_114758526.jpg" },
           { src: "images/2026-05-28/PXL_20260528_115203973.jpg" }
@@ -408,7 +408,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-side",
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Eco Park • 28 May 2026",
         photos: [
           { src: "images/2026-05-28/PXL_20260528_120843210.PORTRAIT.jpg" },
           { src: "images/2026-05-28/PXL_20260528_125954616.jpg" }
@@ -417,7 +417,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-side",
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Eco Park • 28 May 2026",
         photos: [
           { src: "images/2026-05-28/PXL_20260528_121522274.jpg" },
           { src: "images/2026-05-28/PXL_20260528_122647023.jpg" }
@@ -427,7 +427,7 @@ const MEMORIES = [
       {
         layout: "single-photo",
         fill: true,
-        pageHeader: "BR & Eco Park • 28 May 2026",
+        pageHeader: "Eco Park • 28 May 2026",
         photo: {
           src: "images/2026-05-28/PXL_20260528_120352757.jpg",
           focus: "center"
@@ -445,10 +445,10 @@ const MEMORIES = [
       title: "Movie Date",
       subtitle: "",
       stamp: "29 MAY 2026",
-      vibe: "🎬 Rupashi & BR",
+      vibe: "🎬 Social Klub, Rupashi & BR",
       tag: "May '26",
-      location: "Rupashi Theatre & Baskin Robbins",
-      locations: ["Rupashi Theatre", "Baskin Robbins"],
+      location: "The Social Klub, Rupashi & Baskin Robbins",
+      locations: ["The Social Klub", "Rupashi", "Baskin Robbins"],
       heroPhoto: {
         src: "images/2026-05-29/PXL_20260529_121128241.jpg",
         focus: "center"
@@ -459,7 +459,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "2-photo-side",
-        pageHeader: "Rupashi & BR • 29 May 2026",
+        pageHeader: "The Social Klub • 29 May 2026",
         photos: [
           { src: "images/2026-05-29/PXL_20260529_090550886.jpg" },
           { src: "images/2026-05-29/PXL_20260529_090625397.jpg" }
@@ -468,7 +468,7 @@ const MEMORIES = [
       },
       {
         layout: "2x2-grid",
-        pageHeader: "Rupashi & BR • 29 May 2026",
+        pageHeader: "The Social Klub • 29 May 2026",
         items: [
           { type: "photo", src: "images/2026-05-29/PXL_20260529_085815539.jpg" },
           { type: "photo", src: "images/2026-05-29/PXL_20260529_085844138.jpg" },
@@ -480,7 +480,7 @@ const MEMORIES = [
       {
         layout: "single-photo",
         style: "paste-over-print",
-        pageHeader: "Rupashi & BR • 29 May 2026",
+        pageHeader: "Rupashi • 29 May 2026",
         photo: {
           src: "images/2026-05-29/PXL_20260529_120809867.PORTRAIT.jpg"
         },
@@ -489,7 +489,7 @@ const MEMORIES = [
       {
         layout: "single-photo",
         frame: "torn",
-        pageHeader: "Rupashi & BR • 29 May 2026",
+        pageHeader: "Baskin Robbins • 29 May 2026",
         photo: {
           src: "images/2026-05-29/PXL_20260529_123129301.jpg"
         }
@@ -639,6 +639,7 @@ const MEMORIES = [
       vibe: "🎂 Aquilaria",
       tag: "Birthday",
       location: "Aquilaria",
+      locations: ["Aquilaria", "Polo Central Mall"],
       heroPhoto: {
         src: "images/2026-06-02/IMG-20260602-WA0155.jpg",
         focus: "top"
@@ -789,9 +790,9 @@ const MEMORIES = [
       title: "Evening Walk",
       subtitle: "",
       stamp: "03 JUN 2026",
-      vibe: "🌅 Tripura University",
+      vibe: "🌅 TU",
       tag: "June '26",
-      location: "Tripura University",
+      location: "TU",
       heroPhoto: {
         src: "images/2026-06-03/PXL_20260603_120603540.jpg",
         focus: "top"
@@ -802,7 +803,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "single-photo",
-        pageHeader: "Tripura University • 03 Jun 2026",
+        pageHeader: "TU • 03 Jun 2026",
         photo: {
           src: "images/2026-06-03/PXL_20260603_121058274.jpg"
         },
@@ -810,7 +811,7 @@ const MEMORIES = [
       },
       {
         layout: "polaroid-stack",
-        pageHeader: "Tripura University • 03 Jun 2026",
+        pageHeader: "TU • 03 Jun 2026",
         photos: [
           { src: "images/2026-06-03/PXL_20260603_120448093.jpg" },
           { src: "images/2026-06-03/PXL_20260603_120508023.webp" },
@@ -822,7 +823,7 @@ const MEMORIES = [
       {
         layout: "single-photo",
         fill: true,
-        pageHeader: "Tripura University • 03 Jun 2026",
+        pageHeader: "TU • 03 Jun 2026",
         photo: {
           src: "images/2026-06-03/PXL_20260603_121257959.jpg",
           focus: "top"
@@ -830,7 +831,7 @@ const MEMORIES = [
       },
       {
         layout: "2-photo-fill-vertical",
-        pageHeader: "Tripura University • 03 Jun 2026",
+        pageHeader: "TU • 03 Jun 2026",
         photos: [
           { src: "images/2026-06-03/PXL_20260603_121250105.jpg", focus: "top" },
           { src: "images/2026-06-03/PXL_20260603_142951052.jpg", focus: "top" }
@@ -845,12 +846,13 @@ const MEMORIES = [
 
     // PAGE 0: FRONT COVER (Hard-Printed Full-Bleed Peace Photo)
     cover: {
-      title: "Cheesecake Date",
+      title: "Cakes Shakes Date",
       subtitle: "",
       stamp: "04 JUN 2026",
-      vibe: "🍰 Soni Cake",
+      vibe: "🍰 Soni Cake & London Shakes",
       tag: "June '26",
-      location: "Soni Cake",
+      location: "Soni Cake & The London Shakes",
+      locations: ["Soni Cake", "The London Shakes"],
       heroPhoto: {
         src: "images/2026-06-04/PXL_20260604_132317423.jpg",
         focus: "top"
@@ -879,14 +881,14 @@ const MEMORIES = [
       {
         layout: "single-photo",
         style: "paste-over-print",
-        pageHeader: "Soni Cake • 04 Jun 2026",
+        pageHeader: "The London Shakes • 04 Jun 2026",
         photo: {
           src: "images/2026-06-04/PXL_20260604_134123923.jpg"
         }
       },
       {
         layout: "2x2-grid",
-        pageHeader: "Soni Cake • 04 Jun 2026",
+        pageHeader: "The London Shakes • 04 Jun 2026",
         items: [
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134158897.jpg" },
           { type: "photo", src: "images/2026-06-04/PXL_20260604_134203637.jpg" },
@@ -907,9 +909,10 @@ const MEMORIES = [
       title: "TU Walk & Cafe",
       subtitle: "",
       stamp: "05 JUN 2026",
-      vibe: "☕ Chhaya Cafe",
+      vibe: "☕ TU & Chhaya Cafe",
       tag: "June '26",
-      location: "Chhaya Cafe",
+      location: "TU & Chhaya Cafe",
+      locations: ["TU", "Chhaya Cafe"],
       heroPhoto: {
         src: "images/2026-06-05/PXL_20260605_134915297.jpg",
         focus: "center"
@@ -1113,10 +1116,10 @@ const MEMORIES = [
       title: "Movie & Dinner",
       subtitle: "",
       stamp: "15 OCT 2026",
-      vibe: "🍽️ The Social Klub",
+      vibe: "🎬 Rupashi & The Social Klub",
       tag: "Oct '26",
-      location: "The Social Klub",
-      locations: ["Rupashi Theatre", "The Social Klub"],
+      location: "Rupashi & The Social Klub",
+      locations: ["Rupashi", "The Social Klub"],
       heroPhoto: {
         src: "images/2026-10-15/PXL_20261015_110145113.jpg",
         focus: "top"
@@ -1127,7 +1130,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "2-photo-vertical",
-        pageHeader: "The Social Klub • 15 Oct 2026",
+        pageHeader: "Rupashi • 15 Oct 2026",
         photos: [
           { src: "images/2026-10-15/PXL_20261015_110239708.jpg" },
           { src: "images/2026-10-15/PXL_20261015_133531072.jpg" }
@@ -1626,9 +1629,9 @@ const MEMORIES = [
       title: "Airport Tata",
       subtitle: "",
       stamp: "03 NOV 2026",
-      vibe: "✈️ Airport",
+      vibe: "✈️ Agartala Airport",
       tag: "Nov '26",
-      location: "Airport",
+      location: "Agartala Airport",
       heroPhoto: {
         src: "images/2026-11-03/PXL_20261103_083047170.jpg",
         focus: "center"
@@ -1639,7 +1642,7 @@ const MEMORIES = [
     pages: [
       {
         layout: "2x2-grid",
-        pageHeader: "Airport • 03 Nov 2026",
+        pageHeader: "Agartala Airport • 03 Nov 2026",
         items: [
           { type: "photo", src: "images/2026-11-03/PXL_20261103_083101652.jpg" },
           { type: "photo", src: "images/2026-11-03/PXL_20261103_083103720.jpg" },
@@ -1650,7 +1653,7 @@ const MEMORIES = [
       },
       {
         layout: "single-photo",
-        pageHeader: "Airport • 03 Nov 2026",
+        pageHeader: "Agartala Airport • 03 Nov 2026",
         photo: {
           src: "images/2026-11-03/PXL_20261103_083032975.jpg"
         },
