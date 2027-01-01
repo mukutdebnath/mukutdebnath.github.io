@@ -77,6 +77,7 @@ window.GymConfig = (() => {
     { name: 'Crunches', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8, formNotes: ['Hands across chest, eyes fixed on ceiling', 'Lift blades 2–3 in, exhale 1s, 2–3s down'] },
     { name: 'Reverse Crunch', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8, formNotes: ['Curl tailbone 2–3 in off floor using abs', '3s slow lower — zero kicking or momentum'] },
     { name: 'Leg Raises', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 6, formNotes: ['Lower back glued flat — use bent knees if arching', 'Exhale while lowering; stop before back lifts'] },
+    { name: 'Leg Drops', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 8, formNotes: ['Start vertical, lower slowly for 3 seconds', 'Lower back glued flat; stop before it arches'] },
     { name: 'Heel Touches', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 10, formNotes: ['Slide fingers side-to-side to heels', 'Exhale every tap, keep neck relaxed'] },
     { name: 'Plank', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 45, isTimed: true, formNotes: ['Elbows under shoulders, tuck tailbone slightly', 'Stop right before hips/belly start sagging'] },
     { name: 'Side Plank', category: 'core', muscle: 'Core', kind: 'bodyweight', defaultReps: 30, isTimed: true, formNotes: ['Elbow under shoulder, drive top hip high', 'Keep chest open facing forward'] },
