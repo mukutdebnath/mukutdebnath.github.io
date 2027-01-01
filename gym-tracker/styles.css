@@ -1191,6 +1191,55 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
   border-color: var(--chart-color);
   color: #fff;
 }
+.sched-ex-meta {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.sched-ex-toggle {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--emerald);
+  cursor: pointer;
+}
+.sched-ex-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.sched-ex-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sched-ex-chip.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+.ex-tile.logged-today {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+.ex-done-check {
+  color: var(--emerald);
+  font-weight: 700;
+  margin-right: 4px;
+}
 
 /* Clean flat list inside Muscle Detail Modal (no nested boxes) */
 #muscleDetailExercises {

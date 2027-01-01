@@ -26,18 +26,30 @@
   let plankTimerSec = 0;
   let plankTimerId = null;
   let bodyLogUnit = 'kg';
+  let expandedSchedDays = new Set();
+
+  function getDowForDate(dateStr) {
+    const d = C.parseISO(dateStr);
+    return Number.isNaN(d.getTime()) ? new Date().getDay() : d.getDay();
+  }
 
   function getScheduleForDate(dateStr) {
-    const d = C.parseISO(dateStr);
-    const dow = Number.isNaN(d.getTime()) ? new Date().getDay() : d.getDay();
+    const dow = getDowForDate(dateStr);
     const sched = state.settings.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE;
     const arr = Array.isArray(sched[dow]) ? sched[dow] : [];
     return arr.length ? arr : ['all'];
   }
 
+  function getDailyWorkoutsForDate(dateStr) {
+    const dow = getDowForDate(dateStr);
+    const dw = state.settings.dailyWorkouts || {};
+    return Array.isArray(dw[dow]) ? dw[dow].filter(Boolean) : [];
+  }
+
   function applyScheduleForDate(dateStr) {
     logSpecialMode = '';
-    activeLogChips = new Set(getScheduleForDate(dateStr));
+    const plan = getDailyWorkoutsForDate(dateStr);
+    activeLogChips = plan.length ? new Set(['plan']) : new Set(getScheduleForDate(dateStr));
   }
 
   applyScheduleForDate(selectedLogDate);
@@ -135,6 +147,9 @@
             weeklySchedule: p.settings?.weeklySchedule && typeof p.settings.weeklySchedule === 'object'
               ? { ...DEFAULT_WEEKLY_SCHEDULE, ...p.settings.weeklySchedule }
               : { ...DEFAULT_WEEKLY_SCHEDULE },
+            dailyWorkouts: p.settings?.dailyWorkouts && typeof p.settings.dailyWorkouts === 'object'
+              ? { ...p.settings.dailyWorkouts }
+              : {},
             themeOverride: p.settings?.themeOverride || '', // '' = inherit device theme
             displayUnit,
             unitV5Set: Boolean(p.settings?.unitV5Set),
@@ -158,6 +173,7 @@
         userName: '',
         heightCm: '',
         weeklySchedule: { ...DEFAULT_WEEKLY_SCHEDULE },
+        dailyWorkouts: {},
         themeOverride: '',
         displayUnit: 'kg',
         unitV5Set: false,
@@ -270,8 +286,11 @@
         }
         if (data.profile.weeklySchedule && typeof data.profile.weeklySchedule === 'object') {
           state.settings.weeklySchedule = { ...DEFAULT_WEEKLY_SCHEDULE, ...data.profile.weeklySchedule };
-          applyScheduleForDate(selectedLogDate);
         }
+        if (data.profile.dailyWorkouts && typeof data.profile.dailyWorkouts === 'object') {
+          state.settings.dailyWorkouts = { ...data.profile.dailyWorkouts };
+        }
+        applyScheduleForDate(selectedLogDate);
       }
       // Backfill BMI on any Body log row missing BMI when heightCm is known
       if (Number(state.settings.heightCm) > 0 && Array.isArray(state.bodyLogs)) {
@@ -332,6 +351,7 @@
             autoUpdateDefaults: state.settings.autoUpdateDefaults !== false,
             displayUnit: state.settings.displayUnit || 'kg',
             weeklySchedule: state.settings.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE,
+            dailyWorkouts: state.settings.dailyWorkouts || {},
           },
         }),
       });
@@ -502,6 +522,16 @@
   function renderLogView() {
     document.getElementById('logPickerDate').value = selectedLogDate;
 
+    const dailyPlan = getDailyWorkoutsForDate(selectedLogDate);
+    const planChip = document.getElementById('logPlanChip');
+    if (planChip) {
+      planChip.classList.toggle('hidden', dailyPlan.length === 0);
+      planChip.textContent = dailyPlan.length ? `Plan (${dailyPlan.length})` : 'Plan';
+    }
+    if (activeLogChips.has('plan') && dailyPlan.length === 0) {
+      activeLogChips = new Set(getScheduleForDate(selectedLogDate));
+    }
+
     const daysSince = C.getMuscleDaysSinceLast(state.sessions);
     document.querySelectorAll('#unifiedLogChips .filter-chip[data-lc]').forEach((b) => {
       const lc = b.dataset.lc;
@@ -540,15 +570,22 @@
       document.getElementById('bodyFatMassInput').value = existing?.fatMassKg ? C.kgToDisplay(existing.fatMassKg, bodyLogUnit) : '';
       updateBodyDerivedPreview();
     } else {
-      const showAll = activeLogChips.has('all') || activeLogChips.size === 0;
-      const showCardio = showAll || activeLogChips.has('Cardio');
+      const showPlan = activeLogChips.has('plan') && dailyPlan.length > 0;
+      const planSet = new Set(dailyPlan);
+      const showAll = !showPlan && (activeLogChips.has('all') || activeLogChips.size === 0);
+      const showCardio = showPlan || showAll || activeLogChips.has('Cardio');
+
+      const todaySess = state.sessions.find((s) => s.date === selectedLogDate);
+      const loggedExNames = new Set((todaySess?.exercises || []).map((x) => x.name));
+      const loggedCardioIds = new Set((todaySess?.cardio || []).map((x) => x.machineId));
 
       const strList = [...allStrengthCatalog()]
-        .filter((e) => showAll || activeLogChips.has(e.muscle))
+        .filter((e) => (showPlan ? planSet.has(e.name) : showAll || activeLogChips.has(e.muscle)))
         .sort((a, b) => C.compareExerciseLabels(a.name, b.name));
 
       const strTiles = strList.map((e) => {
         const last = getLastExerciseLog(e.name);
+        const doneToday = loggedExNames.has(e.name);
         let hint = 'Tap to log';
         if (last) {
           const u = e.kind === 'assisted' ? 'lbs' : unit;
@@ -558,9 +595,9 @@
               : last.sets.map((s) => `${s.reps}@${C.kgToDisplay(s.weightKg, u)}${u}`).join(', ');
         }
         return `
-          <button type="button" class="ex-tile" data-pick-str="${escapeHtml(e.name)}">
+          <button type="button" class="ex-tile${doneToday ? ' logged-today' : ''}" data-pick-str="${escapeHtml(e.name)}">
             <div class="ex-tile-top">
-              <span class="ex-tile-name">${escapeHtml(e.name)}</span>
+              <span class="ex-tile-name">${doneToday ? '<span class="ex-done-check">✓</span>' : ''}${escapeHtml(e.name)}</span>
               <span class="muscle-tag">${escapeHtml(e.muscle)}</span>
             </div>
             <span class="ex-tile-last">${hint}</span>
@@ -568,16 +605,17 @@
       });
 
       const cardioTiles = showCardio
-        ? CARDIO_MACHINES.map((m) => {
+        ? CARDIO_MACHINES.filter((m) => (!showPlan || planSet.has(`cardio:${m.id}`))).map((m) => {
             const last = getLastCardioLog(m.id);
+            const doneToday = loggedCardioIds.has(m.id);
             let hint = 'Tap to log';
             if (last) {
-              hint = [last.calories ? `${last.calories} kcal` : '', last.minutes ? `${last.minutes}m` : '', last.distance ? `${last.distance}km` : ''].filter(Boolean).join(' • ');
+              hint = [last.calories ? `${last.calories} kcal` : '', last.minutes ? C.formatMinutesMMSS(last.minutes) : '', last.distance ? `${last.distance}km` : ''].filter(Boolean).join(' • ');
             }
             return `
-              <button type="button" class="ex-tile" data-pick-cardio="${m.id}">
+              <button type="button" class="ex-tile${doneToday ? ' logged-today' : ''}" data-pick-cardio="${m.id}">
                 <div class="ex-tile-top">
-                  <span class="ex-tile-name">${escapeHtml(m.name)}</span>
+                  <span class="ex-tile-name">${doneToday ? '<span class="ex-done-check">✓</span>' : ''}${escapeHtml(m.name)}</span>
                   <span class="muscle-tag">Cardio</span>
                 </div>
                 <span class="ex-tile-last">${hint}</span>
@@ -1782,16 +1820,34 @@
     document.getElementById('autoUpdateDefaultsCheck').checked = state.settings.autoUpdateDefaults !== false;
     document.getElementById('syncConfigStatus').textContent = isSyncConfigured() ? 'Connected' : 'Not connected';
 
-    // Weekly Schedule multi-select editor
+    // Weekly Schedule multi-select editor (+ optional daily exercise lineup)
     const schedEl = document.getElementById('weeklyScheduleEditor');
     if (schedEl) {
       const sched = state.settings.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE;
+      const dw = state.settings.dailyWorkouts || {};
       const dayOrder = [
         [1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun'],
       ];
       schedEl.innerHTML = dayOrder
         .map(([dow, label]) => {
           const chosen = Array.isArray(sched[dow]) ? sched[dow] : [];
+          const picked = Array.isArray(dw[dow]) ? dw[dow].filter(Boolean) : [];
+          const isOpen = expandedSchedDays.has(dow);
+          const showAllOpts = chosen.length === 0;
+          const exOpts = [...allStrengthCatalog()]
+            .filter((e) => showAllOpts || chosen.includes(e.muscle))
+            .sort((a, b) => C.compareExerciseLabels(a.name, b.name))
+            .map((e) => ({ key: e.name, label: e.name }));
+          const cardioOpts = showAllOpts || chosen.includes('Cardio')
+            ? CARDIO_MACHINES.map((m) => ({ key: `cardio:${m.id}`, label: m.name }))
+            : [];
+          const opts = [...exOpts, ...cardioOpts];
+          const drawerHtml = isOpen
+            ? `<div class="sched-ex-drawer">
+                ${opts.map((o) => `<button type="button" class="sched-ex-chip ${picked.includes(o.key) ? 'active' : ''}" data-exd="${dow}" data-exk="${escapeHtml(o.key)}">${escapeHtml(o.label)}</button>`).join('')}
+                ${picked.length ? `<button type="button" class="sched-ex-chip" data-exclr="${dow}" style="color:var(--rose);">Clear</button>` : ''}
+              </div>`
+            : '';
           return `
             <div class="sched-row">
               <span class="sched-day">${label}</span>
@@ -1799,6 +1855,10 @@
                 ${LOG_CHIP_ORDER.map(
                   (c) => `<button type="button" class="sched-chip ${chosen.includes(c) ? 'active' : ''}" data-sd="${dow}" data-sc="${c}">${c}</button>`
                 ).join('')}
+              </div>
+              <div class="sched-ex-meta">
+                <button type="button" class="sched-ex-toggle" data-extgl="${dow}">${isOpen ? '▾ Hide exercises' : picked.length ? `▸ Exercises (${picked.length})` : '▸ + Pick exercises'}</button>
+                ${drawerHtml}
               </div>
             </div>`;
         })
@@ -1812,6 +1872,40 @@
           if (cur.has(chip)) cur.delete(chip);
           else cur.add(chip);
           state.settings.weeklySchedule[dow] = LOG_CHIP_ORDER.filter((x) => cur.has(x));
+          saveState();
+          applyScheduleForDate(selectedLogDate);
+          renderSettings();
+          if (isSyncConfigured()) pushToGoogleSheets(true);
+        })
+      );
+      schedEl.querySelectorAll('[data-extgl]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const dow = Number(btn.dataset.extgl);
+          if (expandedSchedDays.has(dow)) expandedSchedDays.delete(dow);
+          else expandedSchedDays.add(dow);
+          renderSettings();
+        })
+      );
+      schedEl.querySelectorAll('[data-exk]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const dow = Number(btn.dataset.exd);
+          const key = btn.dataset.exk;
+          if (!state.settings.dailyWorkouts) state.settings.dailyWorkouts = {};
+          const cur = new Set(Array.isArray(state.settings.dailyWorkouts[dow]) ? state.settings.dailyWorkouts[dow] : []);
+          if (cur.has(key)) cur.delete(key);
+          else cur.add(key);
+          if (cur.size) state.settings.dailyWorkouts[dow] = [...cur];
+          else delete state.settings.dailyWorkouts[dow];
+          saveState();
+          applyScheduleForDate(selectedLogDate);
+          renderSettings();
+          if (isSyncConfigured()) pushToGoogleSheets(true);
+        })
+      );
+      schedEl.querySelectorAll('[data-exclr]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const dow = Number(btn.dataset.exclr);
+          if (state.settings.dailyWorkouts) delete state.settings.dailyWorkouts[dow];
           saveState();
           applyScheduleForDate(selectedLogDate);
           renderSettings();
@@ -2002,12 +2096,16 @@
         const lc = b.dataset.lc;
         if (lc === 'body' || lc === 'note') {
           logSpecialMode = lc;
+        } else if (lc === 'plan') {
+          logSpecialMode = '';
+          activeLogChips = new Set(['plan']);
         } else if (lc === 'all') {
           logSpecialMode = '';
           activeLogChips = new Set(['all']);
         } else {
           logSpecialMode = '';
           activeLogChips.delete('all');
+          activeLogChips.delete('plan');
           if (activeLogChips.has(lc)) activeLogChips.delete(lc);
           else activeLogChips.add(lc);
           if (activeLogChips.size === 0) activeLogChips.add('all');
