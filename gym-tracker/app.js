@@ -199,7 +199,7 @@
     const sorted = [...state.sessions].sort((a, b) => b.date.localeCompare(a.date));
     for (const s of sorted) {
       const found = (s.exercises || []).find((e) => e.name.toLowerCase() === name.toLowerCase());
-      if (found && found.sets?.length) return JSON.parse(JSON.stringify(found));
+      if (found && found.sets?.length) return { ...JSON.parse(JSON.stringify(found)), date: s.date };
     }
     return null;
   }
@@ -208,7 +208,7 @@
     const sorted = [...state.sessions].sort((a, b) => b.date.localeCompare(a.date));
     for (const s of sorted) {
       const found = (s.cardio || []).find((c) => c.id === machineId);
-      if (found) return JSON.parse(JSON.stringify(found));
+      if (found) return { ...JSON.parse(JSON.stringify(found)), date: s.date };
     }
     return null;
   }
@@ -577,7 +577,7 @@
 
       const todaySess = state.sessions.find((s) => s.date === selectedLogDate);
       const loggedExNames = new Set((todaySess?.exercises || []).map((x) => x.name));
-      const loggedCardioIds = new Set((todaySess?.cardio || []).map((x) => x.machineId));
+      const loggedCardioIds = new Set((todaySess?.cardio || []).map((x) => x.id));
 
       const strList = [...allStrengthCatalog()]
         .filter((e) => (showPlan ? planSet.has(e.name) : showAll || activeLogChips.has(e.muscle)))
@@ -974,7 +974,8 @@
           d.kind === 'bodyweight'
             ? lastLog.sets.map((s) => (String(d.name || '').includes('Plank') ? `${s.reps}s` : `×${s.reps}`)).join(', ')
             : lastLog.sets.map((s) => `${C.kgToDisplay(s.weightKg, d.unit)}${d.unit}×${s.reps}`).join(', ');
-        lastLineHtml = `<div class="ql-last-line">Last (${lastLog.date.slice(5)}): ${lastTxt}</div>`;
+        const lastDateLbl = lastLog.date ? ` (${String(lastLog.date).slice(5)})` : '';
+        lastLineHtml = `<div class="ql-last-line">Last${lastDateLbl}: ${lastTxt}</div>`;
       }
 
       const isPlankEx = String(d.name || '').includes('Plank');
