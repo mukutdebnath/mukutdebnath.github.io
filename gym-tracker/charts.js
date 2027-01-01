@@ -110,6 +110,36 @@ window.GymCharts = (() => {
     return stepsToKm(calcSessionWalkSteps(sess));
   }
 
+  function calcE1RM(weightKg, reps) {
+    const w = Number(weightKg) || 0;
+    const r = Number(reps) || 0;
+    if (w <= 0 || r <= 0) return 0;
+    if (r === 1) return Math.round(w * 10) / 10;
+    return Math.round(w * (1 + r / 30) * 10) / 10;
+  }
+
+  function formatMinutesMMSS(mins) {
+    const n = Number(mins);
+    if (!Number.isFinite(n) || n <= 0) return '';
+    const totalSec = Math.round(n * 60);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function parseMinutesInput(val) {
+    const str = String(val ?? '').trim();
+    if (!str) return '';
+    if (str.includes(':')) {
+      const [mStr, sStr] = str.split(':');
+      const m = Number(mStr) || 0;
+      const s = Number(sStr) || 0;
+      return Math.round((m + s / 60) * 100) / 100;
+    }
+    const n = Number(str);
+    return Number.isFinite(n) && n >= 0 ? n : '';
+  }
+
   function calcAvgSpeedKmh(distanceKm, minutes) {
     const d = Number(distanceKm) || 0;
     const m = Number(minutes) || 0;
@@ -1089,8 +1119,21 @@ window.GymCharts = (() => {
             (ex.sets || []).forEach((s) => {
               const w = Number(s.weightKg) || 0;
               const r = Number(s.reps) || 0;
+              const e1 = calcE1RM(w, r);
               if (!m[label].bestSet || w > m[label].bestSet.weightKg || (w === m[label].bestSet.weightKg && r > m[label].bestSet.reps)) {
-                m[label].bestSet = { weightKg: w, reps: r };
+                m[label].bestSet = { weightKg: w, reps: r, e1rmKg: e1 };
+              }
+              if (!m[label].bestE1rmKg || e1 > m[label].bestE1rmKg) {
+                m[label].bestE1rmKg = e1;
+              }
+            });
+          } else if (ex.kind === 'assisted') {
+            (ex.sets || []).forEach((s) => {
+              const a = Number(s.weightKg);
+              if (Number.isFinite(a) && a >= 0) {
+                if (m[label].lowestAssistKg === undefined || a < m[label].lowestAssistKg) {
+                  m[label].lowestAssistKg = a;
+                }
               }
             });
           }
@@ -1114,6 +1157,92 @@ window.GymCharts = (() => {
       });
   }
 
+  function computeMuscleSplit(sessionsInRange, mode = 'sets', unit = 'kg') {
+    const muscles = ['Legs', 'Back', 'Chest', 'Shoulders', 'Biceps', 'Triceps'];
+    const totals = Object.fromEntries(muscles.map((m) => [m, 0]));
+    sessionsInRange.forEach((sess) => {
+      (sess.exercises || []).forEach((ex) => {
+        if (ex.kind !== 'weighted' || !Object.prototype.hasOwnProperty.call(totals, ex.muscle)) return;
+        totals[ex.muscle] += mode === 'vol' ? calcExerciseVolumeKg(ex) : (ex.sets || []).length;
+      });
+    });
+    const grand = Object.values(totals).reduce((a, b) => a + b, 0);
+    return muscles
+      .map((name) => {
+        const raw = totals[name];
+        const pct = grand > 0 ? Math.round((raw / grand) * 100) : 0;
+        const valText =
+          mode === 'vol'
+            ? (kgToDisplay(raw, unit) >= 1000 ? `${(kgToDisplay(raw, unit) / 1000).toFixed(1)}k` : `${Math.round(kgToDisplay(raw, unit))}`)
+            : `${raw} sets`;
+        return { name, raw, pct, valText };
+      })
+      .sort((a, b) => b.raw - a.raw);
+  }
+
+  function getSingleExerciseTrend(sessions, exName, unit = 'kg', bodyWeightKg = 0, bodyLogs = []) {
+    const target = String(exName || '').trim().toLowerCase();
+    const baseTarget = target.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    const pts = [];
+    let kind = 'weighted';
+    [...sessions]
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+      .forEach((sess) => {
+        const fallbackBw = getBodyWeightForDate(sess.date, bodyLogs, bodyWeightKg);
+        (sess.exercises || []).forEach((ex) => {
+          const fullLbl = (ex.variation ? `${ex.name} (${ex.variation})` : ex.name).toLowerCase();
+          if (fullLbl !== target && ex.name.toLowerCase() !== baseTarget) return;
+          kind = ex.kind;
+          const d = String(sess.date).slice(5);
+          if (ex.kind === 'weighted') {
+            const bestE1 = (ex.sets || []).reduce((mx, s) => Math.max(mx, calcE1RM(s.weightKg, s.reps)), 0);
+            const val = kgToDisplay(bestE1, unit);
+            pts.push({ date: d, value: val, tip: `${val} ${unit} e1RM` });
+          } else if (ex.kind === 'assisted') {
+            const minA = Math.min(...(ex.sets || []).map((s) => Number(s.weightKg) || 0));
+            const bw = (ex.sets || []).find((s) => Number(s.bodyWeightKg) > 0)?.bodyWeightKg || fallbackBw;
+            const eff = bw > 0 ? Math.max(0, bw - minA) : 0;
+            const val = kgToDisplay(eff > 0 ? eff : minA, unit);
+            pts.push({ date: d, value: val, tip: eff > 0 ? `${val} ${unit} eff.` : `${val} ${unit} assist` });
+          } else {
+            const r = calcExerciseReps(ex);
+            const isPlank = String(ex.name || '').toLowerCase().includes('plank');
+            pts.push({ date: d, value: r, tip: isPlank ? `${r} sec` : `${r} reps` });
+          }
+        });
+      });
+    const metricLabel =
+      kind === 'weighted'
+        ? `Best e1RM (${unit})`
+        : kind === 'assisted'
+          ? `Peak Pull (${unit})`
+          : String(exName || '').toLowerCase().includes('plank')
+            ? 'Total Hold (sec)'
+            : 'Total Reps';
+    return { metricLabel, points: pts.slice(-12) };
+  }
+
+  function computeMonthlySummary(sessions, bodyLogs, ym) {
+    const inMonth = (sessions || []).filter((s) => String(s.date || '').startsWith(ym));
+    const days = new Set(inMonth.map((s) => s.date)).size;
+    const volKg = Math.round(inMonth.reduce((sum, s) => sum + calcSessionVolumeKg(s), 0) * 10) / 10;
+    const wtSets = inMonth.reduce((sum, s) => sum + (s.exercises || []).filter((e) => e.kind === 'weighted').reduce((x, e) => x + (e.sets?.length || 0), 0), 0);
+    const kcal = Math.round(inMonth.reduce((sum, s) => sum + calcSessionCardioKcal(s), 0));
+    let coreReps = 0;
+    let plankSec = 0;
+    inMonth.forEach((s) => {
+      (s.exercises || []).forEach((e) => {
+        if (e.muscle === 'Core') {
+          if (String(e.name || '').toLowerCase().includes('plank')) plankSec += calcExerciseReps(e);
+          else coreReps += calcExerciseReps(e);
+        }
+      });
+    });
+    const bm = (bodyLogs || []).filter((b) => String(b.date || '').startsWith(ym) && Number(b.weightKg) > 0).sort((a, b) => a.date.localeCompare(b.date));
+    const latestBw = bm.length ? bm[bm.length - 1] : null;
+    return { days, volKg, wtSets, kcal, coreReps, plankSec, latestBw };
+  }
+
   return {
     kgToDisplay,
     displayToKg,
@@ -1132,6 +1261,12 @@ window.GymCharts = (() => {
     stepsToKm,
     calcAvgSpeedKmh,
     calcPaceMinPerKm,
+    calcE1RM,
+    formatMinutesMMSS,
+    parseMinutesInput,
+    computeMuscleSplit,
+    getSingleExerciseTrend,
+    computeMonthlySummary,
     calcBmi,
     bmiCategory,
     calcBodyFatPct,

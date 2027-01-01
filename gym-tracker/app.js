@@ -21,6 +21,10 @@
   let activeLogChips = new Set();
   let logSpecialMode = ''; // '' | 'body' | 'note'
   let bodyChartMode = 'comp'; // 'comp' | 'fat' | 'bmi'
+  let muscleSplitMode = 'sets'; // 'sets' | 'vol'
+  let selectedMonthYM = C.toISO(new Date()).slice(0, 7);
+  let plankTimerSec = 0;
+  let plankTimerId = null;
   let bodyLogUnit = 'kg';
 
   function getScheduleForDate(dateStr) {
@@ -416,8 +420,10 @@
 
     const weekVolKg = thisWeekSess.reduce((s, x) => s + C.calcSessionVolumeKg(x), 0);
     const prevVolKg = lastWeekSess.reduce((s, x) => s + C.calcSessionVolumeKg(x), 0);
-    const weekSets = thisWeekSess.reduce((s, x) => s + C.calcSessionSets(x), 0);
-    const prevSets = lastWeekSess.reduce((s, x) => s + C.calcSessionSets(x), 0);
+    const calcWtSets = (sess) =>
+      (sess.exercises || []).filter((e) => e.kind === 'weighted').reduce((sum, e) => sum + (e.sets?.length || 0), 0);
+    const weekSets = thisWeekSess.reduce((s, x) => s + calcWtSets(x), 0);
+    const prevSets = lastWeekSess.reduce((s, x) => s + calcWtSets(x), 0);
     const weekKcal = thisWeekSess.reduce((s, x) => s + C.calcSessionCardioKcal(x), 0);
     const prevKcal = lastWeekSess.reduce((s, x) => s + C.calcSessionCardioKcal(x), 0);
 
@@ -464,6 +470,29 @@
     grid.querySelectorAll('[data-open-muscle]').forEach((btn) => {
       btn.addEventListener('click', () => openMuscleDetail(btn.dataset.openMuscle));
     });
+
+    // Ranked Muscle Split bar chart (Sets % | Volume %)
+    const splitCard = document.getElementById('muscleSplitCard');
+    if (splitCard) {
+      splitCard.classList.toggle('hidden', dashTab !== 'muscle');
+      document.querySelectorAll('#muscleSplitSwitch .unit-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.ms === muscleSplitMode);
+      });
+      const splitRows = C.computeMuscleSplit(thisWeekSess, muscleSplitMode, unit);
+      const splitEl = document.getElementById('muscleSplitList');
+      if (splitEl) {
+        splitEl.innerHTML = splitRows
+          .map(
+            (r) => `
+            <div class="ms-row">
+              <span class="ms-name">${r.name}</span>
+              <div class="ms-track"><div class="ms-fill" style="width:${r.pct}%;"></div></div>
+              <span class="ms-val">${r.pct}% · ${r.valText}</span>
+            </div>`
+          )
+          .join('');
+      }
+    }
 
     C.renderHeatmap(document.getElementById('heatmapArea'), sessions);
   }
@@ -635,7 +664,7 @@
           parts.push(`~${C.stepsToKm(c.steps)} km`);
         } else {
           if (c.calories) parts.push(`${c.calories} kcal`);
-          if (c.minutes) parts.push(`${c.minutes}m`);
+          if (c.minutes) parts.push(C.formatMinutesMMSS(c.minutes));
           if (c.distance) parts.push(`${c.distance}km`);
           const spd = C.calcAvgSpeedKmh(c.distance, c.minutes);
           if (spd) parts.push(`${spd} km/h`);
@@ -893,14 +922,38 @@
 
       const exMeta = allStrengthCatalog().find((x) => x.name === d.name);
       const formNotesHtml = exMeta?.formNotes?.length
-        ? `<details class="form-notes-box">
+        ? `<details class="form-notes-box" open>
             <summary>ⓘ Form cues</summary>
             <ul>${exMeta.formNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
           </details>`
         : '';
 
+      const lastLog = getLastExerciseLog(d.name);
+      let lastLineHtml = '';
+      if (lastLog && lastLog.sets?.length) {
+        const lastTxt =
+          d.kind === 'bodyweight'
+            ? lastLog.sets.map((s) => (String(d.name || '').includes('Plank') ? `${s.reps}s` : `×${s.reps}`)).join(', ')
+            : lastLog.sets.map((s) => `${C.kgToDisplay(s.weightKg, d.unit)}${d.unit}×${s.reps}`).join(', ');
+        lastLineHtml = `<div class="ql-last-line">Last (${lastLog.date.slice(5)}): ${lastTxt}</div>`;
+      }
+
+      const isPlankEx = String(d.name || '').includes('Plank');
+      const plankTimerHtml = isPlankEx
+        ? `<div class="plank-timer-bar">
+            <span class="plank-timer-val" id="plankTimerVal">${plankTimerSec}s</span>
+            <div class="plank-timer-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="plankStartBtn">${plankTimerId ? 'Pause' : 'Start'}</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="plankResetBtn">Reset</button>
+              <button type="button" class="btn btn-primary btn-sm" id="plankUseBtn">Use</button>
+            </div>
+          </div>`
+        : '';
+
       body.innerHTML = `
         ${formNotesHtml}
+        ${lastLineHtml}
+        ${plankTimerHtml}
         ${varHtml}
         ${unitHtml}
         <div class="sets-stack">
@@ -909,6 +962,35 @@
             <button type="button" class="btn btn-ghost btn-sm" id="qlAddSetBtn">+ Add Set</button>
           </div>
         </div>`;
+
+      if (isPlankEx) {
+        document.getElementById('plankStartBtn')?.addEventListener('click', () => {
+          if (plankTimerId) {
+            clearInterval(plankTimerId);
+            plankTimerId = null;
+          } else {
+            plankTimerId = setInterval(() => {
+              plankTimerSec++;
+              const v = document.getElementById('plankTimerVal');
+              if (v) v.textContent = `${plankTimerSec}s`;
+            }, 1000);
+          }
+          renderQuickLogBody();
+        });
+        document.getElementById('plankResetBtn')?.addEventListener('click', () => {
+          if (plankTimerId) { clearInterval(plankTimerId); plankTimerId = null; }
+          plankTimerSec = 0;
+          renderQuickLogBody();
+        });
+        document.getElementById('plankUseBtn')?.addEventListener('click', () => {
+          if (plankTimerId) { clearInterval(plankTimerId); plankTimerId = null; }
+          if (plankTimerSec > 0 && d.sets.length) {
+            d.sets[d.sets.length - 1].reps = plankTimerSec;
+            plankTimerSec = 0;
+            renderQuickLogBody();
+          }
+        });
+      }
 
       body.querySelectorAll('[data-pick-var]').forEach((b) =>
         b.addEventListener('click', () => {
@@ -1016,7 +1098,7 @@
           <div class="mini-field">
             <span>Time (min)</span>
             <button type="button" class="nudge-btn" data-cn="minutes" data-d="-5">−</button>
-            <input type="number" min="0" value="${v.minutes ?? ''}" data-ci="minutes" />
+            <input type="text" inputmode="decimal" placeholder="7:30" value="${v.minutes ? C.formatMinutesMMSS(v.minutes) : ''}" data-ci="minutes" style="width:62px;" />
             <button type="button" class="nudge-btn" data-cn="minutes" data-d="5">+</button>
           </div>
           <div class="mini-field">
@@ -1051,7 +1133,11 @@
 
       body.querySelectorAll('[data-ci]').forEach((inp) =>
         inp.addEventListener('input', () => {
-          v[inp.dataset.ci] = inp.value === '' ? '' : Number(inp.value);
+          if (inp.dataset.ci === 'minutes') {
+            v.minutes = C.parseMinutesInput(inp.value);
+          } else {
+            v[inp.dataset.ci] = inp.value === '' ? '' : Number(inp.value);
+          }
           updSpd();
         })
       );
@@ -1060,7 +1146,7 @@
           const f = b.dataset.cn;
           const next = Math.max(0, Math.round(((Number(v[f]) || 0) + Number(b.dataset.d)) * 10) / 10);
           v[f] = next;
-          b.parentElement.querySelector('input').value = next;
+          b.parentElement.querySelector('input').value = f === 'minutes' ? (next ? C.formatMinutesMMSS(next) : '') : next;
           updSpd();
         })
       );
@@ -1068,6 +1154,11 @@
   }
 
   function closeQuickLogModal() {
+    if (plankTimerId) {
+      clearInterval(plankTimerId);
+      plankTimerId = null;
+    }
+    plankTimerSec = 0;
     quickDraft = null;
     document.getElementById('quickLogModal').classList.add('hidden');
   }
@@ -1156,7 +1247,7 @@
       const m = quickDraft.machine;
       const v = quickDraft.values;
       const kcal = v.calories !== '' && v.calories !== undefined ? Number(v.calories) : '';
-      const mins = v.minutes !== '' && v.minutes !== undefined ? Number(v.minutes) : '';
+      const mins = C.parseMinutesInput(v.minutes);
       const dist = v.distance !== '' && v.distance !== undefined ? Number(v.distance) : '';
       if (!kcal && !mins && !dist) {
         showToast('Enter time, distance, or calories');
@@ -1245,7 +1336,7 @@
               .sort((a, b) => b.date.localeCompare(a.date))
               .map((c) => {
                 const kcalTxt = c.calories ? `${c.calories} kcal` : '—';
-                const minTxt = c.minutes ? `${c.minutes}m` : '—';
+                const minTxt = c.minutes ? C.formatMinutesMMSS(c.minutes) : '—';
                 const distTxt = c.distance ? `${c.distance}km` : '—';
                 return `<div class="detail-cardio-tbl"><span class="detail-col-date">${c.date.slice(5)}</span><span class="detail-set-row">${kcalTxt}</span><span class="detail-set-row detail-c-num">${minTxt}</span><span class="detail-set-row detail-c-num">${distTxt}</span></div>`;
               })
@@ -1271,8 +1362,9 @@
               const txt = diff === 0 ? `0 ${unit}` : `${diff > 0 ? '+' : '-'}${dDisp} ${unit}`;
               badgeHtml = `<span class="delta-badge ${cls}">${txt}</span>`;
             }
+            const e1Str = item.bestE1rmKg ? ` • e1RM ${C.kgToDisplay(item.bestE1rmKg, unit)}${unit}` : '';
             subLine = item.bestSet
-              ? `PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps} • ${C.formatWeight(item.totalVolKg, unit)}`
+              ? `PR: ${C.kgToDisplay(item.bestSet.weightKg, unit)}${unit} ×${item.bestSet.reps}${e1Str} • ${C.formatWeight(item.totalVolKg, unit)}`
               : `${C.formatWeight(item.totalVolKg, unit)}`;
           } else if (item.kind === 'assisted') {
             const diff = Math.round((item.totalEffKg - item.prevEffKg) * 10) / 10;
@@ -1282,7 +1374,8 @@
               const txt = diff === 0 ? `0 ${unit}` : `${diff > 0 ? '+' : '-'}${dDisp} ${unit}`;
               badgeHtml = `<span class="delta-badge ${cls}">${txt}</span>`;
             }
-            subLine = `${C.formatWeight(item.totalEffKg, unit)} eff. • ${item.totalReps} reps`;
+            const lowTxt = item.lowestAssistKg !== undefined ? `Best: ${C.kgToDisplay(item.lowestAssistKg, unit)}${unit} assist • ` : '';
+            subLine = `${lowTxt}${C.formatWeight(item.totalEffKg, unit)} eff. • ${item.totalReps} reps`;
           } else {
             const isPlank = String(item.baseName || '').includes('Plank');
             const u = isPlank ? 'sec' : 'reps';
@@ -1307,7 +1400,7 @@
           return `
             <div class="detail-ex-card">
               <div class="detail-ex-head">
-                <strong>${escapeHtml(item.name)}</strong>
+                <strong class="ex-trend-link" data-open-ex-trend="${escapeHtml(item.name)}">${escapeHtml(item.name)}</strong>
                 ${badgeHtml}
               </div>
               <div class="detail-pr-line">${subLine}</div>
@@ -1315,14 +1408,56 @@
             </div>`;
         })
         .join('');
+
+      exEl.querySelectorAll('[data-open-ex-trend]').forEach((el) => {
+        el.addEventListener('click', () => openExerciseTrend(el.dataset.openExTrend));
+      });
     }
 
     renderSelectedWeek(selectedIdx);
     document.getElementById('muscleDetailModal').classList.remove('hidden');
   }
 
+  function openExerciseTrend(exName) {
+    const unit = state.settings.displayUnit || 'kg';
+    const bwKg = Number(state.settings.bodyWeightKg) || 0;
+    const t = C.getSingleExerciseTrend(state.sessions, exName, unit, bwKg, state.bodyLogs || []);
+    document.getElementById('exTrendTitle').textContent = exName;
+    document.getElementById('exTrendMetricLabel').textContent = t.metricLabel;
+    C.renderLineChart(document.getElementById('exTrendChart'), t.points, 'var(--chart-color)', 'Not enough data yet.', { tightScale: true });
+    document.getElementById('exerciseTrendModal').classList.remove('hidden');
+  }
+
+  function shiftMonthYM(ym, delta) {
+    const [y, m] = ym.split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function renderMonthlyRecap() {
+    const unit = state.settings.displayUnit || 'kg';
+    const [y, m] = selectedMonthYM.split('-').map(Number);
+    const mName = new Date(y, m - 1, 1).toLocaleString('en', { month: 'short', year: 'numeric' });
+    const lbl = document.getElementById('monthlyLabel');
+    if (lbl) lbl.textContent = mName;
+    const grid = document.getElementById('monthlyRecapGrid');
+    if (!grid) return;
+    const sum = C.computeMonthlySummary(state.sessions, state.bodyLogs || [], selectedMonthYM);
+    const volDisp = C.kgToDisplay(sum.volKg, unit);
+    const volTxt = volDisp >= 1000 ? `${(volDisp / 1000).toFixed(1)}k ${unit}` : `${volDisp} ${unit}`;
+    const bwTxt = sum.latestBw ? `${C.kgToDisplay(sum.latestBw.weightKg, unit)} ${unit}` : '—';
+    grid.innerHTML = `
+      <div class="monthly-stat"><span>Workouts</span><strong>${sum.days} days</strong></div>
+      <div class="monthly-stat"><span>Volume</span><strong>${volTxt}</strong></div>
+      <div class="monthly-stat"><span>Wt Sets</span><strong>${sum.wtSets}</strong></div>
+      <div class="monthly-stat"><span>Cardio</span><strong>${sum.kcal} kcal</strong></div>
+      <div class="monthly-stat"><span>Core Reps</span><strong>${sum.coreReps}</strong></div>
+      <div class="monthly-stat"><span>Weight</span><strong>${bwTxt}</strong></div>`;
+  }
+
   // ---- HISTORY ----
   function renderHistory() {
+    renderMonthlyRecap();
     const unit = state.settings.displayUnit || 'kg';
     const filter = document.getElementById('historyMuscleFilter').value;
     const warmupNames = new Set(WARMUP_EXERCISES.map((e) => e.name));
@@ -1386,7 +1521,7 @@
         (sess.cardio || []).forEach((c) => {
           const p = [];
           if (c.calories) p.push(`${c.calories} kcal`);
-          if (c.minutes) p.push(`${c.minutes}m`);
+          if (c.minutes) p.push(C.formatMinutesMMSS(c.minutes));
           if (c.distance) p.push(`${c.distance}km`);
           const spd = C.calcAvgSpeedKmh(c.distance, c.minutes);
           if (spd) p.push(`${spd} km/h`);
@@ -1809,6 +1944,28 @@
         renderDashboard();
       })
     );
+
+    document.querySelectorAll('#muscleSplitSwitch .unit-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        muscleSplitMode = b.dataset.ms;
+        renderDashboard();
+      })
+    );
+
+    document.getElementById('monthPrevBtn')?.addEventListener('click', () => {
+      selectedMonthYM = shiftMonthYM(selectedMonthYM, -1);
+      renderMonthlyRecap();
+    });
+    document.getElementById('monthNextBtn')?.addEventListener('click', () => {
+      selectedMonthYM = shiftMonthYM(selectedMonthYM, 1);
+      renderMonthlyRecap();
+    });
+    document.getElementById('closeExTrendBtn')?.addEventListener('click', () => {
+      document.getElementById('exerciseTrendModal').classList.add('hidden');
+    });
+    document.getElementById('exerciseTrendModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'exerciseTrendModal') e.currentTarget.classList.add('hidden');
+    });
 
     document.querySelectorAll('#bodyChartSwitch .unit-btn').forEach((b) =>
       b.addEventListener('click', () => {

@@ -1439,3 +1439,127 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
   text-align: right;
   color: var(--muted);
 }
+
+/* Desktop SVG font refinement (phones stay untouched, laptop no longer oversized) */
+@media (min-width: 768px) {
+  .axis-txt { font-size: 10px; }
+  .chart-pt-lbl { font-size: 9.5px; stroke-width: 2.5px; }
+  .mini-val-txt { font-size: 10.5px; }
+  .mini-wk-txt { font-size: 9.5px; }
+}
+
+/* Ranked Muscle Split horizontal bar chart */
+.muscle-split-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ms-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 78px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+.ms-name {
+  font-weight: 600;
+  color: var(--text);
+}
+.ms-track {
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ms-fill {
+  height: 100%;
+  background: var(--chart-color);
+  border-radius: 999px;
+}
+.ms-val {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Quick Log "Last Time" strip & Plank Stopwatch */
+.ql-last-line {
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  margin-bottom: 8px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.plank-timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.plank-timer-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.plank-timer-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* Monthly Recap Card in History */
+.monthly-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.monthly-label {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  min-width: 78px;
+  text-align: center;
+}
+.monthly-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+@media (max-width: 520px) {
+  .monthly-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.monthly-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.monthly-stat span {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.monthly-stat strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+.ex-trend-link {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+.ex-trend-link:hover {
+  text-decoration-color: var(--text);
+}

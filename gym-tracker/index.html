@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=44" />
 </head>
 <body>
   <div class="app-shell">
@@ -75,7 +75,7 @@
               <span class="kpi-sub" id="kpiVolumeSub"></span>
             </div>
             <div class="card kpi-card">
-              <span class="kpi-label">Sets</span>
+              <span class="kpi-label">Wt Sets</span>
               <strong class="kpi-value" id="kpiWeekSets">0</strong>
               <span class="kpi-sub" id="kpiSetsSub"></span>
             </div>
@@ -87,6 +87,17 @@
           </div>
 
           <div class="muscle-grid muscle-grid-bare" id="muscleCardsGrid"></div>
+
+          <div class="card card-compact" id="muscleSplitCard">
+            <div class="card-head" style="margin-bottom:10px;">
+              <h2>Muscle Split</h2>
+              <div class="unit-switch unit-switch-xs" id="muscleSplitSwitch">
+                <button type="button" class="unit-btn active" data-ms="sets">Sets</button>
+                <button type="button" class="unit-btn" data-ms="vol">Volume</button>
+              </div>
+            </div>
+            <div class="muscle-split-list" id="muscleSplitList"></div>
+          </div>
 
           <div class="card">
             <div class="card-head">
@@ -240,6 +251,17 @@
             <option value="Core">Core</option>
             <option value="Cardio">Cardio</option>
           </select>
+        </div>
+        <div class="card card-compact" style="margin-bottom:14px;">
+          <div class="card-head" style="margin-bottom:4px;">
+            <h2>Monthly Recap</h2>
+            <div class="monthly-nav">
+              <button type="button" class="btn btn-ghost btn-sm" id="monthPrevBtn" aria-label="Previous month">‹</button>
+              <span class="monthly-label" id="monthlyLabel">—</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="monthNextBtn" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="monthly-grid" id="monthlyRecapGrid"></div>
         </div>
         <div class="history-grid" id="allHistoryList"></div>
       </section>
@@ -412,10 +434,29 @@
     </div>
   </div>
 
+  <!-- SINGLE EXERCISE TREND MODAL -->
+  <div class="modal-backdrop hidden" id="exerciseTrendModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="exTrendTitle">Exercise</h2>
+        <button type="button" class="icon-btn" id="closeExTrendBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="card" style="background: var(--surface-2);">
+          <div class="card-head" style="margin-bottom: 8px;">
+            <strong id="exTrendMetricLabel">Best e1RM</strong>
+            <span class="muted">Last 12 sessions</span>
+          </div>
+          <div class="chart-area" id="exTrendChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <script defer src="data.js?v=43"></script>
-  <script defer src="charts.js?v=39"></script>
-  <script defer src="app.js?v=39"></script>
+  <script defer src="data.js?v=44"></script>
+  <script defer src="charts.js?v=44"></script>
+  <script defer src="app.js?v=44"></script>
 </body>
 </html>

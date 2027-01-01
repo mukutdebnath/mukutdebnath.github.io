@@ -316,6 +316,7 @@ function doPost(e) {
     sh.getRange(1, 1, rows.length, LOGS_HEADERS.length).setValues(rows);
     if (rows.length > 1) {
       sh.getRange(2, 2, rows.length - 1, 1).setNumberFormat('@');
+      sh.getRange(2, 11, rows.length - 1, 1).setNumberFormat('@');
     }
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, LOGS_HEADERS.length).setFontWeight('bold');
