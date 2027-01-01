@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 </head>
 <body>
   <div class="app-shell">
@@ -88,22 +88,24 @@
 
           <div class="muscle-grid muscle-grid-bare" id="muscleCardsGrid"></div>
 
-          <div class="card card-compact" id="muscleSplitCard">
-            <div class="card-head" style="margin-bottom:10px;">
-              <h2>Muscle Split</h2>
-              <div class="unit-switch unit-switch-xs" id="muscleSplitSwitch">
-                <button type="button" class="unit-btn active" data-ms="sets">Sets</button>
-                <button type="button" class="unit-btn" data-ms="vol">Volume</button>
+          <div class="split-heat-grid">
+            <div class="card card-compact" id="muscleSplitCard">
+              <div class="card-head" style="margin-bottom:10px;">
+                <h2>Muscle Split</h2>
+                <div class="unit-switch unit-switch-xs" id="muscleSplitSwitch">
+                  <button type="button" class="unit-btn active" data-ms="sets">Sets</button>
+                  <button type="button" class="unit-btn" data-ms="vol">Volume</button>
+                </div>
               </div>
+              <div class="muscle-split-list" id="muscleSplitList"></div>
             </div>
-            <div class="muscle-split-list" id="muscleSplitList"></div>
-          </div>
 
-          <div class="card">
-            <div class="card-head">
-              <h2>12-Week Consistency</h2>
+            <div class="card card-compact">
+              <div class="card-head" style="margin-bottom:10px;">
+                <h2>12-Week Consistency</h2>
+              </div>
+              <div id="heatmapArea"></div>
             </div>
-            <div id="heatmapArea"></div>
           </div>
         </div>
 
@@ -457,6 +459,6 @@
 
   <script defer src="data.js?v=44"></script>
   <script defer src="charts.js?v=44"></script>
-  <script defer src="app.js?v=45"></script>
+  <script defer src="app.js?v=46"></script>
 </body>
 </html>

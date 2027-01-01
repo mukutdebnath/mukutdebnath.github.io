@@ -1449,6 +1449,26 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
 }
 
 /* Ranked Muscle Split horizontal bar chart */
+.split-heat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (min-width: 820px) {
+  .split-heat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split-heat-grid .muscle-split-list {
+    flex: 1;
+    justify-content: center;
+    gap: 14px;
+  }
+}
+.split-heat-grid > .card {
+  display: flex;
+  flex-direction: column;
+}
 .muscle-split-list {
   display: flex;
   flex-direction: column;
