@@ -479,6 +479,7 @@
         b.classList.toggle('active', b.dataset.ms === muscleSplitMode);
       });
       const splitRows = C.computeMuscleSplit(thisWeekSess, muscleSplitMode, unit);
+      const maxSplit = Math.max(...splitRows.map((x) => x.raw), 1);
       const splitEl = document.getElementById('muscleSplitList');
       if (splitEl) {
         splitEl.innerHTML = splitRows
@@ -486,7 +487,7 @@
             (r) => `
             <div class="ms-row">
               <span class="ms-name">${r.name}</span>
-              <div class="ms-track"><div class="ms-fill" style="width:${r.pct}%;"></div></div>
+              <div class="ms-track"><div class="ms-fill" style="width:${Math.round((r.raw / maxSplit) * 100)}%;"></div></div>
               <span class="ms-val">${r.pct}% · ${r.valText}</span>
             </div>`
           )

@@ -1456,9 +1456,9 @@ button, a, summary, .nav-pill, .unit-btn, .cat-tab, .ex-tile, .muscle-card, .fil
 }
 .ms-row {
   display: grid;
-  grid-template-columns: 74px 1fr 78px;
+  grid-template-columns: 78px 1fr minmax(96px, auto);
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 0.8rem;
 }
 .ms-name {
